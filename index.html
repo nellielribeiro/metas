@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('nell_performance_theme');
+      const secretThemes = ['gtavi', 'ds3', 'dk', 'pink', 'miku', 'star', 'sailor', 'bb', 'sccp'];
+      if (savedTheme === 'light') document.documentElement.classList.remove('dark');
+      else if (secretThemes.includes(savedTheme)) document.documentElement.classList.add('dark', 'theme-' + savedTheme);
+    } catch (e) {}
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="robots" content="noindex">
+  <title>Nell.Performance • Performance & Cobrança</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Cinzel:wght@700;900&family=Cinzel+Decorative:wght@700;900&family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Orbitron:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+          colors: { brand: { dark: '#080C14', card: '#0F1624', cardSubtle: '#141D30', border: '#1B273F', borderLight: '#263756', accent: '#6366F1', emerald: '#10B981', cyan: '#06B6D4' } }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { background-color: #080C14; color: #E2E8F0; font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; transition: background-color 0.35s ease, color 0.35s ease; }
+    html:not(.dark) body { background-color: #F8FAFC; color: #0F172A; }
+
+    /* Modo Claro */
+    html:not(.dark) header, html:not(.dark) .bg-brand-dark, html:not(.dark) .bg-brand-dark\/90, html:not(.dark) .bg-brand-dark\/70 { background-color: #FFFFFF !important; border-color: #E2E8F0 !important; }
+    html:not(.dark) .bg-brand-dark\/60, html:not(.dark) .bg-brand-dark\/20 { background-color: #F8FAFC !important; }
+    html:not(.dark) .bg-brand-dark\/40 { background-color: #F1F5F9 !important; }
+    html:not(.dark) .bg-brand-card { background-color: #FFFFFF !important; border-color: #E2E8F0 !important; }
+    html:not(.dark) .bg-brand-cardSubtle { background-color: #F1F5F9 !important; border-color: #CBD5E1 !important; }
+    html:not(.dark) .bg-slate-800 { background-color: #E2E8F0 !important; }
+    html:not(.dark) .border-brand-border, html:not(.dark) .border-brand-border\/60, html:not(.dark) .border-brand-border\/40 { border-color: #E2E8F0 !important; }
+    html:not(.dark) .text-white { color: #0F172A !important; }
+    html:not(.dark) .text-slate-200 { color: #1E293B !important; }
+    html:not(.dark) .text-slate-300 { color: #334155 !important; }
+    html:not(.dark) .text-slate-400 { color: #475569 !important; }
+    html:not(.dark) .text-slate-500 { color: #64748B !important; }
+    html:not(.dark) .text-emerald-400 { color: #047857 !important; }
+    html:not(.dark) .text-amber-400 { color: #B45309 !important; }
+    html:not(.dark) .text-cyan-400 { color: #0E7490 !important; }
+    html:not(.dark) .text-indigo-400, html:not(.dark) .text-brand-accent { color: #4338CA !important; }
+    html:not(.dark) .text-rose-400 { color: #BE123C !important; }
+    html:not(.dark) input, html:not(.dark) select { background-color: #FFFFFF !important; border-color: #CBD5E1 !important; color: #0F172A !important; }
+    html:not(.dark) .row-folga { background-color: rgba(254,242,242,0.9) !important; }
+    html:not(.dark) .row-feriado { background-color: rgba(254,252,232,0.9) !important; }
+    html:not(.dark) .banner-flutuante-bar { background: linear-gradient(90deg, rgba(254,243,199,0.95) 0%, rgba(224,231,255,0.95) 100%) !important; border-color: #F59E0B !important; color: #78350F !important; }
+
+    /* Cenários (.jpeg) e Molduras (.png) dos Temas Secretos */
+    #theme-backdrop { display: none; position: fixed; inset: 0; z-index: 0; pointer-events: none; background-size: cover; background-position: center; background-repeat: no-repeat; }
+    #theme-backdrop::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 75% 65% at 50% 45%, rgba(4, 2, 10, 0.35) 20%, rgba(3, 1, 8, 0.85) 100%); }
+    html[class*="theme-"] #theme-backdrop { display: block; }
+    #theme-mascote { position: absolute; bottom: 0; width: 340px; height: 70vh; background-repeat: no-repeat; background-position: bottom center; background-size: contain; opacity: 0.92; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 15%, #000 85%, transparent 100%), linear-gradient(0deg, transparent 0%, #000 12%, #000 95%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0%, #000 15%, #000 85%, transparent 100%), linear-gradient(0deg, transparent 0%, #000 12%, #000 95%, transparent 100%); mask-composite: intersect; }
+    @media (max-width: 900px) { #theme-mascote { width: 220px; opacity: 0.45; } }
+    html[class*="theme-"] .bg-brand-card.rounded-2xl {
+      border-style: solid !important;
+      border-width: 24px !important;
+      border-image-slice: 76 !important;
+      border-image-repeat: round !important;
+      border-image-outset: 6px !important;
+      border-radius: 6px !important;
+      backdrop-filter: blur(8px);
+    }
+    html[class*="theme-"] #toast.bg-brand-card,
+    html[class*="theme-"] #audio-player-panel.bg-brand-card {
+      border-width: 2px !important;
+      border-image: none !important;
+      border-radius: 1rem !important;
+    }
+    html.theme-gtavi #theme-backdrop { background-image: url("assets/bg-gtavi.jpeg"); }
+    html.theme-gtavi #theme-mascote { left: -1rem; background-image: url("assets/mascote-gtavi.png"); }
+    html.theme-gtavi .bg-brand-card.rounded-2xl { background-color: rgba(16, 6, 34, 0.86) !important; border-image-source: url("assets/frame-gtavi.png") !important; }
+    html.theme-gtavi h1, html.theme-gtavi h2, html.theme-gtavi h3 { font-family: 'Orbitron', sans-serif !important; color: #00F5D4 !important; }
+    html.theme-gtavi .bg-brand-accent { background: linear-gradient(135deg, #FEE440, #FF2A85, #9B5DE5) !important; color: #14021F !important; }
+
+    html.theme-ds3 #theme-backdrop { background-image: url("assets/bg-ds3.jpeg"); }
+    html.theme-ds3 #theme-mascote { right: -1rem; background-image: url("assets/mascote-ds3.png"); }
+    html.theme-ds3 .bg-brand-card.rounded-2xl { background-color: rgba(16, 13, 10, 0.88) !important; border-image-source: url("assets/frame-ds3.png") !important; }
+    html.theme-ds3 h1, html.theme-ds3 h2, html.theme-ds3 h3 { font-family: 'Cinzel', serif !important; color: #FDE047 !important; }
+    html.theme-ds3 .bg-brand-accent { background: linear-gradient(135deg, #FDE047, #EAB308, #B45309) !important; color: #150D04 !important; }
+
+    html.theme-dk #theme-backdrop { background-image: url("assets/bg-dk.jpeg"); }
+    html.theme-dk #theme-mascote { left: -1rem; background-image: url("assets/mascote-dk.png"); }
+    html.theme-dk .bg-brand-card.rounded-2xl { background-color: rgba(6, 24, 14, 0.88) !important; border-image-source: url("assets/frame-dk.png") !important; }
+    html.theme-dk h1, html.theme-dk h2, html.theme-dk h3 { font-family: 'Fredoka', sans-serif !important; color: #FACC15 !important; }
+    html.theme-dk .bg-brand-accent { background: linear-gradient(135deg, #FEF9C3, #FACC15, #CA8A04) !important; color: #052E16 !important; }
+
+    html.theme-pink #theme-backdrop { background-image: url("assets/bg-pink.jpeg"); }
+    html.theme-pink #theme-mascote { right: -1rem; background-image: url("assets/mascote-pink.png"); }
+    html.theme-pink .bg-brand-card.rounded-2xl { background-color: rgba(28, 8, 20, 0.88) !important; border-image-source: url("assets/frame-pink.png") !important; }
+    html.theme-pink h1, html.theme-pink h2, html.theme-pink h3 { font-family: 'Cinzel Decorative', serif !important; color: #FFB4A2 !important; }
+    html.theme-pink .bg-brand-accent { background: linear-gradient(135deg, #FFC9BE, #FF1493, #9D174D) !important; color: #2A0517 !important; }
+
+    html.theme-miku #theme-backdrop { background-image: url("assets/bg-miku.jpeg"); }
+    html.theme-miku #theme-mascote { left: -1rem; background-image: url("assets/mascote-miku.png"); }
+    html.theme-miku .bg-brand-card.rounded-2xl { background-color: rgba(5, 20, 26, 0.88) !important; border-image-source: url("assets/frame-miku.png") !important; }
+    html.theme-miku h1, html.theme-miku h2, html.theme-miku h3 { font-family: 'Orbitron', sans-serif !important; color: #5EEAD4 !important; }
+    html.theme-miku .bg-brand-accent { background: linear-gradient(135deg, #CCFBF1, #39C5BB, #0B7A72) !important; color: #03191C !important; }
+
+    html.theme-star #theme-backdrop { background-image: url("assets/bg-star.jpeg"); }
+    html.theme-star #theme-mascote { right: -1rem; background-image: url("assets/mascote-star.png"); }
+    html.theme-star .bg-brand-card.rounded-2xl { background-color: rgba(20, 8, 42, 0.88) !important; border-image-source: url("assets/frame-star.png") !important; }
+    html.theme-star h1, html.theme-star h2, html.theme-star h3 { font-family: 'Fredoka', sans-serif !important; color: #FFE600 !important; }
+    html.theme-star .bg-brand-accent { background: linear-gradient(135deg, #FFE600, #FF4D94, #A21CAF) !important; color: #210527 !important; }
+
+    html.theme-sailor #theme-backdrop { background-image: url("assets/bg-sailor.jpeg"); }
+    html.theme-sailor #theme-mascote { left: -1rem; background-image: url("assets/mascote-sailor.png"); }
+    html.theme-sailor .bg-brand-card.rounded-2xl { background-color: rgba(16, 7, 32, 0.88) !important; border-image-source: url("assets/frame-sailor.png") !important; }
+    html.theme-sailor h1, html.theme-sailor h2, html.theme-sailor h3 { font-family: 'Cinzel Decorative', serif !important; color: #F6E0A0 !important; }
+    html.theme-sailor .bg-brand-accent { background: linear-gradient(135deg, #FFFBEB, #E3B352, #A8761F) !important; color: #150725 !important; }
+
+    html.theme-bb #theme-backdrop { background-image: url("assets/bg-bb.jpeg"); }
+    html.theme-bb #theme-mascote { right: -1rem; background-image: url("assets/mascote-bb.png"); }
+    html.theme-bb .bg-brand-card.rounded-2xl { background-color: rgba(18, 6, 8, 0.9) !important; border-image-source: url("assets/frame-bb.png") !important; }
+    html.theme-bb h1, html.theme-bb h2, html.theme-bb h3 { font-family: 'Cinzel Decorative', serif !important; color: #FCA5A5 !important; }
+    html.theme-bb .bg-brand-accent { background: linear-gradient(135deg, #FCA5A5, #DC2626, #6B0F13) !important; color: #1A0505 !important; }
+
+    html.theme-sccp #theme-backdrop { background-image: url("assets/bg-sccp.jpeg"); }
+    html.theme-sccp #theme-mascote { left: -1rem; background-image: url("assets/mascote-sccp.png"); }
+    html.theme-sccp .bg-brand-card.rounded-2xl { background-color: rgba(10, 10, 12, 0.9) !important; border-image-source: url("assets/frame-sccp.png") !important; }
+    html.theme-sccp h1, html.theme-sccp h2, html.theme-sccp h3 { font-family: 'Barlow Condensed', sans-serif !important; text-transform: uppercase; color: #FFFFFF !important; }
+    html.theme-sccp .bg-brand-accent { background: linear-gradient(135deg, #FFFFFF, #CBD5E1, #94A3B8) !important; color: #050505 !important; }
+
+    /* Animação do Aviso da Meta Flutuante e Utilitários */
+    @keyframes flutuantePulseBar {
+      0%, 100% { box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.35), 0 0 12px rgba(245, 158, 11, 0.12); background-color: rgba(245, 158, 11, 0.12); }
+      50% { box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.85), 0 0 22px rgba(99, 102, 241, 0.28); background-color: rgba(99, 102, 241, 0.2); }
+    }
+    .banner-flutuante-pulse { animation: flutuantePulseBar 2.2s ease-in-out infinite; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #080C14; }
+    ::-webkit-scrollbar-thumb { background: #1B273F; border-radius: 9999px; }
+    input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type=number] { -moz-appearance: textfield; }
+    #confetti-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; }
+  </style>
+</head>
+<body class="min-h-screen pb-12 antialiased selection:bg-indigo-500/20 selection:text-indigo-400 flex flex-col justify-between">
+  <div id="theme-backdrop" aria-hidden="true"><div id="theme-mascote"></div></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div id="toast" role="status" class="fixed top-5 right-5 z-[70] transform translate-y-[-150%] opacity-0 transition-all duration-300 bg-brand-card border border-brand-border text-slate-200 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-md">
+    <div id="toast-icon-wrapper" class="w-7 h-7 rounded-lg bg-indigo-500/20 text-brand-accent flex items-center justify-center shrink-0"><i id="toast-icon" class="ph-bold ph-check text-base"></i></div>
+    <span id="toast-msg" class="text-xs font-semibold">Atualizado!</span>
+  </div>
+
+  <div id="audio-player-panel" class="fixed bottom-5 right-5 z-50 transform translate-y-32 opacity-0 pointer-events-none transition-all duration-500 bg-brand-card/95 border border-brand-border text-slate-200 px-4 py-3 rounded-2xl shadow-2xl backdrop-blur-md flex items-center gap-3.5 max-w-sm">
+    <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-brand-accent border border-indigo-500/30 flex items-center justify-center shrink-0"><i class="ph-bold ph-music-notes text-xl"></i></div>
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center justify-between gap-2"><span id="audio-player-title" class="text-xs font-bold text-white truncate">—</span><span id="audio-player-badge" class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold uppercase">OST</span></div>
+      <p id="audio-player-subtitle" class="text-[10px] text-slate-400 truncate">—</p>
+      <div class="flex items-center gap-2.5 mt-2">
+        <button type="button" id="btn-audio-toggle" class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs"><i id="icon-audio-play" class="ph-bold ph-pause"></i></button>
+        <input type="range" id="slider-audio-volume" min="0" max="1" step="0.05" value="0.5" class="w-full accent-indigo-500 h-1 bg-slate-700 rounded-lg cursor-pointer">
+      </div>
+    </div>
+    <div class="flex flex-col gap-1 shrink-0 border-l border-brand-border/60 pl-2">
+      <label class="p-1 rounded-lg text-slate-400 hover:text-white cursor-pointer text-xs"><i class="ph-bold ph-upload-simple"></i><input type="file" id="input-audio-file" accept="audio/*" class="hidden" /></label>
+      <button type="button" id="btn-audio-close" class="p-1 rounded-lg text-slate-400 hover:text-rose-400 text-xs"><i class="ph-bold ph-x"></i></button>
+    </div>
+  </div>
+
+  <div>
+    <header class="border-b border-brand-border bg-brand-dark/20 backdrop-blur-md sticky top-0 z-40">
+      <!-- Barra Original da Meta Flutuante -->
+      <div class="banner-flutuante-bar banner-flutuante-pulse border-b border-amber-500/40 px-4 py-2 text-amber-200 transition-colors">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2.5 text-center sm:text-left">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-amber-500/25 border border-amber-400/50 text-amber-300 shrink-0 animate-bounce">
+              <i class="ph-fill ph-warning-diamond text-sm"></i>
+            </span>
+            <p class="leading-snug">
+              <strong class="uppercase tracking-wider text-amber-400 font-extrabold">Aviso • Meta Flutuante:</strong>
+              <span>Quando você é movido para outras filas no dia, a régua oficial sobe proporcionalmente ao tempo fora da sua fila. Não se iluda com uma Nota S baseada apenas na fila fixa!</span>
+            </p>
+          </div>
+          <button type="button" id="btn-open-flutuante-alerta" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[11px] uppercase tracking-wider shrink-0 transition shadow-md flex items-center gap-1.5">
+            <i class="ph-bold ph-info"></i><span>Entender Riscos</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div id="mascote-btn" title="Clique para comemorar!" class="cursor-pointer w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-500/20 to-cyan-500/20 border border-indigo-500/30 flex items-center justify-center shrink-0 text-indigo-400 hover:scale-105 transition">
+            <i class="ph-fill ph-chart-line-up text-2xl"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white flex items-center gap-1.5"><span>Nell.Performance</span><span class="text-slate-500 font-normal">•</span><span>Performance & Cobrança</span></h1>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-bold uppercase">PTP / KPTP</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-slate-400 mt-0.5 flex-wrap">
+              <button type="button" id="btn-edit-analista" class="font-bold text-slate-200 hover:text-brand-accent flex items-center gap-1"><span id="label-analista">@Operador</span><i class="ph-bold ph-pencil-simple text-[11px]"></i></button>
+              <span>•</span>
+              <select id="select-fila-operacao" class="bg-brand-cardSubtle border border-brand-border text-slate-300 text-[11px] font-semibold rounded-lg px-2 py-0.5 cursor-pointer"></select>
+              <span>•</span>
+              <div class="inline-flex items-center gap-1 bg-brand-cardSubtle border border-brand-border rounded-lg p-0.5">
+                <button type="button" id="btn-turno-manha" class="px-2 py-0.5 rounded text-[11px] font-semibold">Manhã</button>
+                <button type="button" id="btn-turno-tarde" class="px-2 py-0.5 rounded text-[11px] font-semibold">Tarde</button>
+              </div>
+              <span class="hidden sm:inline">•</span>
+              <span class="text-[11px] text-emerald-400 font-mono hidden sm:flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Offline/Seguro</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="secret-theme-buttons" class="flex flex-wrap items-center gap-1.5"></div>
+          <label class="flex items-center gap-2 p-1.5 px-2.5 rounded-xl bg-brand-card border border-brand-border cursor-pointer">
+            <i class="ph-bold ph-sun text-xs text-amber-400"></i>
+            <input type="checkbox" id="toggle-dark-mode" checked class="sr-only peer">
+            <div class="w-8 h-4 bg-slate-700 rounded-full relative after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-full peer-checked:bg-brand-accent"></div>
+            <i class="ph-bold ph-moon-stars text-xs text-indigo-400"></i>
+          </label>
+          <button type="button" id="btn-relatorio-supervisor" class="p-2 rounded-xl bg-brand-card border border-brand-border text-slate-400 hover:text-emerald-400 text-xs flex items-center gap-1.5"><i class="ph-bold ph-chats-circle text-emerald-400 text-sm"></i><span class="hidden sm:inline font-semibold">Relatório 1-on-1</span></button>
+          <button type="button" id="btn-backup" class="p-2 rounded-xl bg-brand-card border border-brand-border text-slate-400 hover:text-white text-xs flex items-center gap-1.5"><i class="ph-bold ph-download-simple text-sm"></i><span class="hidden lg:inline">Backup</span></button>
+          <label class="p-2 rounded-xl bg-brand-card border border-brand-border text-slate-400 hover:text-white text-xs flex items-center gap-1.5 cursor-pointer"><i class="ph-bold ph-upload-simple text-sm"></i><span class="hidden lg:inline">Importar</span><input type="file" id="input-import" accept=".json,application/json" class="hidden" /></label>
+          <button type="button" id="btn-reset" class="p-2 rounded-xl bg-brand-card border border-brand-border text-slate-400 hover:text-rose-400 text-xs"><i class="ph-bold ph-arrows-counter-clockwise text-sm"></i></button>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 border-t border-brand-border/60 flex items-center gap-2 overflow-x-auto">
+        <div id="tabs-meses" class="flex items-center gap-1.5" role="tablist"></div>
+        <button type="button" id="btn-add-mes" class="px-3 py-1.5 rounded-xl border border-dashed border-brand-border text-slate-400 hover:text-white text-xs font-semibold flex items-center gap-1 shrink-0"><i class="ph-bold ph-plus"></i> Novo Mês</button>
+        <button type="button" id="btn-del-mes" class="px-2.5 py-1.5 rounded-xl border border-brand-border text-slate-500 hover:text-rose-400 text-xs font-semibold flex items-center gap-1 shrink-0 ml-auto"><i class="ph-bold ph-trash"></i> Excluir Mês</button>
+      </div>
+    </header>
+
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+      <section class="bg-brand-card border border-brand-border rounded-2xl p-4 shadow-xl flex items-center gap-4">
+        <div class="flex items-center gap-2 shrink-0 border-r border-brand-border/60 pr-4"><i class="ph-fill ph-medal text-xl text-brand-accent"></i><span class="text-xs font-bold text-white uppercase">Conquistas<br>do Mês</span></div>
+        <div class="flex-1 min-w-0 overflow-x-auto py-1"><div id="badge-container" class="flex items-center gap-3 w-max"></div></div>
+      </section>
+
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-5 shadow-xl">
+          <p class="text-xs font-semibold uppercase text-slate-400 mb-1 flex justify-between"><span>Total Pago (KPTP)</span><span class="text-emerald-400 text-[10px] bg-emerald-500/10 px-2 py-0.5 rounded font-mono font-bold">Acumulado</span></p>
+          <div class="text-2xl lg:text-3xl font-extrabold text-white font-mono" id="kpi-total-pago">R$ 0,00</div>
+          <p class="text-xs text-slate-400 mt-2">Promessas: <strong class="text-slate-300 font-mono" id="kpi-total-promessas">R$ 0,00</strong></p>
+        </div>
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-5 shadow-xl">
+          <p class="text-xs font-semibold uppercase text-slate-400 mb-1">Meta Dia (Nota B • <span id="kpi-label-turno">Tarde</span>) · <span id="kpi-fila-nome">—</span></p>
+          <div class="text-2xl lg:text-3xl font-extrabold text-amber-400 font-mono" id="kpi-meta-dia">R$ 0,00</div>
+          <p class="text-xs text-slate-400 mt-2">Ritmo p/ Nota S (130%): <strong class="text-slate-200 font-mono" id="kpi-ritmo-s">R$ 0,00</strong>/dia</p>
+          <p class="text-[11px] text-slate-500 mt-1 flex justify-between"><span>Média: <strong class="font-mono text-slate-200" id="kpi-ritmo-dia">0,0%</strong></span><span id="kpi-ritmo-status">---</span></p>
+        </div>
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-5 shadow-xl">
+          <p class="text-xs font-semibold uppercase text-slate-400 mb-1 flex justify-between"><span>Conversão PTP → KPTP</span><span class="text-cyan-400 text-[10px] bg-cyan-500/10 px-2 py-0.5 rounded font-mono font-bold">Eficácia</span></p>
+          <div class="text-2xl lg:text-3xl font-extrabold text-white font-mono" id="kpi-taxa-conversao">0,0%</div>
+          <p class="text-xs text-slate-400 mt-2 flex justify-between"><span id="kpi-dias-trabalhados">0 dias</span><span id="kpi-media-dia">Méd. R$ 0/dia</span></p>
+        </div>
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-5 shadow-xl">
+          <p class="text-xs font-semibold uppercase text-slate-400 mb-1 flex justify-between"><span>Teto Nota S (130%)</span><span class="text-slate-400 text-[10px] bg-slate-800 px-2 py-0.5 rounded font-mono" id="kpi-meta-badge">Oficial</span></p>
+          <div class="text-2xl lg:text-3xl font-extrabold text-white font-mono" id="kpi-meta-mes">R$ 0,00</div>
+          <p class="text-xs text-slate-400 mt-2 flex justify-between"><span>Falta p/ S: <strong class="text-indigo-400 font-mono" id="kpi-falta-recuperar">R$ 0,00</strong></span><span class="font-mono" id="kpi-pct-atingimento">0,0%</span></p>
+          <p class="text-[11px] text-slate-500 mt-1">Estimativa: <strong class="font-mono text-emerald-400" id="kpi-projecao-fechamento">R$ 0,00</strong></p>
+        </div>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <section class="lg:col-span-4 space-y-6">
+          <div class="bg-brand-card border border-brand-border rounded-2xl p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-brand-border pb-3">
+              <div><h3 class="text-sm font-bold text-white flex items-center gap-2"><i class="ph-bold ph-target text-brand-accent"></i><span id="donut-titulo">Atingimento (Base 100% = B)</span></h3><p class="text-xs text-slate-400" id="donut-meta-mes">—</p></div>
+              <div id="badge-tier-top" class="px-3 py-1 rounded-xl text-xs font-black font-mono border">NOTA --</div>
+            </div>
+            <div class="relative w-full h-48 flex items-center justify-center">
+              <canvas id="chartMetaDonut"></canvas>
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                <span class="text-[10px] uppercase font-bold text-slate-400">Nota Atual</span>
+                <div id="center-tier-letter" class="text-4xl font-black font-mono">--</div>
+                <span id="center-tier-percent" class="text-xs font-bold font-mono text-slate-200 mt-1">0,0%</span>
+              </div>
+            </div>
+
+            <!-- Box Original de Aviso da Meta Flutuante no Card -->
+            <div id="card-flutuante-warning" class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-300 flex items-start gap-2">
+              <i class="ph-bold ph-warning-circle text-amber-400 text-sm shrink-0 mt-0.5"></i>
+              <span id="txt-card-flutuante-warning">Cálculo baseado na <strong>Fila Fixa</strong> (Nota B = 100%). Se houve atuação em outras filas no mês, a Meta Flutuante exigirá um teto maior.</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-brand-border text-xs">
+              <div class="p-2 rounded-xl bg-brand-cardSubtle border border-brand-border"><span class="text-[10px] uppercase text-slate-400 block">Total Pago</span><span class="text-xs font-bold font-mono text-emerald-400" id="donut-pago-lbl">R$ 0,00</span></div>
+              <div class="p-2 rounded-xl bg-brand-cardSubtle border border-brand-border"><span class="text-[10px] uppercase text-slate-400 block">Falta p/ S (130%)</span><span class="text-xs font-bold font-mono text-indigo-400" id="donut-falta-lbl">R$ 0,00</span></div>
+            </div>
+          </div>
+
+          <div class="bg-brand-card border border-brand-border rounded-2xl p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-brand-border pb-3">
+              <h3 class="text-sm font-bold text-white flex items-center gap-2"><i class="ph-bold ph-ranking text-amber-400"></i><span id="regua-titulo">Régua da Fila (B = 100%)</span></h3>
+              <button type="button" id="btn-open-meta-modal" class="p-1.5 text-xs rounded-lg bg-brand-cardSubtle border border-brand-border text-slate-300"><i class="ph-bold ph-sliders"></i></button>
+            </div>
+            <div class="overflow-hidden rounded-xl border border-brand-border">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead><tr class="bg-indigo-600/90 text-white uppercase text-[10px] font-bold"><th class="py-2.5 px-3">Nota</th><th class="py-2.5 px-3">Piso</th><th class="py-2.5 px-3">Teto</th></tr></thead>
+                <tbody id="table-tiers-body" class="divide-y divide-brand-border font-mono"></tbody>
+              </table>
+            </div>
+            <div class="p-3.5 rounded-xl bg-brand-cardSubtle border border-brand-border flex items-center justify-between text-xs">
+              <div><span class="text-[10px] text-slate-400 uppercase block">Falta p/ Próxima</span><span id="txt-prox-nota" class="font-bold text-white">—</span></div>
+              <span id="val-prox-nota" class="font-bold font-mono text-brand-accent text-sm">R$ 0,00</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="lg:col-span-8 space-y-6">
+          <div class="bg-brand-card border border-brand-border rounded-2xl p-6 shadow-xl space-y-3">
+            <div class="flex items-center justify-between border-b border-brand-border pb-3">
+              <div><h3 class="text-sm font-bold text-white flex items-center gap-2"><i class="ph-bold ph-chart-bar text-emerald-400"></i><span>Evolução Diária (KPTP)</span></h3><p class="text-xs text-slate-400">Ritmo real x Necessário (Nota S • 130%)</p></div>
+            </div>
+            <div class="relative w-full h-40"><canvas id="chartDailyBar"></canvas></div>
+          </div>
+
+          <div class="bg-brand-card border border-brand-border rounded-2xl p-4 sm:p-6 shadow-xl space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-brand-border pb-3">
+              <div><h3 class="text-sm font-bold text-white flex items-center gap-2"><i class="ph-bold ph-table text-brand-accent"></i><span>Lançamentos (<span id="table-mes-nome">—</span>)</span></h3></div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" id="btn-scroll-hoje" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-amber-500/15 border border-amber-500/40 hover:bg-amber-500/25 text-amber-300 transition flex items-center gap-1.5"><i class="ph-bold ph-calendar-check"></i> Ir p/ Hoje</button>
+                <button type="button" id="btn-add-dia" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-brand-cardSubtle border border-brand-border hover:border-brand-accent text-slate-200 flex items-center gap-1.5"><i class="ph-bold ph-plus-circle"></i> Novo Dia</button>
+              </div>
+            </div>
+            <div id="table-scroll-container" class="overflow-x-auto rounded-xl border border-brand-border max-h-[540px] overflow-y-auto">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead class="sticky top-0 z-10 bg-brand-cardSubtle border-b border-brand-border text-slate-400 uppercase text-[10px]">
+                  <tr><th class="py-3 px-2 w-16">Data</th><th class="py-3 px-2 w-20">Status</th><th class="py-3 px-2 w-32">Fila do Dia</th><th class="py-3 px-1 w-14 text-center">Qtd</th><th class="py-3 px-2">PTP (R$)</th><th class="py-3 px-1 w-14 text-center">Qtd</th><th class="py-3 px-2">KPTP (R$)</th><th class="py-3 px-2 text-center w-20">Meta (%)</th><th class="py-3 px-1 w-9"></th></tr>
+                </thead>
+                <tbody id="table-dias-body" class="divide-y divide-brand-border font-mono"></tbody>
+              </table>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 rounded-xl border border-brand-border bg-brand-cardSubtle p-3 text-xs font-mono">
+              <div><span class="text-[10px] uppercase text-slate-400 block font-sans">Total PTP</span><strong class="text-indigo-400 text-sm" id="tfoot-total-ptp">R$ 0,00</strong><span class="text-[10px] text-slate-500 block" id="tfoot-qtd-ptp">0 acordos</span></div>
+              <div><span class="text-[10px] uppercase text-slate-400 block font-sans">Total KPTP</span><strong class="text-emerald-400 text-sm" id="tfoot-total-kptp">R$ 0,00</strong><span class="text-[10px] text-slate-500 block" id="tfoot-qtd-kptp">0 acordos</span></div>
+              <div><span class="text-[10px] uppercase text-slate-400 block font-sans">Dias</span><strong class="text-slate-200 text-sm" id="tfoot-dias-count">0</strong><span class="text-[10px] text-slate-500 block" id="tfoot-dias-uteis">0 úteis</span></div>
+              <div><span class="text-[10px] uppercase text-slate-400 block font-sans">Quebra Total</span><strong class="text-rose-400 text-sm" id="tfoot-quebra-val">R$ 0,00</strong></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-4 border-t border-brand-border/60 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-4">
+    <span>Desenvolvido por <strong class="text-slate-200">Nelliel</strong></span>
+    <span class="font-mono text-slate-400">Nell.Performance</span>
+  </footer>
+
+  <!-- Modal Original Completo da Meta Flutuante -->
+  <div id="modal-flutuante-alerta" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto" role="dialog" aria-labelledby="titulo-alerta-flutuante">
+    <div class="bg-brand-card border-2 border-amber-500/70 rounded-3xl p-6 sm:p-8 max-w-xl w-full shadow-2xl shadow-amber-950/50 relative space-y-5 my-auto">
+      <div class="flex items-start justify-between gap-4 border-b border-brand-border pb-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center shrink-0 text-2xl animate-pulse">
+            <i class="ph-fill ph-warning-octagon"></i>
+          </div>
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold">Atenção Operacional</span>
+            <h2 id="titulo-alerta-flutuante" class="text-lg sm:text-xl font-extrabold text-white mt-1">Cuidado com a Meta Flutuante!</h2>
+          </div>
+        </div>
+        <button type="button" data-close="modal-flutuante-alerta" class="text-slate-400 hover:text-white p-1.5 rounded-lg transition"><i class="ph-bold ph-x text-lg"></i></button>
+      </div>
+
+      <div class="space-y-3.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-200 space-y-1">
+          <p class="font-bold text-rose-300 flex items-center gap-1.5"><i class="ph-bold ph-shield-warning text-base"></i> Não se engane com uma "Nota S" aparente!</p>
+          <p class="text-xs leading-relaxed">Quando você é deslocado durante o dia para filas com meta mais alta (como <strong>S0 HA & PUB</strong> ou <strong>S1 Public</strong>), a régua da operação sobe proporcionalmente ao tempo em que você ficou nessas filas.</p>
+        </div>
+
+        <ul class="space-y-2.5 text-xs text-slate-300">
+          <li class="flex items-start gap-2.5">
+            <i class="ph-fill ph-check-circle text-emerald-400 text-base shrink-0 mt-0.5"></i>
+            <span><strong>Seu KPTP continua valendo 100%:</strong> Todo pagamento gerado em qualquer fila entra na sua soma total do mês.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i class="ph-fill ph-trend-up text-amber-400 text-base shrink-0 mt-0.5"></i>
+            <span><strong>A régua sobe sem aviso em tempo real:</strong> Como o operador não vê o percentual exato de tempo por fila, olhar apenas a meta fixa da fila de origem pode dar a falsa sensação de meta batida.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i class="ph-fill ph-sliders-horizontal text-cyan-400 text-base shrink-0 mt-0.5"></i>
+            <span><strong>Como usar no Tracker:</strong> Na tabela de lançamentos, use a coluna <strong>"Fila do Dia"</strong> para marcar a fila em que você ficou mais tempo naquele dia. O sistema ajustará a referência diária e avisará no painel que sua meta está sob efeito da <strong>Meta Flutuante</strong>.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="pt-3 border-t border-brand-border flex flex-col sm:flex-row items-center justify-between gap-3">
+        <label class="flex items-center gap-2 text-xs text-slate-400 cursor-pointer select-none">
+          <input type="checkbox" id="chk-nao-mostrar-flutuante" class="rounded border-brand-border bg-brand-dark text-amber-500 focus:ring-amber-500">
+          <span>Não abrir este pop-up automaticamente de novo</span>
+        </label>
+        <button type="button" id="btn-confirm-flutuante-alerta" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-indigo-600 hover:from-amber-400 hover:to-indigo-500 text-white font-extrabold text-xs uppercase tracking-wider shadow-lg transition">
+          Entendi os Riscos
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Demais Modais -->
+  <div id="modal-welcome" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-brand-card border border-brand-border rounded-3xl p-6 max-w-md w-full space-y-5">
+      <h2 class="text-xl font-extrabold text-white text-center">Bem-vindo ao Nell.Performance!</h2>
+      <form id="form-welcome" class="space-y-4">
+        <div><label class="block text-xs font-bold uppercase text-slate-400 mb-1">Seu Nome</label><input type="text" id="input-welcome-name" placeholder="Ex: Nelliel" required class="w-full px-4 py-2.5 bg-brand-cardSubtle border border-brand-border rounded-xl text-sm text-white" /></div>
+        <div><label class="block text-xs font-bold uppercase text-slate-400 mb-1">Fila de Origem</label><select id="select-welcome-fila" class="w-full px-3 py-2.5 bg-brand-cardSubtle border border-brand-border rounded-xl text-xs text-white"></select></div>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="flex items-center gap-2 p-3 bg-brand-cardSubtle border border-brand-border rounded-xl text-xs text-white"><input type="radio" name="welcome-turno" value="manha"> Manhã</label>
+          <label class="flex items-center gap-2 p-3 bg-brand-cardSubtle border border-brand-border rounded-xl text-xs text-white"><input type="radio" name="welcome-turno" value="tarde" checked> Tarde</label>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 text-white font-bold text-sm">Começar</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-metas" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-brand-card border border-brand-border rounded-3xl p-6 max-w-md w-full space-y-4">
+      <div class="flex justify-between border-b border-brand-border pb-3"><h3 class="text-base font-bold text-white">Ajustar Metas (<span id="modal-metas-mes-nome"></span>)</h3><button type="button" data-close="modal-metas" class="text-slate-400"><i class="ph-bold ph-x"></i></button></div>
+      <div>
+        <label class="block text-xs font-bold text-brand-accent mb-1">Teto da Nota S (130% da Meta B)</label>
+        <input type="text" id="input-tier-s" class="w-full p-2.5 bg-brand-dark border border-brand-border rounded-lg text-sm font-mono text-white" />
+        <p class="text-[11px] text-slate-400 mt-1.5">A régua calcula automaticamente: <strong>S = 130%</strong>, <strong>A = 120%</strong>, <strong>B+ = 110%</strong>, <strong>B = 100%</strong> (meta base) e <strong>C = 85%</strong>.</p>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-brand-border">
+        <button type="button" data-close="modal-metas" class="px-3 py-1.5 rounded-xl text-xs text-slate-300 bg-brand-cardSubtle">Cancelar</button>
+        <button type="button" id="btn-save-modal-metas" class="px-4 py-1.5 rounded-xl text-xs font-bold text-white bg-indigo-600">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-novo-mes" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-brand-card border border-brand-border rounded-3xl p-6 max-w-sm w-full space-y-4">
+      <div class="flex justify-between border-b border-brand-border pb-3"><h3 class="text-sm font-bold text-white">Criar Novo Mês</h3><button type="button" data-close="modal-novo-mes" class="text-slate-400"><i class="ph-bold ph-x"></i></button></div>
+      <div><label class="block text-xs font-bold text-slate-400 mb-1">Nome do Mês (ou código secreto)</label><input type="text" id="input-nome-novo-mes" placeholder="Ex: Abril" class="w-full px-3 py-2 bg-brand-dark border border-brand-border rounded-xl text-xs text-white" /></div>
+      <div><label class="block text-xs font-bold text-slate-400 mb-1">Dias</label><select id="select-dias-novo-mes" class="w-full px-3 py-2 bg-brand-dark border border-brand-border rounded-xl text-xs text-white"><option value="30" selected>30 Dias</option><option value="31">31 Dias</option><option value="28">28 Dias</option></select></div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-brand-border">
+        <button type="button" data-close="modal-novo-mes" class="px-3 py-1.5 rounded-xl text-xs text-slate-300 bg-brand-cardSubtle">Cancelar</button>
+        <button type="button" id="btn-confirm-novo-mes" class="px-4 py-1.5 rounded-xl text-xs font-bold text-white bg-indigo-600">Criar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+
+    const STORAGE_KEY = 'nell_performance_tracker_v5';
+    const LEGACY_STORAGE_KEY = '99pay_cobranca_tracker_v5';
+    const THEME_KEY = 'nell_performance_theme';
+    const FLUTUANTE_ALERT_KEY = 'nell_performance_flutuante_alerta_visto';
+    const MAX = Number.MAX_SAFE_INTEGER;
+
+    const store = {
+      get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+      set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} },
+      del: (k) => { try { localStorage.removeItem(k); } catch (e) {} }
+    };
+
+    const corTier = {
+      S:    { corTexto: '#38BDF8', corBg: 'rgba(56, 189, 248, 0.15)', corBorda: '#38BDF8', pctLabel: '130%' },
+      A:    { corTexto: '#4ADE80', corBg: 'rgba(74, 222, 128, 0.15)', corBorda: '#4ADE80', pctLabel: '120%' },
+      'B+': { corTexto: '#A3E635', corBg: 'rgba(163, 230, 53, 0.15)', corBorda: '#A3E635', pctLabel: '110%' },
+      B:    { corTexto: '#FACC15', corBg: 'rgba(250, 204, 21, 0.15)', corBorda: '#FACC15', pctLabel: '100%' },
+      C:    { corTexto: '#818CF8', corBg: 'rgba(129, 140, 248, 0.15)', corBorda: '#818CF8', pctLabel: '85%' },
+      D:    { corTexto: '#F87171', corBg: 'rgba(248, 113, 113, 0.15)', corBorda: '#F87171', pctLabel: '0%' }
+    };
+
+    const FILAS_CONFIG = {
+      DIDIBR2_S0_HA_PUB: { nome: 'S0 HA & PUB', curto: 'S0 HA&PUB', turnos: { manha: { metaDiaOficial: 32631.58, diasUteis: 19, metaS: 806000 }, tarde: { metaDiaOficial: 11842.11, diasUteis: 19, metaS: 292500 } } },
+      DIDIBR2_S0_FPD: { nome: 'S0 FPD', curto: 'S0 FPD', turnos: { manha: { metaDiaOficial: 26315.79, diasUteis: 19, metaS: 650000 }, tarde: { metaDiaOficial: 8947.37, diasUteis: 19, metaS: 221000 } } },
+      DIDIBR2_S1_Public: { nome: 'S1 Public', curto: 'S1 Public', turnos: { manha: { metaDiaOficial: 9523.81, diasUteis: 21, metaS: 260000 }, tarde: { metaDiaOficial: 6904.76, diasUteis: 21, metaS: 188500 } } },
+      DIDIBR2_S1S2_HighAmount: { nome: 'S1 & S2 High Amount', curto: 'S1S2 HA', turnos: { manha: { metaDiaOficial: 9523.81, diasUteis: 21, metaS: 260000 }, tarde: { metaDiaOficial: 3857.14, diasUteis: 21, metaS: 105300 } } },
+      DIDIBR2_S1S2_Renego: { nome: 'S1 & S2 Reneg', curto: 'S1S2 Reneg', turnos: { manha: { metaDiaOficial: 761.90, diasUteis: 21, metaS: 20800 }, tarde: { metaDiaOficial: 428.57, diasUteis: 21, metaS: 11700 } } },
+      DIDIBR2_S1S2_FPD: { nome: 'S1 & S2 FPD', curto: 'S1S2 FPD', turnos: { manha: { metaDiaOficial: 4761.90, diasUteis: 21, metaS: 130000 }, tarde: { metaDiaOficial: 2857.14, diasUteis: 21, metaS: 78000 } } }
+    };
+
+    const SECRET_THEMES_META = [
+      { key: 'gtavi',  flag: 'gtaViUnlocked',     label: 'Vice Neon', code: ['VICE', 'GTA6', 'GTAVI', 'LEONIDA'], toast: '🌴 Vice Neon ativado!' },
+      { key: 'ds3',    flag: 'ds3Unlocked',       label: 'Lothric',   code: ['DS3', 'DARKSOULS3', 'DARKSOULSIII', 'LOTHRIC'], toast: '🔥 Dark Souls III ativado!' },
+      { key: 'dk',     flag: 'easterEggUnlocked', label: 'Jungle',    code: ['DK'], toast: '🍌 Donkey Kong ativado!' },
+      { key: 'pink',   flag: 'pinkUnlocked',      label: 'Pink',      code: ['PINK'], toast: '🌸 Pink Velvet ativado!' },
+      { key: 'miku',   flag: 'mikuUnlocked',      label: 'Miku 01',   code: ['MIKU', 'HATSUNEMIKU', '01', 'VOCALOID'], toast: '🎤 Hatsune Miku ativado!' },
+      { key: 'star',   flag: 'starUnlocked',      label: 'Mewni',     code: ['STAR', 'STARVS', 'MEWNI', 'BUTTERFLY'], toast: '🪄 Mewni Magic ativado!' },
+      { key: 'sailor', flag: 'sailorUnlocked',    label: 'Moon',      code: ['MOON', 'SAILOR', 'SAILORMOON', 'USAGI'], toast: '🌙 Sailor Moon ativado!' },
+      { key: 'bb',     flag: 'bbUnlocked',        label: 'Yharnam',   code: ['BB', 'BLOODBORNE', 'YHARNAM', 'HUNTER', 'CACADOR'], toast: '🩸 Bloodborne ativado!' },
+      { key: 'sccp',   flag: 'sccpUnlocked',      label: 'Fiel',      code: ['SCCP', 'CORINTHIANS', 'TIMAO', 'TIMÃO', 'FIEL', 'MOSQUETEIRO', '1910'], toast: '⚫⚪ Corinthians ativado!' }
+    ];
+
+    function gerarDiasMes(total, sufixo, folgas = []) {
+      const dias = [];
+      for (let i = 1; i <= total; i++) {
+        dias.push({ data: `${String(i).padStart(2, '0')}/${sufixo}`, tipo: folgas.includes(i) ? 'folga' : 'trabalho', filaDia: 'origem', ptp: 0, kptp: 0, ptpQtd: 0, kptpQtd: 0 });
+      }
+      return dias;
+    }
+
+    let appState = {
+      analista: '', filaAtiva: 'DIDIBR2_S1S2_HighAmount', turnoAtivo: 'tarde', mesAtivo: 'novembro',
+      meses: {
+        novembro: { nome: 'Novembro', meta: 105300, dias: gerarDiasMes(30, 'nov', [1, 7, 8, 15, 21, 22, 29, 30]).map(d => d.data === '02/nov' ? { ...d, tipo: 'feriado' } : d) },
+        dezembro: { nome: 'Dezembro', meta: 105300, dias: gerarDiasMes(31, 'dez', [6, 7, 13, 14, 20, 21, 25, 27, 28, 31]) },
+        janeiro: { nome: 'Janeiro', meta: 105300, dias: gerarDiasMes(31, 'jan', [1, 3, 4, 10, 11, 17, 18, 24, 25, 31]) },
+        fevereiro: { nome: 'Fevereiro', meta: 105300, dias: gerarDiasMes(28, 'fev', [1, 7, 8, 14, 15, 21, 22]) }
+      }
+    };
+
+    let metaDonutChart = null, dailyBarChart = null;
+    const nfBRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+    const nfNum1 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const nfDec2 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtBRL = (v) => nfBRL.format(Number(v) || 0);
+    const fmtNum = (v, d = 1) => d === 0 ? Math.round(Number(v) || 0).toString() : nfNum1.format(Number(v) || 0);
+    const fmtDec = (v) => (Number(v) > 0 ? nfDec2.format(Number(v)) : '');
+
+    function parseCurrency(str) {
+      if (typeof str === 'number') return str;
+      if (!str) return 0;
+      let clean = String(str).replace(/[^\d.,-]/g, '').trim();
+      if (clean.includes(',') && clean.includes('.')) clean = clean.replace(/\./g, '').replace(',', '.');
+      else if (clean.includes(',')) clean = clean.replace(/,/g, '.');
+      return parseFloat(clean) || 0;
+    }
+
+    /**
+     * Régua Oficial da Operação (Meta Base = Nota B = 100%):
+     * S  = 130% da Meta B (1.30 * metaB)
+     * A  = 120% da Meta B (1.20 * metaB)
+     * B+ = 110% da Meta B (1.10 * metaB)
+     * B  = 100% da Meta B (1.00 * metaB) -> Meta individual base
+     * C  =  85% da Meta B (0.85 * metaB)
+     * D  =   0% a < 85%
+     */
+    function construirFaixasPorMetaS(metaS) {
+      const s = Math.max(1000, Number(metaS) || 105300);
+      const metaBaseB = s / 1.30; // 100% (Nota B = Meta Individual Base)
+
+      const pisoS  = Math.round(metaBaseB * 1.30); // 130%
+      const pisoA  = Math.round(metaBaseB * 1.20); // 120%
+      const pisoBp = Math.round(metaBaseB * 1.10); // 110%
+      const pisoB  = Math.round(metaBaseB * 1.00); // 100%
+      const pisoC  = Math.round(metaBaseB * 0.85); // 85%
+
+      return [
+        { nota: 'S',  min: pisoS,  max: MAX,           ...corTier.S },
+        { nota: 'A',  min: pisoA,  max: pisoS - 0.01,  ...corTier.A },
+        { nota: 'B+', min: pisoBp, max: pisoA - 0.01,  ...corTier['B+'] },
+        { nota: 'B',  min: pisoB,  max: pisoBp - 0.01, ...corTier.B },
+        { nota: 'C',  min: pisoC,  max: pisoB - 0.01,  ...corTier.C },
+        { nota: 'D',  min: 0,      max: pisoC - 0.01,  ...corTier.D }
+      ];
+    }
+
+    function getTurnoConfigAtual() {
+      const f = FILAS_CONFIG[appState.filaAtiva] || FILAS_CONFIG.DIDIBR2_S1S2_HighAmount;
+      return f.turnos[appState.turnoAtivo === 'manha' ? 'manha' : 'tarde'];
+    }
+
+    function getMetaDiaParaFila(filaKey) {
+      const k = (!filaKey || filaKey === 'origem' || !FILAS_CONFIG[filaKey]) ? appState.filaAtiva : filaKey;
+      const f = FILAS_CONFIG[k] || FILAS_CONFIG.DIDIBR2_S1S2_HighAmount;
+      return f.turnos[appState.turnoAtivo === 'manha' ? 'manha' : 'tarde'].metaDiaOficial;
+    }
+
+    function showToast(msg, ok = true) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').innerText = msg;
+      document.getElementById('toast-icon').className = ok ? 'ph-bold ph-check text-base text-brand-accent' : 'ph-bold ph-warning-circle text-base text-rose-400';
+      t.classList.remove('translate-y-[-150%]', 'opacity-0');
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => t.classList.add('translate-y-[-150%]', 'opacity-0'), 3000);
+    }
+
+    function abrirModal(id) { const m = document.getElementById(id); if (m) { m.classList.remove('hidden'); m.classList.add('flex'); } }
+    function fecharModal(id) { const m = document.getElementById(id); if (m) { m.classList.add('hidden'); m.classList.remove('flex'); } }
+    function saveState() { store.set(STORAGE_KEY, JSON.stringify(appState)); }
+
+    function loadState() {
+      const raw = store.get(STORAGE_KEY) || store.get(LEGACY_STORAGE_KEY);
+      if (!raw) return;
+      try {
+        const p = JSON.parse(raw);
+        if (p && p.meses) appState = { ...appState, ...p };
+      } catch (e) {}
+    }
+
+    function calculateMetrics() {
+      const mes = appState.meses[appState.mesAtivo];
+      const cfg = getTurnoConfigAtual();
+      const metaBaseS = Number(mes.meta) || cfg.metaS; // Valor referente a 130% (Nota S)
+      const metaDiaOrigem = (metaBaseS / 1.30) / cfg.diasUteis; // Meta dia oficial (100% = Nota B)
+      let totalPtp = 0, totalKptp = 0, ptpQtd = 0, kptpQtd = 0, diasTrab = 0, diasRest = 0, diasUteis = 0, somaMetaBase = 0, diasFlut = 0, streak = 0, maxRate = 0;
+
+      mes.dias.forEach(d => {
+        totalPtp += Number(d.ptp) || 0;
+        totalKptp += Number(d.kptp) || 0;
+        ptpQtd += Number(d.ptpQtd) || 0;
+        kptpQtd += Number(d.kptpQtd) || 0;
+        const metaDia = getMetaDiaParaFila(d.filaDia);
+        if (d.tipo === 'trabalho') {
+          diasUteis++;
+          if (d.filaDia && d.filaDia !== 'origem' && d.filaDia !== appState.filaAtiva) { diasFlut++; somaMetaBase += metaDia; }
+          else somaMetaBase += metaDiaOrigem;
+          if (d.kptp > 0 || d.ptp > 0 || d.ptpQtd > 0 || d.kptpQtd > 0) {
+            diasTrab++;
+            const rate = metaDia > 0 ? d.kptp / metaDia : 0;
+            if (rate >= 1) streak++; else streak = 0;
+            if (rate > maxRate) maxRate = rate;
+          } else diasRest++;
+        } else if (d.kptp > 0 || d.ptp > 0) diasTrab++;
+      });
+
+      const metaS = diasFlut > 0 ? Math.round(metaBaseS * ((somaMetaBase / (diasUteis || cfg.diasUteis)) / metaDiaOrigem)) : metaBaseS;
+      const metaB100 = metaS / 1.30; // Meta base individual (100% = Nota B)
+      const faixas = construirFaixasPorMetaS(metaS);
+      let tierInfo = faixas[faixas.length - 1];
+      for (let i = 0; i < faixas.length; i++) {
+        if (totalKptp >= faixas[i].min) {
+          const prox = i > 0 ? faixas[i - 1] : null;
+          tierInfo = { ...faixas[i], proxNota: prox ? prox.nota : null, faltaParaProx: prox ? Math.max(0, prox.min - totalKptp) : 0 };
+          break;
+        }
+      }
+      const mediaDia = diasTrab > 0 ? totalKptp / diasTrab : 0;
+      const metaDiaS = metaS / cfg.diasUteis;
+      return {
+        totalPtp,
+        totalKptp,
+        ptpQtd,
+        kptpQtd,
+        meta: metaS,
+        metaB100,
+        metaBase: metaBaseS,
+        diasFlut,
+        falta: Math.max(0, metaS - totalKptp),
+        pctMeta: metaB100 > 0 ? (totalKptp / metaB100) * 100 : 0, // Porcentagem oficial sobre a Meta B (100% -> 130% = Nota S)
+        pctConv: totalPtp > 0 ? (totalKptp / totalPtp) * 100 : 0,
+        diasTrab,
+        diasRest,
+        diasUteis,
+        mediaDia,
+        metaDia: metaDiaOrigem,
+        metaDiaS,
+        pctRitmo: metaDiaS > 0 ? (mediaDia / metaDiaS) * 100 : 0,
+        streak,
+        maxRate,
+        faixas,
+        tierInfo
+      };
+    }
+
+    function isDiaHoje(diaStr) {
+      const hoje = new Date();
+      const diaNum = parseInt(String(diaStr).split('/')[0], 10);
+      if (diaNum !== hoje.getDate()) return false;
+      const mesesMapa = { jan: 0, fev: 1, mar: 2, abr: 3, mai: 4, jun: 5, jul: 6, ago: 7, set: 8, out: 9, nov: 10, dez: 11 };
+      const sufixo = String(diaStr).split('/')[1]?.toLowerCase().slice(0, 3);
+      return sufixo && mesesMapa[sufixo] === hoje.getMonth();
+    }
+
+    function updateUI() {
+      const mes = appState.meses[appState.mesAtivo];
+      const m = calculateMetrics();
+      const fila = FILAS_CONFIG[appState.filaAtiva] || FILAS_CONFIG.DIDIBR2_S1S2_HighAmount;
+      const isManha = appState.turnoAtivo === 'manha';
+
+      document.getElementById('label-analista').innerText = `@${appState.analista || 'Operador'}`;
+      document.getElementById('select-fila-operacao').value = appState.filaAtiva;
+      document.getElementById('btn-turno-manha').className = isManha ? 'px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/20 text-amber-400' : 'px-2 py-0.5 rounded text-[11px] text-slate-400';
+      document.getElementById('btn-turno-tarde').className = !isManha ? 'px-2 py-0.5 rounded text-[11px] font-bold bg-indigo-500/20 text-indigo-400' : 'px-2 py-0.5 rounded text-[11px] text-slate-400';
+
+      document.getElementById('kpi-total-pago').innerText = fmtBRL(m.totalKptp);
+      document.getElementById('kpi-total-promessas').innerText = fmtBRL(m.totalPtp);
+      document.getElementById('kpi-label-turno').innerText = isManha ? 'Manhã' : 'Tarde';
+      document.getElementById('kpi-fila-nome').innerText = fila.nome;
+      document.getElementById('kpi-meta-dia').innerText = fmtBRL(m.metaDia);
+      document.getElementById('kpi-ritmo-s').innerText = fmtBRL(m.metaDiaS);
+      document.getElementById('kpi-ritmo-dia').innerText = `${fmtNum(m.pctRitmo)}%`;
+      document.getElementById('kpi-ritmo-status').innerText = m.diasTrab === 0 ? 'Sem lançamentos' : (m.pctRitmo >= 100 ? '🔥 No ritmo S!' : '⚠️ Abaixo');
+      document.getElementById('kpi-taxa-conversao').innerText = `${fmtNum(m.pctConv)}%`;
+      document.getElementById('kpi-dias-trabalhados').innerText = `${m.diasTrab} dias lançados`;
+      document.getElementById('kpi-media-dia').innerText = `Méd. ${fmtBRL(m.mediaDia)}/dia`;
+      document.getElementById('kpi-meta-mes').innerText = fmtBRL(m.meta);
+      document.getElementById('kpi-falta-recuperar').innerText = fmtBRL(m.falta);
+      document.getElementById('kpi-pct-atingimento').innerText = `${fmtNum(m.pctMeta)}%`;
+      document.getElementById('kpi-projecao-fechamento').innerText = fmtBRL(m.totalKptp + (m.mediaDia * m.diasRest));
+
+      const badgeMeta = document.getElementById('kpi-meta-badge');
+      const donutTit = document.getElementById('donut-titulo');
+      const reguaTit = document.getElementById('regua-titulo');
+      const txtWarn = document.getElementById('txt-card-flutuante-warning');
+
+      if (m.diasFlut > 0) {
+        badgeMeta.innerText = `Flutuante (${m.diasFlut}d)`;
+        badgeMeta.className = 'text-purple-300 text-[10px] bg-purple-500/15 px-2 py-0.5 rounded border border-purple-500/40 font-mono font-bold';
+        donutTit.innerText = 'Atingimento (Flutuante)';
+        reguaTit.innerText = 'Régua Flutuante (B = 100%)';
+        txtWarn.innerHTML = `<strong>Régua Recalculada (${m.diasFlut}d em outra fila):</strong> Piso S (130%) estimado subiu de <strong>${fmtBRL(m.metaBase)}</strong> para <strong>${fmtBRL(m.meta)}</strong> para evitar falsa ilusão de nota.`;
+      } else {
+        badgeMeta.innerText = 'Oficial';
+        badgeMeta.className = 'text-slate-400 text-[10px] bg-slate-800 px-2 py-0.5 rounded font-mono';
+        donutTit.innerText = 'Atingimento (Base 100% = B)';
+        reguaTit.innerText = 'Régua da Fila (B = 100%)';
+        txtWarn.innerHTML = `Cálculo baseado na <strong>Fila Fixa</strong> (Meta B = <strong>${fmtBRL(m.metaB100)}</strong> = 100% | Nota S = 130%). Se houve atuação em outras filas no mês, a Meta Flutuante exigirá um teto maior.`;
+      }
+
+      document.getElementById('donut-meta-mes').innerText = `${mes.nome} • Base B (100%): ${fmtBRL(m.metaB100)}`;
+      document.getElementById('donut-pago-lbl').innerText = fmtBRL(m.totalKptp);
+      document.getElementById('donut-falta-lbl').innerText = fmtBRL(m.falta);
+      document.getElementById('center-tier-letter').innerText = m.tierInfo.nota;
+      document.getElementById('center-tier-letter').style.color = m.tierInfo.corTexto;
+      document.getElementById('center-tier-percent').innerText = `${fmtNum(m.pctMeta)}%`;
+      const bTop = document.getElementById('badge-tier-top');
+      bTop.innerText = `NOTA ${m.tierInfo.nota}`; bTop.style.color = m.tierInfo.corTexto; bTop.style.borderColor = m.tierInfo.corBorda;
+      document.getElementById('txt-prox-nota').innerText = m.tierInfo.proxNota ? `Subir para Nota ${m.tierInfo.proxNota}` : 'Nota máxima (S • 130%)';
+      document.getElementById('val-prox-nota').innerText = m.tierInfo.proxNota ? fmtBRL(m.tierInfo.faltaParaProx) : 'Superada!';
+
+      document.getElementById('table-mes-nome').innerText = mes.nome;
+      document.getElementById('tfoot-total-ptp').innerText = fmtBRL(m.totalPtp);
+      document.getElementById('tfoot-total-kptp').innerText = fmtBRL(m.totalKptp);
+      document.getElementById('tfoot-qtd-ptp').innerText = `${m.ptpQtd} acordos`;
+      document.getElementById('tfoot-qtd-kptp').innerText = `${m.kptpQtd} acordos`;
+      document.getElementById('tfoot-dias-count').innerText = `${mes.dias.length} total`;
+      document.getElementById('tfoot-dias-uteis').innerText = `${m.diasUteis} úteis`;
+      document.getElementById('tfoot-quebra-val').innerText = fmtBRL(Math.max(0, m.totalPtp - m.totalKptp));
+
+      const badgeBox = document.getElementById('badge-container');
+      const mkBadge = (icon, tit, desc, ok, cor) => `<div class="flex items-center gap-2.5 p-2 pr-3.5 rounded-xl border ${ok ? `bg-${cor}-500/10 border-${cor}-500/30` : 'bg-brand-cardSubtle border-brand-border opacity-50'} shrink-0"><div class="w-8 h-8 rounded-lg bg-brand-dark/50 text-${cor}-400 flex items-center justify-center"><i class="ph-fill ${icon}"></i></div><div><strong class="text-[11px] text-${cor}-400 uppercase block">${tit}</strong><span class="text-[9px] text-slate-500">${desc}</span></div></div>`;
+      badgeBox.innerHTML = [
+        mkBadge('ph-crosshair', 'Sniper', 'Conversão ≥ 70%', m.pctConv >= 70 && m.diasTrab >= 5, 'cyan'),
+        mkBadge('ph-fire', 'Em Chamas', '5 Dias na Meta B', m.streak >= 5, 'indigo'),
+        mkBadge('ph-rocket-launch', 'Recorde', '200% em 1 Dia', m.maxRate >= 2, 'rose'),
+        mkBadge('ph-crown', 'Clube do S', 'Nota S (130%) Atingida', m.tierInfo.nota === 'S', 'amber'),
+        mkBadge('ph-shield-check', 'Consistente', '10+ Dias no Ritmo S', m.diasTrab >= 10 && m.pctRitmo >= 100, 'emerald')
+      ].join('');
+
+      const tabs = document.getElementById('tabs-meses');
+      tabs.innerHTML = '';
+      Object.keys(appState.meses).forEach(k => {
+        const b = document.createElement('button');
+        b.className = `px-3.5 py-1.5 rounded-xl text-xs font-bold transition shrink-0 ${k === appState.mesAtivo ? 'bg-brand-accent text-white' : 'bg-brand-card text-slate-400 border border-brand-border'}`;
+        b.textContent = appState.meses[k].nome;
+        b.onclick = () => { appState.mesAtivo = k; saveState(); updateUI(); };
+        tabs.appendChild(b);
+      });
+
+      const secWrap = document.getElementById('secret-theme-buttons');
+      secWrap.innerHTML = '';
+      SECRET_THEMES_META.forEach(t => {
+        if (!appState[t.flag]) return;
+        const ativo = document.documentElement.classList.contains('theme-' + t.key);
+        const btn = document.createElement('button');
+        btn.className = `px-2.5 py-1.5 rounded-xl text-xs font-bold ${ativo ? 'bg-brand-accent text-white' : 'bg-brand-card border border-brand-border text-slate-300'}`;
+        btn.textContent = t.label;
+        btn.onclick = () => { aplicarTema(ativo ? 'dark' : t.key); };
+        secWrap.appendChild(btn);
+      });
+
+      document.getElementById('table-tiers-body').innerHTML = m.faixas.map(t => `<tr class="${t.nota === m.tierInfo.nota ? 'bg-indigo-500/10 font-bold' : ''}"><td class="py-2 px-3" style="color:${t.corTexto}">${t.nota} <span class="text-[10px] opacity-80">(${t.pctLabel})</span></td><td class="py-2 px-3" style="color:${t.corTexto}">${fmtBRL(t.min)}</td><td class="py-2 px-3 text-slate-400">${t.max === MAX ? 'Em diante' : fmtBRL(t.max)}</td></tr>`).join('');
+
+      const tbody = document.getElementById('table-dias-body');
+      tbody.innerHTML = '';
+      mes.dias.forEach((d, idx) => {
+        const desab = d.tipo !== 'trabalho';
+        const metaDia = getMetaDiaParaFila(d.filaDia);
+        const pct = metaDia > 0 ? (d.kptp / metaDia) * 100 : 0;
+        const hoje = isDiaHoje(d.data);
+        let optsFila = `<option value="origem" ${d.filaDia === 'origem' ? 'selected' : ''}>Origem</option>`;
+        Object.entries(FILAS_CONFIG).forEach(([fk, fv]) => {
+          if (fk !== appState.filaAtiva) optsFila += `<option value="${fk}" ${d.filaDia === fk ? 'selected' : ''}>⇄ ${fv.curto}</option>`;
+        });
+        const tr = document.createElement('tr');
+        tr.className = (d.tipo === 'folga' ? 'row-folga bg-rose-500/10' : d.tipo === 'feriado' ? 'row-feriado bg-amber-500/10' : (d.filaDia && d.filaDia !== 'origem' ? 'bg-purple-500/[0.08]' : 'hover:bg-slate-800/30')) + (hoje ? ' ring-1 ring-inset ring-brand-accent/70 bg-indigo-500/[0.08]' : '');
+        if (hoje) tr.dataset.hoje = '1';
+        tr.innerHTML = `
+          <td class="py-2 px-2"><div class="inline-flex items-center gap-1"><span class="px-2 py-1 ${hoje ? 'bg-brand-accent text-white border-brand-accent' : 'bg-brand-dark/40 border-brand-border text-slate-300'} border rounded-lg text-[10px] font-bold">${d.data}</span>${hoje ? '<span class="text-[8px] font-sans font-black uppercase tracking-wider text-brand-accent">Hoje</span>' : ''}</div></td>
+          <td class="py-2 px-2"><select data-idx="${idx}" data-f="tipo" class="bg-brand-dark/70 border border-brand-border rounded-lg px-1.5 py-1 text-[11px]"><option value="trabalho" ${d.tipo === 'trabalho' ? 'selected' : ''}>Trab.</option><option value="folga" ${d.tipo === 'folga' ? 'selected' : ''}>Folga</option><option value="feriado" ${d.tipo === 'feriado' ? 'selected' : ''}>Feriado</option></select></td>
+          <td class="py-2 px-1.5"><select data-idx="${idx}" data-f="filaDia" ${desab ? 'disabled' : ''} class="w-full bg-brand-dark/70 border border-brand-border rounded-lg px-1.5 py-1 text-[10px]">${optsFila}</select></td>
+          <td class="py-2 px-1"><input type="number" data-idx="${idx}" data-f="ptpQtd" value="${desab ? '' : (d.ptpQtd || '')}" placeholder="0" ${desab ? 'disabled' : ''} class="w-full text-center py-1 bg-brand-dark/60 border border-brand-border rounded-lg text-[11px] text-indigo-300" /></td>
+          <td class="py-2 px-2"><input type="text" data-idx="${idx}" data-f="ptp" value="${desab ? '' : fmtDec(d.ptp)}" placeholder="0,00" ${desab ? 'disabled' : ''} class="w-full px-2 py-1 bg-brand-dark/60 border border-brand-border rounded-lg text-[11px] font-bold text-indigo-400" /></td>
+          <td class="py-2 px-1"><input type="number" data-idx="${idx}" data-f="kptpQtd" value="${desab ? '' : (d.kptpQtd || '')}" placeholder="0" ${desab ? 'disabled' : ''} class="w-full text-center py-1 bg-brand-dark/60 border border-brand-border rounded-lg text-[11px] text-emerald-300" /></td>
+          <td class="py-2 px-2"><input type="text" data-idx="${idx}" data-f="kptp" value="${desab ? '' : fmtDec(d.kptp)}" placeholder="0,00" ${desab ? 'disabled' : ''} class="w-full px-2 py-1 bg-brand-dark/60 border border-brand-border rounded-lg text-[11px] font-bold text-emerald-400" /></td>
+          <td class="py-2 px-2 text-center">${desab ? '---' : `<span class="text-[10px] px-2 py-0.5 rounded border ${pct >= 130 ? 'text-sky-400 border-sky-500/40 bg-sky-500/15' : (pct >= 100 ? 'text-emerald-400 border-emerald-500/40 bg-emerald-500/15' : 'text-slate-300 border-brand-border')}">${fmtNum(pct, 0)}%</span>`}</td>
+          <td class="py-2 px-1 text-center"><button type="button" data-del="${idx}" class="text-slate-500 hover:text-rose-400"><i class="ph-bold ph-trash"></i></button></td>`;
+        tbody.appendChild(tr);
+      });
+
+      if (typeof Chart !== 'undefined') {
+        const ctxM = document.getElementById('chartMetaDonut');
+        if (ctxM) {
+          if (metaDonutChart) metaDonutChart.destroy();
+          metaDonutChart = new Chart(ctxM, { type: 'doughnut', data: { datasets: [{ data: [Math.max(0.01, m.totalKptp), Math.max(0.01, m.falta)], backgroundColor: [m.tierInfo.corBorda, 'rgba(255,255,255,0.08)'], borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '76%', plugins: { legend: { display: false } } } });
+        }
+        const ctxB = document.getElementById('chartDailyBar');
+        if (ctxB) {
+          if (dailyBarChart) dailyBarChart.destroy();
+          dailyBarChart = new Chart(ctxB, { type: 'bar', data: { labels: mes.dias.map(d => d.data), datasets: [{ data: mes.dias.map(d => d.kptp || 0), backgroundColor: 'rgba(16, 185, 129, 0.85)', borderRadius: 4 }, { type: 'line', data: mes.dias.map(() => m.metaDiaS), borderColor: '#6366F1', borderDash: [6, 4], borderWidth: 1.5, pointRadius: 0 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } } });
+        }
+      }
+    }
+
+    const THEME_TRACKS = {
+      gtavi: { file: 'sounds/gtavi.mp3', titulo: 'Vice Neon', subtitulo: 'Synthwave', badge: 'VICE' },
+      ds3:   { file: 'sounds/ds3.mp3',   titulo: 'Lothric Ember', subtitulo: 'Bonfire', badge: 'DS3' },
+      dk:    { file: 'sounds/dk.mp3',    titulo: 'Stickerbush Symphony', subtitulo: 'DKC2', badge: 'OST' },
+      pink:  { file: 'sounds/pink.mp3',  titulo: 'Pink Velvet', subtitulo: 'Lo-Fi', badge: 'PINK' },
+      miku:  { file: 'sounds/miku.mp3',  titulo: 'Digital Diva 01', subtitulo: 'Vocaloid', badge: '01' },
+      star:  { file: 'sounds/star.mp3',  titulo: 'Mewni Magic', subtitulo: 'Mewni', badge: 'STAR' },
+      sailor:{ file: 'sounds/sailor.mp3',titulo: 'Moonlight Densetsu', subtitulo: 'Lo-Fi', badge: 'MOON' },
+      bb:    { file: 'sounds/bb.mp3',    titulo: 'Blood Moon', subtitulo: 'Yharnam', badge: 'HUNT' },
+      sccp:  { file: 'sounds/sccp.mp3',  titulo: 'Hino do Corinthians', subtitulo: 'Fiel', badge: 'FIEL' }
+    };
+
+    let themeAudio = null;
+    function aplicarTema(modo) {
+      SECRET_THEMES_META.forEach(t => document.documentElement.classList.remove('theme-' + t.key));
+      const isDark = modo !== 'light';
+      document.documentElement.classList.toggle('dark', isDark);
+      const sec = SECRET_THEMES_META.find(t => t.key === modo);
+      if (sec) {
+        document.documentElement.classList.add('theme-' + sec.key);
+        const tr = THEME_TRACKS[sec.key];
+        if (!themeAudio) { themeAudio = new Audio(); themeAudio.loop = true; }
+        themeAudio.src = tr.file;
+        document.getElementById('audio-player-title').textContent = tr.titulo;
+        document.getElementById('audio-player-subtitle').textContent = tr.subtitulo;
+        document.getElementById('audio-player-badge').textContent = tr.badge;
+        themeAudio.play().then(() => document.getElementById('audio-player-panel').classList.remove('translate-y-32', 'opacity-0', 'pointer-events-none')).catch(() => {});
+      } else if (themeAudio) {
+        themeAudio.pause();
+        document.getElementById('audio-player-panel').classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
+      }
+      store.set(THEME_KEY, modo);
+      updateUI();
+    }
+
+    function init() {
+      loadState();
+      const turno = appState.turnoAtivo === 'manha' ? 'manha' : 'tarde';
+      ['select-fila-operacao', 'select-welcome-fila'].forEach(id => {
+        const s = document.getElementById(id);
+        s.innerHTML = Object.entries(FILAS_CONFIG).map(([k, v]) => `<option value="${k}">${v.nome} (B: ${fmtBRL(v.turnos[turno].metaS / 1.3)} | S: ${fmtBRL(v.turnos[turno].metaS)})</option>`).join('');
+        s.value = appState.filaAtiva;
+      });
+
+      document.getElementById('toggle-dark-mode').onchange = (e) => aplicarTema(e.target.checked ? 'dark' : 'light');
+      document.getElementById('btn-turno-manha').onclick = () => { appState.turnoAtivo = 'manha'; saveState(); updateUI(); };
+      document.getElementById('btn-turno-tarde').onclick = () => { appState.turnoAtivo = 'tarde'; saveState(); updateUI(); };
+      document.getElementById('select-fila-operacao').onchange = (e) => { appState.filaAtiva = e.target.value; appState.meses[appState.mesAtivo].meta = getTurnoConfigAtual().metaS; saveState(); updateUI(); };
+      document.getElementById('btn-edit-analista').onclick = () => { const n = prompt('Seu nome:', appState.analista); if (n) { appState.analista = n.trim(); saveState(); updateUI(); } };
+      document.getElementById('btn-open-flutuante-alerta').onclick = () => {
+        document.getElementById('chk-nao-mostrar-flutuante').checked = store.get(FLUTUANTE_ALERT_KEY) === '1';
+        abrirModal('modal-flutuante-alerta');
+      };
+      document.getElementById('btn-confirm-flutuante-alerta').onclick = () => {
+        if (document.getElementById('chk-nao-mostrar-flutuante').checked) store.set(FLUTUANTE_ALERT_KEY, '1');
+        else store.del(FLUTUANTE_ALERT_KEY);
+        fecharModal('modal-flutuante-alerta');
+      };
+      document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => fecharModal(b.dataset.close));
+
+      document.getElementById('form-welcome').onsubmit = (e) => {
+        e.preventDefault();
+        appState.analista = document.getElementById('input-welcome-name').value.trim();
+        appState.filaAtiva = document.getElementById('select-welcome-fila').value;
+        appState.turnoAtivo = document.querySelector('input[name="welcome-turno"]:checked').value;
+        Object.keys(appState.meses).forEach(k => appState.meses[k].meta = getTurnoConfigAtual().metaS);
+        saveState(); fecharModal('modal-welcome'); updateUI();
+        if (store.get(FLUTUANTE_ALERT_KEY) !== '1') abrirModal('modal-flutuante-alerta');
+      };
+
+      document.getElementById('table-dias-body').onchange = (e) => {
+        const idx = e.target.dataset.idx, f = e.target.dataset.f;
+        if (idx === undefined) return;
+        const d = appState.meses[appState.mesAtivo].dias[idx];
+        if (f === 'tipo' || f === 'filaDia') d[f] = e.target.value;
+        else if (f === 'ptpQtd' || f === 'kptpQtd') d[f] = parseInt(e.target.value) || 0;
+        else d[f] = Math.max(0, parseCurrency(e.target.value));
+        saveState(); updateUI();
+      };
+
+      document.getElementById('table-dias-body').onclick = (e) => {
+        const btn = e.target.closest('[data-del]');
+        if (!btn) return;
+        appState.meses[appState.mesAtivo].dias.splice(btn.dataset.del, 1);
+        saveState(); updateUI();
+      };
+
+      document.getElementById('btn-add-dia').onclick = () => {
+        const mes = appState.meses[appState.mesAtivo];
+        mes.dias.push({ data: `${String(mes.dias.length + 1).padStart(2, '0')}/${mes.nome.slice(0, 3).toLowerCase()}`, tipo: 'trabalho', filaDia: 'origem', ptp: 0, kptp: 0, ptpQtd: 0, kptpQtd: 0 });
+        saveState(); updateUI();
+      };
+
+      document.getElementById('btn-scroll-hoje').onclick = () => {
+        const container = document.getElementById('table-scroll-container');
+        const rowHoje = document.querySelector('#table-dias-body tr[data-hoje="1"]');
+        if (rowHoje && container) {
+          rowHoje.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          const inp = rowHoje.querySelector('input:not([disabled])');
+          if (inp) setTimeout(() => { inp.focus(); inp.select(); }, 300);
+          showToast('Focado no dia de hoje!');
+        } else {
+          showToast('O dia atual não está na aba deste mês.', false);
+        }
+      };
+
+      document.getElementById('btn-add-mes').onclick = () => abrirModal('modal-novo-mes');
+      document.getElementById('btn-confirm-novo-mes').onclick = () => {
+        const nome = document.getElementById('input-nome-novo-mes').value.trim();
+        if (!nome) return;
+        const cod = nome.toUpperCase().replace(/\s+/g, '');
+        const sec = SECRET_THEMES_META.find(t => t.code.includes(cod));
+        if (sec) { appState[sec.flag] = true; saveState(); fecharModal('modal-novo-mes'); aplicarTema(sec.key); showToast(sec.toast); return; }
+        const chave = nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+        if (!chave || appState.meses[chave]) return showToast('Mês inválido ou existente.', false);
+        const dias = parseInt(document.getElementById('select-dias-novo-mes').value) || 30;
+        appState.meses[chave] = { nome, meta: getTurnoConfigAtual().metaS, dias: gerarDiasMes(dias, chave.slice(0, 3), [6, 7, 13, 14, 20, 21, 27, 28]) };
+        appState.mesAtivo = chave; saveState(); fecharModal('modal-novo-mes'); updateUI();
+      };
+
+      document.getElementById('btn-del-mes').onclick = () => {
+        if (Object.keys(appState.meses).length <= 1) return showToast('Mantenha pelo menos 1 mês.', false);
+        if (confirm('Excluir este mês?')) { delete appState.meses[appState.mesAtivo]; appState.mesAtivo = Object.keys(appState.meses)[0]; saveState(); updateUI(); }
+      };
+
+      document.getElementById('btn-open-meta-modal').onclick = () => {
+        document.getElementById('modal-metas-mes-nome').innerText = appState.meses[appState.mesAtivo].nome;
+        document.getElementById('input-tier-s').value = appState.meses[appState.mesAtivo].meta;
+        abrirModal('modal-metas');
+      };
+      document.getElementById('btn-save-modal-metas').onclick = () => {
+        appState.meses[appState.mesAtivo].meta = Math.max(1000, parseCurrency(document.getElementById('input-tier-s').value));
+        saveState(); fecharModal('modal-metas'); updateUI();
+      };
+
+      document.getElementById('btn-relatorio-supervisor').onclick = () => {
+        const m = calculateMetrics();
+        const mes = appState.meses[appState.mesAtivo];
+        navigator.clipboard.writeText(`📊 NELL.PERFORMANCE (${mes.nome})\nOperador: @${appState.analista || 'Operador'}\nTotal KPTP: ${fmtBRL(m.totalKptp)} (${fmtNum(m.pctMeta, 1)}% da Meta B) | Nota: ${m.tierInfo.nota}\nConversão: ${fmtNum(m.pctConv, 1)}%`);
+        showToast('Relatório copiado!');
+      };
+
+      document.getElementById('btn-backup').onclick = () => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' }));
+        a.download = 'backup_nell_performance.json';
+        a.click();
+      };
+
+      document.getElementById('input-import').onchange = (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = (ev) => { try { appState = JSON.parse(ev.target.result); saveState(); updateUI(); showToast('Backup restaurado!'); } catch (err) { showToast('Arquivo inválido.', false); } };
+        r.readAsText(f);
+      };
+
+      document.getElementById('btn-reset').onclick = () => { if (confirm('Resetar todos os dados?')) { store.del(STORAGE_KEY); location.reload(); } };
+      document.getElementById('btn-audio-toggle').onclick = () => { if (!themeAudio) return; if (themeAudio.paused) { themeAudio.play(); document.getElementById('icon-audio-play').className = 'ph-bold ph-pause'; } else { themeAudio.pause(); document.getElementById('icon-audio-play').className = 'ph-bold ph-play'; } };
+      document.getElementById('btn-audio-close').onclick = () => { if (themeAudio) themeAudio.pause(); document.getElementById('audio-player-panel').classList.add('translate-y-32', 'opacity-0', 'pointer-events-none'); };
+      document.getElementById('slider-audio-volume').oninput = (e) => { if (themeAudio) themeAudio.volume = e.target.value; };
+
+      aplicarTema(store.get(THEME_KEY) || 'dark');
+      if (!appState.analista) abrirModal('modal-welcome');
+      else if (store.get(FLUTUANTE_ALERT_KEY) !== '1') abrirModal('modal-flutuante-alerta');
+    }
+
+    init();
+  </script>
+</body>
+</html>
