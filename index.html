@@ -176,43 +176,44 @@
   </div>
 
   <div>
-    <header class="border-b border-brand-border bg-brand-dark/20 backdrop-blur-md sticky top-0 z-40">
+    <header class="border-b border-brand-border bg-brand-dark/95 xl:bg-brand-dark/20 backdrop-blur-md xl:sticky xl:top-0 z-40">
       <!-- Barra Original da Meta Flutuante -->
-      <div class="banner-flutuante-bar banner-flutuante-pulse border-b border-amber-500/40 px-4 py-2 text-amber-200 transition-colors">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
-          <div class="flex items-center gap-2.5 text-center sm:text-left">
-            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-amber-500/25 border border-amber-400/50 text-amber-300 shrink-0 animate-bounce">
+      <div class="banner-flutuante-bar banner-flutuante-pulse border-b border-amber-500/40 px-3 sm:px-4 py-1.5 sm:py-2 text-amber-200 transition-colors">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 text-left min-w-0">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-amber-500/25 border border-amber-400/50 text-amber-300 shrink-0">
               <i class="ph-fill ph-warning-diamond text-sm"></i>
             </span>
-            <p class="leading-snug">
-              <strong class="uppercase tracking-wider text-amber-400 font-extrabold">Aviso • Meta Flutuante:</strong>
-              <span>Quando você é movido para outras filas no dia, a régua oficial sobe proporcionalmente ao tempo fora da sua fila. Não se iluda com uma Nota S baseada apenas na fila fixa!</span>
+            <p class="leading-snug truncate sm:whitespace-normal">
+              <strong class="uppercase tracking-wider text-amber-400 font-extrabold">Meta Flutuante:</strong>
+              <span class="hidden sm:inline">Quando você é movido para outras filas no dia, a régua oficial sobe proporcionalmente ao tempo fora da sua fila. Não se iluda com uma Nota S baseada apenas na fila fixa!</span>
+              <span class="sm:hidden">Mudou de fila? A régua sobe no dia!</span>
             </p>
           </div>
-          <button type="button" id="btn-open-flutuante-alerta" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[11px] uppercase tracking-wider shrink-0 transition shadow-md flex items-center gap-1.5">
-            <i class="ph-bold ph-info"></i><span>Entender Riscos</span>
+          <button type="button" id="btn-open-flutuante-alerta" class="px-2.5 sm:px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[11px] uppercase tracking-wider shrink-0 transition shadow-md flex items-center gap-1">
+            <i class="ph-bold ph-info"></i><span class="hidden sm:inline">Entender Riscos</span><span class="sm:hidden">Riscos</span>
           </button>
         </div>
       </div>
 
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <div id="mascote-btn" title="Clique para comemorar!" class="cursor-pointer w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-500/20 to-cyan-500/20 border border-indigo-500/30 flex items-center justify-center shrink-0 text-indigo-400 hover:scale-105 transition">
-            <i class="ph-fill ph-chart-line-up text-2xl"></i>
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5 sm:gap-4">
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <div id="mascote-btn" title="Clique para comemorar!" class="cursor-pointer w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-indigo-500/20 to-cyan-500/20 border border-indigo-500/30 flex items-center justify-center shrink-0 text-indigo-400 hover:scale-105 transition">
+            <i class="ph-fill ph-chart-line-up text-lg sm:text-2xl"></i>
           </div>
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white flex items-center gap-1.5"><span>Nell.Performance</span><span class="text-slate-500 font-normal">•</span><span>Performance & Cobrança</span></h1>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-bold uppercase">PTP / KPTP</span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between sm:justify-start gap-2">
+              <h1 class="text-sm sm:text-lg font-extrabold tracking-tight text-white flex items-center gap-1.5 truncate"><span>Nell.Performance</span><span class="text-slate-500 font-normal hidden sm:inline">•</span><span class="hidden sm:inline">Performance & Cobrança</span></h1>
+              <button type="button" id="btn-edit-analista" class="sm:hidden font-bold text-xs text-slate-200 hover:text-brand-accent flex items-center gap-1 shrink-0"><span id="label-analista-mobile">@Operador</span><i class="ph-bold ph-pencil-simple text-[11px]"></i></button>
+              <span class="hidden sm:inline text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-bold uppercase">PTP / KPTP</span>
             </div>
-            <div class="flex items-center gap-2 text-xs text-slate-400 mt-0.5 flex-wrap">
-              <button type="button" id="btn-edit-analista" class="font-bold text-slate-200 hover:text-brand-accent flex items-center gap-1"><span id="label-analista">@Operador</span><i class="ph-bold ph-pencil-simple text-[11px]"></i></button>
-              <span>•</span>
-              <select id="select-fila-operacao" class="bg-brand-cardSubtle border border-brand-border text-slate-300 text-[11px] font-semibold rounded-lg px-2 py-0.5 cursor-pointer"></select>
-              <span>•</span>
-              <div class="inline-flex items-center gap-1 bg-brand-cardSubtle border border-brand-border rounded-lg p-0.5">
-                <button type="button" id="btn-turno-manha" class="px-2 py-0.5 rounded text-[11px] font-semibold">Manhã</button>
-                <button type="button" id="btn-turno-tarde" class="px-2 py-0.5 rounded text-[11px] font-semibold">Tarde</button>
+            <div class="flex items-center gap-1.5 sm:gap-2 text-xs text-slate-400 mt-1">
+              <button type="button" id="btn-edit-analista-desktop" class="hidden sm:flex font-bold text-slate-200 hover:text-brand-accent items-center gap-1"><span id="label-analista">@Operador</span><i class="ph-bold ph-pencil-simple text-[11px]"></i></button>
+              <span class="hidden sm:inline">•</span>
+              <select id="select-fila-operacao" class="flex-1 sm:flex-none min-w-0 truncate bg-brand-cardSubtle border border-brand-border text-slate-300 text-xs sm:text-[11px] font-semibold rounded-lg px-2 py-1 cursor-pointer"></select>
+              <div class="inline-flex items-center gap-1 bg-brand-cardSubtle border border-brand-border rounded-lg p-0.5 shrink-0">
+                <button type="button" id="btn-turno-manha" class="px-2 py-1 sm:py-0.5 rounded text-xs sm:text-[11px] font-semibold">Manhã</button>
+                <button type="button" id="btn-turno-tarde" class="px-2 py-1 sm:py-0.5 rounded text-xs sm:text-[11px] font-semibold">Tarde</button>
               </div>
               <span class="hidden sm:inline">•</span>
               <span class="text-[11px] text-emerald-400 font-mono hidden sm:flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Offline/Seguro</span>
@@ -220,25 +221,27 @@
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <div id="secret-theme-buttons" class="flex flex-wrap items-center gap-1.5"></div>
-          <label class="flex items-center gap-2 p-1.5 px-2.5 rounded-xl bg-brand-card border border-brand-border cursor-pointer">
-            <i class="ph-bold ph-sun text-xs text-amber-400"></i>
-            <input type="checkbox" id="toggle-dark-mode" checked class="sr-only peer">
-            <div class="w-8 h-4 bg-slate-700 rounded-full relative after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-full peer-checked:bg-brand-accent"></div>
-            <i class="ph-bold ph-moon-stars text-xs text-indigo-400"></i>
-          </label>
-          <button type="button" id="btn-relatorio-supervisor" class="p-2 rounded-xl bg-brand-card border border-brand-border text-slate-400 hover:text-emerald-400 text-xs flex items-center gap-1.5"><i class="ph-bold ph-chats-circle text-emerald-400 text-sm"></i><span class="hidden sm:inline font-semibold">Relatório 1-on-1</span></button>
-          <button type="button" id="btn-backup" class="p-2 rounded-xl bg-brand-card border border-brand-border text-slate-400 hover:text-white text-xs flex items-center gap-1.5"><i class="ph-bold ph-download-simple text-sm"></i><span class="hidden lg:inline">Backup</span></button>
-          <label class="p-2 rounded-xl bg-brand-card border border-brand-border text-slate-400 hover:text-white text-xs flex items-center gap-1.5 cursor-pointer"><i class="ph-bold ph-upload-simple text-sm"></i><span class="hidden lg:inline">Importar</span><input type="file" id="input-import" accept=".json,application/json" class="hidden" /></label>
-          <button type="button" id="btn-reset" class="p-2 rounded-xl bg-brand-card border border-brand-border text-slate-400 hover:text-rose-400 text-xs"><i class="ph-bold ph-arrows-counter-clockwise text-sm"></i></button>
+        <div class="flex items-center justify-between sm:justify-end gap-2">
+          <div id="secret-theme-buttons" class="flex items-center gap-1.5 overflow-x-auto max-w-[55vw] sm:max-w-none"></div>
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <label class="flex items-center gap-1.5 p-1.5 px-2 rounded-xl bg-brand-card border border-brand-border cursor-pointer">
+              <i class="ph-bold ph-sun text-xs text-amber-400"></i>
+              <input type="checkbox" id="toggle-dark-mode" checked class="sr-only peer">
+              <div class="w-7 sm:w-8 h-4 bg-slate-700 rounded-full relative after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-full peer-checked:bg-brand-accent"></div>
+              <i class="ph-bold ph-moon-stars text-xs text-indigo-400"></i>
+            </label>
+            <button type="button" id="btn-relatorio-supervisor" title="Copiar Relatório 1-on-1" class="p-2 rounded-xl bg-brand-card border border-brand-border text-slate-400 hover:text-emerald-400 text-xs flex items-center gap-1.5"><i class="ph-bold ph-chats-circle text-emerald-400 text-sm"></i><span class="hidden sm:inline font-semibold">Relatório 1-on-1</span></button>
+            <button type="button" id="btn-backup" title="Backup" class="p-2 rounded-xl bg-brand-card border border-brand-border text-slate-400 hover:text-white text-xs flex items-center gap-1.5"><i class="ph-bold ph-download-simple text-sm"></i><span class="hidden lg:inline">Backup</span></button>
+            <label title="Importar" class="p-2 rounded-xl bg-brand-card border border-brand-border text-slate-400 hover:text-white text-xs flex items-center gap-1.5 cursor-pointer"><i class="ph-bold ph-upload-simple text-sm"></i><span class="hidden lg:inline">Importar</span><input type="file" id="input-import" accept=".json,application/json" class="hidden" /></label>
+            <button type="button" id="btn-reset" title="Resetar" class="p-2 rounded-xl bg-brand-card border border-brand-border text-slate-400 hover:text-rose-400 text-xs"><i class="ph-bold ph-arrows-counter-clockwise text-sm"></i></button>
+          </div>
         </div>
       </div>
 
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 border-t border-brand-border/60 flex items-center gap-2 overflow-x-auto">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 border-t border-brand-border/60 flex items-center gap-1.5 sm:gap-2 overflow-x-auto">
         <div id="tabs-meses" class="flex items-center gap-1.5" role="tablist"></div>
         <button type="button" id="btn-add-mes" class="px-3 py-1.5 rounded-xl border border-dashed border-brand-border text-slate-400 hover:text-white text-xs font-semibold flex items-center gap-1 shrink-0"><i class="ph-bold ph-plus"></i> Novo Mês</button>
-        <button type="button" id="btn-del-mes" class="px-2.5 py-1.5 rounded-xl border border-brand-border text-slate-500 hover:text-rose-400 text-xs font-semibold flex items-center gap-1 shrink-0 ml-auto"><i class="ph-bold ph-trash"></i> Excluir Mês</button>
+        <button type="button" id="btn-del-mes" class="px-2.5 py-1.5 rounded-xl border border-brand-border text-slate-500 hover:text-rose-400 text-xs font-semibold flex items-center gap-1 shrink-0 ml-auto"><i class="ph-bold ph-trash"></i> <span class="hidden sm:inline">Excluir Mês</span></button>
       </div>
     </header>
 
@@ -327,15 +330,20 @@
             <div class="relative w-full h-40"><canvas id="chartDailyBar"></canvas></div>
           </div>
 
-          <div class="bg-brand-card border border-brand-border rounded-2xl p-4 sm:p-6 shadow-xl space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-brand-border pb-3">
-              <div><h3 class="text-sm font-bold text-white flex items-center gap-2"><i class="ph-bold ph-table text-brand-accent"></i><span>Lançamentos (<span id="table-mes-nome">—</span>)</span></h3></div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <button type="button" id="btn-scroll-hoje" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-amber-500/15 border border-amber-500/40 hover:bg-amber-500/25 text-amber-300 transition flex items-center gap-1.5"><i class="ph-bold ph-calendar-check"></i> Ir p/ Hoje</button>
-                <button type="button" id="btn-add-dia" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-brand-cardSubtle border border-brand-border hover:border-brand-accent text-slate-200 flex items-center gap-1.5"><i class="ph-bold ph-plus-circle"></i> Novo Dia</button>
+          <div class="bg-brand-card border border-brand-border rounded-2xl p-3.5 sm:p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between gap-2 border-b border-brand-border pb-3">
+              <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2"><i class="ph-bold ph-table text-brand-accent"></i><span>Lançamentos (<span id="table-mes-nome">—</span>)</span></h3>
+              <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button type="button" id="btn-scroll-hoje" class="px-2.5 sm:px-3 py-2 sm:py-1.5 text-xs font-bold rounded-xl bg-amber-500/20 border border-amber-500/50 hover:bg-amber-500/30 text-amber-300 transition flex items-center gap-1.5"><i class="ph-bold ph-calendar-check text-sm"></i> Hoje</button>
+                <button type="button" id="btn-add-dia" class="px-2.5 sm:px-3 py-2 sm:py-1.5 text-xs font-semibold rounded-xl bg-brand-cardSubtle border border-brand-border hover:border-brand-accent text-slate-200 flex items-center gap-1.5"><i class="ph-bold ph-plus-circle text-sm"></i> <span class="hidden sm:inline">Novo Dia</span><span class="sm:hidden">Dia</span></button>
               </div>
             </div>
-            <div id="table-scroll-container" class="overflow-x-auto rounded-xl border border-brand-border max-h-[540px] overflow-y-auto">
+
+            <!-- Modo Tela Reduzida / Split-Screen (< 640px): Cards Grandes e Fáceis de Ler e Digitar -->
+            <div id="mobile-dias-container" class="sm:hidden space-y-3 max-h-[640px] overflow-y-auto pr-0.5"></div>
+
+            <!-- Modo Tela Cheia / Desktop (>= 640px): Tabela Completa Original -->
+            <div id="table-scroll-container" class="hidden sm:block overflow-x-auto rounded-xl border border-brand-border max-h-[540px] overflow-y-auto">
               <table class="w-full text-left text-xs border-collapse">
                 <thead class="sticky top-0 z-10 bg-brand-cardSubtle border-b border-brand-border text-slate-400 uppercase text-[10px]">
                   <tr><th class="py-3 px-2 w-16">Data</th><th class="py-3 px-2 w-20">Status</th><th class="py-3 px-2 w-32">Fila do Dia</th><th class="py-3 px-1 w-14 text-center">Qtd</th><th class="py-3 px-2">PTP (R$)</th><th class="py-3 px-1 w-14 text-center">Qtd</th><th class="py-3 px-2">KPTP (R$)</th><th class="py-3 px-2 text-center w-20">Meta (%)</th><th class="py-3 px-1 w-9"></th></tr>
@@ -343,6 +351,7 @@
                 <tbody id="table-dias-body" class="divide-y divide-brand-border font-mono"></tbody>
               </table>
             </div>
+
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 rounded-xl border border-brand-border bg-brand-cardSubtle p-3 text-xs font-mono">
               <div><span class="text-[10px] uppercase text-slate-400 block font-sans">Total PTP</span><strong class="text-indigo-400 text-sm" id="tfoot-total-ptp">R$ 0,00</strong><span class="text-[10px] text-slate-500 block" id="tfoot-qtd-ptp">0 acordos</span></div>
               <div><span class="text-[10px] uppercase text-slate-400 block font-sans">Total KPTP</span><strong class="text-emerald-400 text-sm" id="tfoot-total-kptp">R$ 0,00</strong><span class="text-[10px] text-slate-500 block" id="tfoot-qtd-kptp">0 acordos</span></div>
@@ -676,9 +685,11 @@
       const isManha = appState.turnoAtivo === 'manha';
 
       document.getElementById('label-analista').innerText = `@${appState.analista || 'Operador'}`;
+      const lblMobile = document.getElementById('label-analista-mobile');
+      if (lblMobile) lblMobile.innerText = `@${appState.analista || 'Operador'}`;
       document.getElementById('select-fila-operacao').value = appState.filaAtiva;
-      document.getElementById('btn-turno-manha').className = isManha ? 'px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/20 text-amber-400' : 'px-2 py-0.5 rounded text-[11px] text-slate-400';
-      document.getElementById('btn-turno-tarde').className = !isManha ? 'px-2 py-0.5 rounded text-[11px] font-bold bg-indigo-500/20 text-indigo-400' : 'px-2 py-0.5 rounded text-[11px] text-slate-400';
+      document.getElementById('btn-turno-manha').className = isManha ? 'px-2 py-1 sm:py-0.5 rounded text-xs sm:text-[11px] font-bold bg-amber-500/20 text-amber-400' : 'px-2 py-1 sm:py-0.5 rounded text-xs sm:text-[11px] text-slate-400';
+      document.getElementById('btn-turno-tarde').className = !isManha ? 'px-2 py-1 sm:py-0.5 rounded text-xs sm:text-[11px] font-bold bg-indigo-500/20 text-indigo-400' : 'px-2 py-1 sm:py-0.5 rounded text-xs sm:text-[11px] text-slate-400';
 
       document.getElementById('kpi-total-pago').innerText = fmtBRL(m.totalKptp);
       document.getElementById('kpi-total-promessas').innerText = fmtBRL(m.totalPtp);
@@ -761,7 +772,7 @@
         if (!appState[t.flag]) return;
         const ativo = document.documentElement.classList.contains('theme-' + t.key);
         const btn = document.createElement('button');
-        btn.className = `px-2.5 py-1.5 rounded-xl text-xs font-bold ${ativo ? 'bg-brand-accent text-white' : 'bg-brand-card border border-brand-border text-slate-300'}`;
+        btn.className = `px-2.5 py-1.5 rounded-xl text-xs font-bold shrink-0 ${ativo ? 'bg-brand-accent text-white' : 'bg-brand-card border border-brand-border text-slate-300'}`;
         btn.textContent = t.label;
         btn.onclick = () => { aplicarTema(ativo ? 'dark' : t.key); };
         secWrap.appendChild(btn);
@@ -770,7 +781,10 @@
       document.getElementById('table-tiers-body').innerHTML = m.faixas.map(t => `<tr class="${t.nota === m.tierInfo.nota ? 'bg-indigo-500/10 font-bold' : ''}"><td class="py-2 px-3" style="color:${t.corTexto}">${t.nota} <span class="text-[10px] opacity-80">(${t.pctLabel})</span></td><td class="py-2 px-3" style="color:${t.corTexto}">${fmtBRL(t.min)}</td><td class="py-2 px-3 text-slate-400">${t.max === MAX ? 'Em diante' : fmtBRL(t.max)}</td></tr>`).join('');
 
       const tbody = document.getElementById('table-dias-body');
+      const mobileContainer = document.getElementById('mobile-dias-container');
       tbody.innerHTML = '';
+      if (mobileContainer) mobileContainer.innerHTML = '';
+
       mes.dias.forEach((d, idx) => {
         const desab = d.tipo !== 'trabalho';
         const metaDia = getMetaDiaParaFila(d.filaDia);
@@ -780,6 +794,8 @@
         Object.entries(FILAS_CONFIG).forEach(([fk, fv]) => {
           if (fk !== appState.filaAtiva) optsFila += `<option value="${fk}" ${d.filaDia === fk ? 'selected' : ''}>⇄ ${fv.curto}</option>`;
         });
+
+        // 1) Linha Desktop (>= 640px)
         const tr = document.createElement('tr');
         tr.className = (d.tipo === 'folga' ? 'row-folga bg-rose-500/10' : d.tipo === 'feriado' ? 'row-feriado bg-amber-500/10' : (d.filaDia && d.filaDia !== 'origem' ? 'bg-purple-500/[0.08]' : 'hover:bg-slate-800/30')) + (hoje ? ' ring-1 ring-inset ring-brand-accent/70 bg-indigo-500/[0.08]' : '');
         if (hoje) tr.dataset.hoje = '1';
@@ -794,6 +810,72 @@
           <td class="py-2 px-2 text-center">${desab ? '---' : `<span class="text-[10px] px-2 py-0.5 rounded border ${pct >= 130 ? 'text-sky-400 border-sky-500/40 bg-sky-500/15' : (pct >= 100 ? 'text-emerald-400 border-emerald-500/40 bg-emerald-500/15' : 'text-slate-300 border-brand-border')}">${fmtNum(pct, 0)}%</span>`}</td>
           <td class="py-2 px-1 text-center"><button type="button" data-del="${idx}" class="text-slate-500 hover:text-rose-400"><i class="ph-bold ph-trash"></i></button></td>`;
         tbody.appendChild(tr);
+
+        // 2) Card Grande Exclusivo p/ Tamanho Reduzido / Split-Screen (< 640px)
+        if (mobileContainer) {
+          const card = document.createElement('div');
+          card.className = `rounded-2xl border p-3.5 space-y-3 transition ${hoje ? 'border-brand-accent bg-indigo-500/[0.10] ring-1 ring-brand-accent/50' : (d.tipo === 'folga' ? 'border-rose-500/30 bg-rose-500/10' : (d.tipo === 'feriado' ? 'border-amber-500/30 bg-amber-500/10' : 'border-brand-border bg-brand-cardSubtle/70'))}`;
+          if (hoje) card.dataset.hojeMobile = '1';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-xl font-mono text-sm font-extrabold ${hoje ? 'bg-brand-accent text-white' : 'bg-brand-dark border border-brand-border text-white'}">${d.data}</span>
+                ${hoje ? '<span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">Hoje</span>' : ''}
+              </div>
+              <div class="flex items-center gap-2">
+                ${desab ? '<span class="text-xs font-mono text-slate-400">Sem meta</span>' : `<span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-xl border ${pct >= 130 ? 'text-sky-400 border-sky-500/40 bg-sky-500/15' : (pct >= 100 ? 'text-emerald-400 border-emerald-500/40 bg-emerald-500/15' : 'text-slate-200 bg-brand-dark border-brand-border')}">${fmtNum(pct, 0)}%</span>`}
+                <button type="button" data-del="${idx}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400"><i class="ph-bold ph-trash text-base"></i></button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Status</label>
+                <select data-idx="${idx}" data-f="tipo" class="w-full bg-brand-dark border border-brand-border rounded-xl px-2.5 py-2 text-xs font-semibold text-white">
+                  <option value="trabalho" ${d.tipo === 'trabalho' ? 'selected' : ''}>Trabalho</option>
+                  <option value="folga" ${d.tipo === 'folga' ? 'selected' : ''}>Folga</option>
+                  <option value="feriado" ${d.tipo === 'feriado' ? 'selected' : ''}>Feriado</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Fila do Dia</label>
+                <select data-idx="${idx}" data-f="filaDia" ${desab ? 'disabled' : ''} class="w-full bg-brand-dark border border-brand-border rounded-xl px-2.5 py-2 text-xs font-semibold text-white disabled:opacity-40">${optsFila}</select>
+              </div>
+            </div>
+
+            ${desab ? '' : `
+            <div class="grid grid-cols-1 gap-2.5 pt-1">
+              <div class="p-2.5 rounded-xl bg-brand-dark/70 border border-indigo-500/25">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-400">Promessa (PTP)</span>
+                  <span class="text-[10px] font-mono text-slate-400">Qtd + Valor</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input type="number" inputmode="numeric" data-idx="${idx}" data-f="ptpQtd" value="${d.ptpQtd || ''}" placeholder="Qtd" class="w-20 text-center py-2 px-2 bg-brand-card border border-brand-border rounded-xl font-mono text-sm font-bold text-indigo-300" />
+                  <div class="relative flex-1">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-400">R$</span>
+                    <input type="text" inputmode="decimal" data-idx="${idx}" data-f="ptp" value="${fmtDec(d.ptp)}" placeholder="0,00" class="w-full pl-8 pr-3 py-2 bg-brand-card border border-brand-border rounded-xl font-mono text-base font-extrabold text-indigo-400" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-2.5 rounded-xl bg-brand-dark/70 border border-emerald-500/30">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">Pago (KPTP)</span>
+                  <span class="text-[10px] font-mono text-slate-400">Qtd + Valor</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input type="number" inputmode="numeric" data-idx="${idx}" data-f="kptpQtd" value="${d.kptpQtd || ''}" placeholder="Qtd" class="w-20 text-center py-2 px-2 bg-brand-card border border-brand-border rounded-xl font-mono text-sm font-bold text-emerald-300" />
+                  <div class="relative flex-1">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-400">R$</span>
+                    <input type="text" inputmode="decimal" data-idx="${idx}" data-f="kptp" value="${fmtDec(d.kptp)}" placeholder="0,00" class="w-full pl-8 pr-3 py-2 bg-brand-card border border-brand-border rounded-xl font-mono text-base font-extrabold text-emerald-400" />
+                  </div>
+                </div>
+              </div>
+            </div>`}
+          `;
+          mobileContainer.appendChild(card);
+        }
       });
 
       if (typeof Chart !== 'undefined') {
@@ -859,6 +941,8 @@
       document.getElementById('btn-turno-tarde').onclick = () => { appState.turnoAtivo = 'tarde'; saveState(); updateUI(); };
       document.getElementById('select-fila-operacao').onchange = (e) => { appState.filaAtiva = e.target.value; appState.meses[appState.mesAtivo].meta = getTurnoConfigAtual().metaS; saveState(); updateUI(); };
       document.getElementById('btn-edit-analista').onclick = () => { const n = prompt('Seu nome:', appState.analista); if (n) { appState.analista = n.trim(); saveState(); updateUI(); } };
+      const btnEditDesk = document.getElementById('btn-edit-analista-desktop');
+      if (btnEditDesk) btnEditDesk.onclick = () => { const n = prompt('Seu nome:', appState.analista); if (n) { appState.analista = n.trim(); saveState(); updateUI(); } };
       document.getElementById('btn-open-flutuante-alerta').onclick = () => {
         document.getElementById('chk-nao-mostrar-flutuante').checked = store.get(FLUTUANTE_ALERT_KEY) === '1';
         abrirModal('modal-flutuante-alerta');
@@ -880,7 +964,7 @@
         if (store.get(FLUTUANTE_ALERT_KEY) !== '1') abrirModal('modal-flutuante-alerta');
       };
 
-      document.getElementById('table-dias-body').onchange = (e) => {
+      const handleDiaChange = (e) => {
         const idx = e.target.dataset.idx, f = e.target.dataset.f;
         if (idx === undefined) return;
         const d = appState.meses[appState.mesAtivo].dias[idx];
@@ -890,12 +974,21 @@
         saveState(); updateUI();
       };
 
-      document.getElementById('table-dias-body').onclick = (e) => {
+      const handleDiaClick = (e) => {
         const btn = e.target.closest('[data-del]');
         if (!btn) return;
         appState.meses[appState.mesAtivo].dias.splice(btn.dataset.del, 1);
         saveState(); updateUI();
       };
+
+      document.getElementById('table-dias-body').onchange = handleDiaChange;
+      document.getElementById('table-dias-body').onclick = handleDiaClick;
+
+      const mobileDiasEl = document.getElementById('mobile-dias-container');
+      if (mobileDiasEl) {
+        mobileDiasEl.onchange = handleDiaChange;
+        mobileDiasEl.onclick = handleDiaClick;
+      }
 
       document.getElementById('btn-add-dia').onclick = () => {
         const mes = appState.meses[appState.mesAtivo];
@@ -904,11 +997,13 @@
       };
 
       document.getElementById('btn-scroll-hoje').onclick = () => {
-        const container = document.getElementById('table-scroll-container');
-        const rowHoje = document.querySelector('#table-dias-body tr[data-hoje="1"]');
-        if (rowHoje && container) {
-          rowHoje.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          const inp = rowHoje.querySelector('input:not([disabled])');
+        const isMobileView = window.innerWidth < 640;
+        const target = isMobileView
+          ? document.querySelector('#mobile-dias-container [data-hoje-mobile="1"]')
+          : document.querySelector('#table-dias-body tr[data-hoje="1"]');
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          const inp = target.querySelector('input[data-f="kptp"], input:not([disabled])');
           if (inp) setTimeout(() => { inp.focus(); inp.select(); }, 300);
           showToast('Focado no dia de hoje!');
         } else {
