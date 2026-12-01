@@ -177,7 +177,7 @@
 
   <div>
     <header class="border-b border-brand-border bg-brand-dark/95 xl:bg-brand-dark/20 backdrop-blur-md xl:sticky xl:top-0 z-40">
-      <!-- Barra Original da Meta Flutuante -->
+      <!-- Barra da Meta Flutuante -->
       <div class="banner-flutuante-bar banner-flutuante-pulse border-b border-amber-500/40 px-3 sm:px-4 py-1.5 sm:py-2 text-amber-200 transition-colors">
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 text-xs">
           <div class="flex items-center gap-2 text-left min-w-0">
@@ -197,7 +197,7 @@
       </div>
 
       <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5 sm:gap-4">
-        <div class="flex items-center gap-2.5 sm:gap-3">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <div id="mascote-btn" title="Clique para comemorar!" class="cursor-pointer w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-indigo-500/20 to-cyan-500/20 border border-indigo-500/30 flex items-center justify-center shrink-0 text-indigo-400 hover:scale-105 transition">
             <i class="ph-fill ph-chart-line-up text-lg sm:text-2xl"></i>
           </div>
@@ -205,10 +205,10 @@
             <div class="flex items-center justify-between sm:justify-start gap-2">
               <h1 class="text-sm sm:text-lg font-extrabold tracking-tight text-white flex items-center gap-1.5 truncate"><span>Nell.Performance</span><span class="text-slate-500 font-normal hidden sm:inline">•</span><span class="hidden sm:inline">Performance & Cobrança</span></h1>
               <button type="button" id="btn-edit-analista" class="sm:hidden font-bold text-xs text-slate-200 hover:text-brand-accent flex items-center gap-1 shrink-0"><span id="label-analista-mobile">@Operador</span><i class="ph-bold ph-pencil-simple text-[11px]"></i></button>
-              <span class="hidden sm:inline text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-bold uppercase">PTP / KPTP</span>
+              <span class="hidden sm:inline text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-bold uppercase shrink-0">PTP / KPTP</span>
             </div>
             <div class="flex items-center gap-1.5 sm:gap-2 text-xs text-slate-400 mt-1">
-              <button type="button" id="btn-edit-analista-desktop" class="hidden sm:flex font-bold text-slate-200 hover:text-brand-accent items-center gap-1"><span id="label-analista">@Operador</span><i class="ph-bold ph-pencil-simple text-[11px]"></i></button>
+              <button type="button" id="btn-edit-analista-desktop" class="hidden sm:flex font-bold text-slate-200 hover:text-brand-accent items-center gap-1 shrink-0"><span id="label-analista">@Operador</span><i class="ph-bold ph-pencil-simple text-[11px]"></i></button>
               <span class="hidden sm:inline">•</span>
               <select id="select-fila-operacao" class="flex-1 sm:flex-none min-w-0 truncate bg-brand-cardSubtle border border-brand-border text-slate-300 text-xs sm:text-[11px] font-semibold rounded-lg px-2 py-1 cursor-pointer"></select>
               <div class="inline-flex items-center gap-1 bg-brand-cardSubtle border border-brand-border rounded-lg p-0.5 shrink-0">
@@ -216,24 +216,62 @@
                 <button type="button" id="btn-turno-tarde" class="px-2 py-1 sm:py-0.5 rounded text-xs sm:text-[11px] font-semibold">Tarde</button>
               </div>
               <span class="hidden sm:inline">•</span>
-              <span class="text-[11px] text-emerald-400 font-mono hidden sm:flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Offline/Seguro</span>
+              <span class="text-[11px] text-emerald-400 font-mono hidden sm:flex items-center gap-1 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Offline/Seguro</span>
             </div>
           </div>
         </div>
 
-        <div class="flex items-center justify-between sm:justify-end gap-2">
-          <div id="secret-theme-buttons" class="flex items-center gap-1.5 overflow-x-auto max-w-[55vw] sm:max-w-none"></div>
-          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <label class="flex items-center gap-1.5 p-1.5 px-2 rounded-xl bg-brand-card border border-brand-border cursor-pointer">
+        <!-- Barra de Ações Responsiva (evita corte dos botões de Backup/Importar/Resetar) -->
+        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 w-full xl:w-auto">
+          <div id="secret-theme-buttons" class="flex items-center gap-1.5 overflow-x-auto min-w-0 max-w-full"></div>
+
+          <div class="flex items-center gap-1.5 shrink-0 ml-auto sm:ml-0">
+            <!-- Central de Avisos (Sininho) -->
+            <div class="relative" id="avisos-dropdown-wrapper">
+              <button type="button" id="btn-toggle-avisos" title="Central de Avisos e Comunicados" class="relative p-2 rounded-xl bg-brand-card border border-brand-border text-slate-300 hover:text-white hover:border-orange-500/50 transition flex items-center justify-center">
+                <i class="ph-bold ph-bell text-sm"></i>
+                <span id="avisos-badge-count" class="hidden absolute -top-1.5 -right-1.5 min-w-[17px] h-[17px] px-1 rounded-full bg-orange-500 text-slate-950 font-mono font-black text-[10px] flex items-center justify-center shadow-md animate-bounce">1</span>
+              </button>
+
+              <!-- Menu Suspenso dos Avisos -->
+              <div id="avisos-dropdown-panel" class="hidden fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 mt-2 sm:w-96 rounded-2xl bg-brand-card border border-brand-border shadow-2xl z-50 overflow-hidden">
+                <div class="px-4 py-3 border-b border-brand-border bg-brand-cardSubtle/70 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <i class="ph-fill ph-megaphone text-orange-400 text-base"></i>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-white">Central de Avisos</span>
+                  </div>
+                  <button type="button" id="btn-marcar-todos-lidos" class="text-[11px] font-semibold text-indigo-400 hover:text-indigo-300 transition">Marcar lidos</button>
+                </div>
+                <div id="avisos-lista-itens" class="divide-y divide-brand-border max-h-80 overflow-y-auto"></div>
+              </div>
+            </div>
+
+            <label title="Alternar Tema Claro/Escuro" class="flex items-center gap-1.5 p-1.5 px-2 rounded-xl bg-brand-card border border-brand-border cursor-pointer">
               <i class="ph-bold ph-sun text-xs text-amber-400"></i>
               <input type="checkbox" id="toggle-dark-mode" checked class="sr-only peer">
-              <div class="w-7 sm:w-8 h-4 bg-slate-700 rounded-full relative after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-full peer-checked:bg-brand-accent"></div>
+              <div class="w-7 h-4 bg-slate-700 rounded-full relative after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-full peer-checked:bg-brand-accent"></div>
               <i class="ph-bold ph-moon-stars text-xs text-indigo-400"></i>
             </label>
-            <button type="button" id="btn-relatorio-supervisor" title="Copiar Relatório 1-on-1" class="p-2 rounded-xl bg-brand-card border border-brand-border text-slate-400 hover:text-emerald-400 text-xs flex items-center gap-1.5"><i class="ph-bold ph-chats-circle text-emerald-400 text-sm"></i><span class="hidden sm:inline font-semibold">Relatório 1-on-1</span></button>
-            <button type="button" id="btn-backup" title="Backup" class="p-2 rounded-xl bg-brand-card border border-brand-border text-slate-400 hover:text-white text-xs flex items-center gap-1.5"><i class="ph-bold ph-download-simple text-sm"></i><span class="hidden lg:inline">Backup</span></button>
-            <label title="Importar" class="p-2 rounded-xl bg-brand-card border border-brand-border text-slate-400 hover:text-white text-xs flex items-center gap-1.5 cursor-pointer"><i class="ph-bold ph-upload-simple text-sm"></i><span class="hidden lg:inline">Importar</span><input type="file" id="input-import" accept=".json,application/json" class="hidden" /></label>
-            <button type="button" id="btn-reset" title="Resetar" class="p-2 rounded-xl bg-brand-card border border-brand-border text-slate-400 hover:text-rose-400 text-xs"><i class="ph-bold ph-arrows-counter-clockwise text-sm"></i></button>
+
+            <button type="button" id="btn-relatorio-supervisor" title="Copiar Relatório 1-on-1" class="p-2 rounded-xl bg-brand-card border border-brand-border text-slate-400 hover:text-emerald-400 text-xs flex items-center gap-1.5">
+              <i class="ph-bold ph-chats-circle text-emerald-400 text-sm"></i>
+              <span class="hidden md:inline font-semibold">1-on-1</span>
+            </button>
+
+            <button type="button" id="btn-backup" title="Baixar Backup (.json)" class="p-2 rounded-xl bg-brand-card border border-brand-border text-slate-400 hover:text-white text-xs flex items-center gap-1.5">
+              <i class="ph-bold ph-download-simple text-sm"></i>
+              <span class="hidden md:inline font-semibold">Backup</span>
+            </button>
+
+            <label title="Importar Backup (.json)" class="p-2 rounded-xl bg-brand-card border border-brand-border text-slate-400 hover:text-white text-xs flex items-center gap-1.5 cursor-pointer">
+              <i class="ph-bold ph-upload-simple text-sm"></i>
+              <span class="hidden md:inline font-semibold">Importar</span>
+              <input type="file" id="input-import" accept=".json,application/json" class="hidden" />
+            </label>
+
+            <button type="button" id="btn-reset" title="Resetar Dados" class="p-2 rounded-xl bg-brand-card border border-brand-border text-slate-400 hover:text-rose-400 text-xs flex items-center justify-center">
+              <i class="ph-bold ph-arrows-counter-clockwise text-sm"></i>
+            </button>
           </div>
         </div>
       </div>
@@ -292,7 +330,7 @@
               </div>
             </div>
 
-            <!-- Box Original de Aviso da Meta Flutuante no Card -->
+            <!-- Box de Aviso da Meta Flutuante no Card -->
             <div id="card-flutuante-warning" class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-300 flex items-start gap-2">
               <i class="ph-bold ph-warning-circle text-amber-400 text-sm shrink-0 mt-0.5"></i>
               <span id="txt-card-flutuante-warning">Cálculo baseado na <strong>Fila Fixa</strong> (Nota B = 100%). Se houve atuação em outras filas no mês, a Meta Flutuante exigirá um teto maior.</span>
@@ -369,7 +407,92 @@
     <span class="font-mono text-slate-400">Nell.Performance</span>
   </footer>
 
-  <!-- Modal Original Completo da Meta Flutuante -->
+  <!-- Pop-up 1: Comunicado Oficial EC 141/26 (Escala 5x2) -->
+  <div id="modal-ec141-alerta" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto" role="dialog" aria-labelledby="titulo-alerta-ec141">
+    <div class="bg-brand-card border-2 border-orange-500/70 rounded-3xl p-5 sm:p-7 max-w-xl w-full shadow-2xl shadow-orange-950/50 relative space-y-4 my-auto">
+      <div class="flex items-start justify-between gap-4 border-b border-brand-border pb-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-orange-500/20 border border-orange-500/40 text-orange-400 flex items-center justify-center shrink-0 text-2xl">
+            <i class="ph-fill ph-calendar-heart"></i>
+          </div>
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded bg-orange-500/20 text-orange-300 border border-orange-500/30 font-bold">Comunicado • EC 141/26</span>
+            <h2 id="titulo-alerta-ec141" class="text-lg sm:text-xl font-extrabold text-white mt-1">Olá, Oranger! Chegou a Escala 5x2</h2>
+          </div>
+        </div>
+        <button type="button" data-close="modal-ec141-alerta" class="text-slate-400 hover:text-white p-1.5 rounded-lg transition"><i class="ph-bold ph-x text-lg"></i></button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        Com o fim da escala 6x1 pela <strong>EC 141/26</strong>, passamos para a jornada <strong>5x2</strong> a partir de <strong>1º de dezembro de 2026</strong>. Veja o resumo do que muda:
+      </p>
+
+      <div class="space-y-2.5 text-xs">
+        <!-- Bloco 1: Escala -->
+        <div class="p-3.5 rounded-2xl bg-brand-cardSubtle border border-brand-border space-y-1.5">
+          <div class="flex items-center gap-2 font-extrabold text-white text-xs sm:text-sm">
+            <span class="w-5 h-5 rounded-md bg-orange-500/20 text-orange-400 flex items-center justify-center font-mono text-xs">1</span>
+            <span>Nova Escala & Salário Mantido (01/12/2026)</span>
+          </div>
+          <ul class="space-y-1 text-slate-300 pl-7 list-disc">
+            <li><strong>5 dias de trabalho + 2 dias de folga</strong> por semana (domingo garantido por lei no setor + 1 folga adicional a ser definida).</li>
+            <li>Carga mensal reduzida: <strong>220h → 200h</strong> | <strong>180h → 150h</strong>.</li>
+            <li><strong class="text-emerald-400">Seu salário continua o mesmo</strong>, sem nenhuma redução.</li>
+          </ul>
+        </div>
+
+        <!-- Bloco 2: VR -->
+        <div class="p-3.5 rounded-2xl bg-brand-cardSubtle border border-brand-border space-y-1.5">
+          <div class="flex items-center gap-2 font-extrabold text-white text-xs sm:text-sm">
+            <span class="w-5 h-5 rounded-md bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-mono text-xs">2</span>
+            <span>Vale-Refeição Proporcional (a partir de 01/01/2027)</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pl-7 pt-0.5 font-mono">
+            <div class="p-2 rounded-xl bg-brand-dark/60 border border-brand-border">
+              <span class="text-[10px] text-slate-400 block font-sans">Jornada 200h/mês</span>
+              <strong class="text-white text-xs sm:text-sm">R$ 801,78</strong>
+            </div>
+            <div class="p-2 rounded-xl bg-brand-dark/60 border border-brand-border">
+              <span class="text-[10px] text-slate-400 block font-sans">Jornada 150h/mês</span>
+              <strong class="text-white text-xs sm:text-sm">R$ 601,16</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bloco 3: DSR -->
+        <div class="p-3.5 rounded-2xl bg-brand-cardSubtle border border-brand-border space-y-1">
+          <div class="flex items-center gap-2 font-extrabold text-white text-xs sm:text-sm">
+            <span class="w-5 h-5 rounded-md bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-mono text-xs">3</span>
+            <span>Comissões: DSR Maior</span>
+          </div>
+          <p class="text-slate-300 pl-7 leading-relaxed">
+            O cálculo do <strong>DSR</strong> passa a considerar <strong>2 dias de descanso por semana</strong> (Comissões ÷ Dias Úteis × Folgas e Feriados), aumentando o valor proporcional recebido sobre suas comissões.
+          </p>
+        </div>
+
+        <!-- Aviso Automático e Dias de Folga -->
+        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-200 flex items-start gap-2.5 text-[11px] leading-relaxed">
+          <i class="ph-fill ph-check-circle text-emerald-400 text-base shrink-0 mt-0.5"></i>
+          <div>
+            <strong>Atualização automática:</strong> Não é preciso assinar nenhum aditivo contratual.
+            <span class="block text-slate-300 mt-0.5"><em>Obs.: Assim que os dias fixos da segunda folga forem definidos, esta ferramenta e o calendário serão atualizados.</em></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-brand-border flex flex-col sm:flex-row items-center justify-between gap-3">
+        <label class="flex items-center gap-2 text-xs text-slate-400 cursor-pointer select-none">
+          <input type="checkbox" id="chk-nao-mostrar-ec141" class="rounded border-brand-border bg-brand-dark text-orange-500 focus:ring-orange-500">
+          <span>Não abrir este comunicado automaticamente de novo</span>
+        </label>
+        <button type="button" id="btn-confirm-ec141-alerta" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-indigo-600 hover:from-orange-400 hover:to-indigo-500 text-white font-extrabold text-xs uppercase tracking-wider shadow-lg transition">
+          Entendi!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pop-up 2: Modal Completo da Meta Flutuante -->
   <div id="modal-flutuante-alerta" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto" role="dialog" aria-labelledby="titulo-alerta-flutuante">
     <div class="bg-brand-card border-2 border-amber-500/70 rounded-3xl p-6 sm:p-8 max-w-xl w-full shadow-2xl shadow-amber-950/50 relative space-y-5 my-auto">
       <div class="flex items-start justify-between gap-4 border-b border-brand-border pb-4">
@@ -407,11 +530,7 @@
         </ul>
       </div>
 
-      <div class="pt-3 border-t border-brand-border flex flex-col sm:flex-row items-center justify-between gap-3">
-        <label class="flex items-center gap-2 text-xs text-slate-400 cursor-pointer select-none">
-          <input type="checkbox" id="chk-nao-mostrar-flutuante" class="rounded border-brand-border bg-brand-dark text-amber-500 focus:ring-amber-500">
-          <span>Não abrir este pop-up automaticamente de novo</span>
-        </label>
+      <div class="pt-3 border-t border-brand-border flex items-center justify-end gap-3">
         <button type="button" id="btn-confirm-flutuante-alerta" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-indigo-600 hover:from-amber-400 hover:to-indigo-500 text-white font-extrabold text-xs uppercase tracking-wider shadow-lg transition">
           Entendi os Riscos
         </button>
@@ -468,7 +587,8 @@
     const STORAGE_KEY = 'nell_performance_tracker_v5';
     const LEGACY_STORAGE_KEY = '99pay_cobranca_tracker_v5';
     const THEME_KEY = 'nell_performance_theme';
-    const FLUTUANTE_ALERT_KEY = 'nell_performance_flutuante_alerta_visto';
+    const EC141_ALERT_KEY = 'nell_performance_ec141_alerta_visto';
+    const AVISOS_LIDOS_KEY = 'nell_performance_avisos_lidos_v1';
     const MAX = Number.MAX_SAFE_INTEGER;
 
     const store = {
@@ -476,6 +596,106 @@
       set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} },
       del: (k) => { try { localStorage.removeItem(k); } catch (e) {} }
     };
+
+    // Catálogo Central de Avisos (Sininho)
+    const AVISOS_CATALOGO = [
+      {
+        id: 'ec141_2026',
+        titulo: 'Novidade Oranger: Escala 5x2 (EC 141/26)',
+        resumo: 'Fim da 6x1 em 01/12/2026, salário mantido, novo VR em 2027 e DSR maior.',
+        data: '01/12/2026',
+        icon: 'ph-calendar-heart',
+        cor: 'orange',
+        modalId: 'modal-ec141-alerta'
+      },
+      {
+        id: 'meta_flutuante',
+        titulo: 'Atenção Operacional: Meta Flutuante',
+        resumo: 'Como funciona a variação da régua quando você atua em outras filas no dia.',
+        data: 'Regra Ativa',
+        icon: 'ph-warning-octagon',
+        cor: 'amber',
+        modalId: 'modal-flutuante-alerta'
+      }
+    ];
+
+    function getAvisosLidos() {
+      try {
+        const raw = store.get(AVISOS_LIDOS_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+
+    function marcarAvisoComoLido(id) {
+      const lidos = getAvisosLidos();
+      if (!lidos.includes(id)) {
+        lidos.push(id);
+        store.set(AVISOS_LIDOS_KEY, JSON.stringify(lidos));
+      }
+      renderAvisosCentral();
+    }
+
+    function marcarTodosAvisosLidos() {
+      store.set(AVISOS_LIDOS_KEY, JSON.stringify(AVISOS_CATALOGO.map(a => a.id)));
+      renderAvisosCentral();
+      showToast('Todos os avisos marcados como lidos.');
+    }
+
+    function renderAvisosCentral() {
+      const lidos = getAvisosLidos();
+      const naoLidos = AVISOS_CATALOGO.filter(a => !lidos.includes(a.id));
+      const badge = document.getElementById('avisos-badge-count');
+      const lista = document.getElementById('avisos-lista-itens');
+
+      if (badge) {
+        if (naoLidos.length > 0) {
+          badge.textContent = naoLidos.length;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+
+      if (lista) {
+        lista.innerHTML = AVISOS_CATALOGO.map(a => {
+          const isLido = lidos.includes(a.id);
+          const corIcon = a.cor === 'orange'
+            ? 'bg-orange-500/20 text-orange-400 border-orange-500/40'
+            : 'bg-amber-500/20 text-amber-400 border-amber-500/40';
+          return `
+            <button type="button" data-aviso-id="${a.id}" class="w-full text-left p-3.5 hover:bg-brand-cardSubtle/80 transition flex items-start gap-3 ${isLido ? 'opacity-70' : 'bg-indigo-500/[0.05]'}">
+              <div class="w-9 h-9 rounded-xl border ${corIcon} flex items-center justify-center shrink-0 mt-0.5">
+                <i class="ph-fill ${a.icon} text-base"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-mono text-slate-400">${a.data}</span>
+                  ${isLido
+                    ? '<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">Lido</span>'
+                    : '<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-300 border border-orange-500/40 font-bold">Novo</span>'}
+                </div>
+                <p class="text-xs font-bold text-white mt-0.5 leading-snug">${a.titulo}</p>
+                <p class="text-[11px] text-slate-400 mt-0.5 leading-snug line-clamp-2">${a.resumo}</p>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        lista.querySelectorAll('[data-aviso-id]').forEach(btn => {
+          btn.onclick = () => {
+            const aviso = AVISOS_CATALOGO.find(x => x.id === btn.dataset.avisoId);
+            if (!aviso) return;
+            document.getElementById('avisos-dropdown-panel').classList.add('hidden');
+            marcarAvisoComoLido(aviso.id);
+            if (aviso.id === 'ec141_2026') {
+              document.getElementById('chk-nao-mostrar-ec141').checked = store.get(EC141_ALERT_KEY) === '1';
+            }
+            abrirModal(aviso.modalId);
+          };
+        });
+      }
+    }
 
     const corTier = {
       S:    { corTexto: '#38BDF8', corBg: 'rgba(56, 189, 248, 0.15)', corBorda: '#38BDF8', pctLabel: '130%' },
@@ -542,24 +762,15 @@
       return parseFloat(clean) || 0;
     }
 
-    /**
-     * Régua Oficial da Operação (Meta Base = Nota B = 100%):
-     * S  = 130% da Meta B (1.30 * metaB)
-     * A  = 120% da Meta B (1.20 * metaB)
-     * B+ = 110% da Meta B (1.10 * metaB)
-     * B  = 100% da Meta B (1.00 * metaB) -> Meta individual base
-     * C  =  85% da Meta B (0.85 * metaB)
-     * D  =   0% a < 85%
-     */
     function construirFaixasPorMetaS(metaS) {
       const s = Math.max(1000, Number(metaS) || 105300);
-      const metaBaseB = s / 1.30; // 100% (Nota B = Meta Individual Base)
+      const metaBaseB = s / 1.30;
 
-      const pisoS  = Math.round(metaBaseB * 1.30); // 130%
-      const pisoA  = Math.round(metaBaseB * 1.20); // 120%
-      const pisoBp = Math.round(metaBaseB * 1.10); // 110%
-      const pisoB  = Math.round(metaBaseB * 1.00); // 100%
-      const pisoC  = Math.round(metaBaseB * 0.85); // 85%
+      const pisoS  = Math.round(metaBaseB * 1.30);
+      const pisoA  = Math.round(metaBaseB * 1.20);
+      const pisoBp = Math.round(metaBaseB * 1.10);
+      const pisoB  = Math.round(metaBaseB * 1.00);
+      const pisoC  = Math.round(metaBaseB * 0.85);
 
       return [
         { nota: 'S',  min: pisoS,  max: MAX,           ...corTier.S },
@@ -607,8 +818,8 @@
     function calculateMetrics() {
       const mes = appState.meses[appState.mesAtivo];
       const cfg = getTurnoConfigAtual();
-      const metaBaseS = Number(mes.meta) || cfg.metaS; // Valor referente a 130% (Nota S)
-      const metaDiaOrigem = (metaBaseS / 1.30) / cfg.diasUteis; // Meta dia oficial (100% = Nota B)
+      const metaBaseS = Number(mes.meta) || cfg.metaS;
+      const metaDiaOrigem = (metaBaseS / 1.30) / cfg.diasUteis;
       let totalPtp = 0, totalKptp = 0, ptpQtd = 0, kptpQtd = 0, diasTrab = 0, diasRest = 0, diasUteis = 0, somaMetaBase = 0, diasFlut = 0, streak = 0, maxRate = 0;
 
       mes.dias.forEach(d => {
@@ -631,7 +842,7 @@
       });
 
       const metaS = diasFlut > 0 ? Math.round(metaBaseS * ((somaMetaBase / (diasUteis || cfg.diasUteis)) / metaDiaOrigem)) : metaBaseS;
-      const metaB100 = metaS / 1.30; // Meta base individual (100% = Nota B)
+      const metaB100 = metaS / 1.30;
       const faixas = construirFaixasPorMetaS(metaS);
       let tierInfo = faixas[faixas.length - 1];
       for (let i = 0; i < faixas.length; i++) {
@@ -653,7 +864,7 @@
         metaBase: metaBaseS,
         diasFlut,
         falta: Math.max(0, metaS - totalKptp),
-        pctMeta: metaB100 > 0 ? (totalKptp / metaB100) * 100 : 0, // Porcentagem oficial sobre a Meta B (100% -> 130% = Nota S)
+        pctMeta: metaB100 > 0 ? (totalKptp / metaB100) * 100 : 0,
         pctConv: totalPtp > 0 ? (totalKptp / totalPtp) * 100 : 0,
         diasTrab,
         diasRest,
@@ -943,16 +1154,46 @@
       document.getElementById('btn-edit-analista').onclick = () => { const n = prompt('Seu nome:', appState.analista); if (n) { appState.analista = n.trim(); saveState(); updateUI(); } };
       const btnEditDesk = document.getElementById('btn-edit-analista-desktop');
       if (btnEditDesk) btnEditDesk.onclick = () => { const n = prompt('Seu nome:', appState.analista); if (n) { appState.analista = n.trim(); saveState(); updateUI(); } };
+
+      // Eventos da Central de Avisos (Sininho)
+      const btnAvisos = document.getElementById('btn-toggle-avisos');
+      const panelAvisos = document.getElementById('avisos-dropdown-panel');
+      if (btnAvisos && panelAvisos) {
+        btnAvisos.onclick = (e) => {
+          e.stopPropagation();
+          panelAvisos.classList.toggle('hidden');
+        };
+        document.addEventListener('click', (e) => {
+          if (!document.getElementById('avisos-dropdown-wrapper').contains(e.target)) {
+            panelAvisos.classList.add('hidden');
+          }
+        });
+      }
+      document.getElementById('btn-marcar-todos-lidos').onclick = marcarTodosAvisosLidos;
+
+      // Eventos Modal EC 141/26
+      document.getElementById('btn-confirm-ec141-alerta').onclick = () => {
+        if (document.getElementById('chk-nao-mostrar-ec141').checked) store.set(EC141_ALERT_KEY, '1');
+        else store.del(EC141_ALERT_KEY);
+        marcarAvisoComoLido('ec141_2026');
+        fecharModal('modal-ec141-alerta');
+      };
+
+      // Eventos Banner e Modal Meta Flutuante
       document.getElementById('btn-open-flutuante-alerta').onclick = () => {
-        document.getElementById('chk-nao-mostrar-flutuante').checked = store.get(FLUTUANTE_ALERT_KEY) === '1';
+        marcarAvisoComoLido('meta_flutuante');
         abrirModal('modal-flutuante-alerta');
       };
       document.getElementById('btn-confirm-flutuante-alerta').onclick = () => {
-        if (document.getElementById('chk-nao-mostrar-flutuante').checked) store.set(FLUTUANTE_ALERT_KEY, '1');
-        else store.del(FLUTUANTE_ALERT_KEY);
+        marcarAvisoComoLido('meta_flutuante');
         fecharModal('modal-flutuante-alerta');
       };
-      document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => fecharModal(b.dataset.close));
+
+      document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => {
+        if (b.dataset.close === 'modal-ec141-alerta') marcarAvisoComoLido('ec141_2026');
+        if (b.dataset.close === 'modal-flutuante-alerta') marcarAvisoComoLido('meta_flutuante');
+        fecharModal(b.dataset.close);
+      });
 
       document.getElementById('form-welcome').onsubmit = (e) => {
         e.preventDefault();
@@ -961,7 +1202,7 @@
         appState.turnoAtivo = document.querySelector('input[name="welcome-turno"]:checked').value;
         Object.keys(appState.meses).forEach(k => appState.meses[k].meta = getTurnoConfigAtual().metaS);
         saveState(); fecharModal('modal-welcome'); updateUI();
-        if (store.get(FLUTUANTE_ALERT_KEY) !== '1') abrirModal('modal-flutuante-alerta');
+        if (store.get(EC141_ALERT_KEY) !== '1') abrirModal('modal-ec141-alerta');
       };
 
       const handleDiaChange = (e) => {
@@ -1066,9 +1307,10 @@
       document.getElementById('btn-audio-close').onclick = () => { if (themeAudio) themeAudio.pause(); document.getElementById('audio-player-panel').classList.add('translate-y-32', 'opacity-0', 'pointer-events-none'); };
       document.getElementById('slider-audio-volume').oninput = (e) => { if (themeAudio) themeAudio.volume = e.target.value; };
 
+      renderAvisosCentral();
       aplicarTema(store.get(THEME_KEY) || 'dark');
       if (!appState.analista) abrirModal('modal-welcome');
-      else if (store.get(FLUTUANTE_ALERT_KEY) !== '1') abrirModal('modal-flutuante-alerta');
+      else if (store.get(EC141_ALERT_KEY) !== '1') abrirModal('modal-ec141-alerta');
     }
 
     init();
