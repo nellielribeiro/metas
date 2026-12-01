@@ -407,7 +407,7 @@
     <div id="avisos-lista-itens" class="divide-y divide-brand-border max-h-80 overflow-y-auto bg-brand-card"></div>
   </div>
 
-  <!-- Pop-up 1: Comunicado Oficial EC 141/26 (Escala 5x2) -->
+  <!-- Pop-up 1: Comunicado Oficial EC 141/26 (Escala 5x2 • Jornada 6h/dia) -->
   <div id="modal-ec141-alerta" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto" role="dialog" aria-labelledby="titulo-alerta-ec141">
     <div class="bg-brand-card border-2 border-orange-500/70 rounded-3xl p-5 sm:p-7 max-w-xl w-full shadow-2xl shadow-orange-950/50 relative space-y-4 my-auto">
       <div class="flex items-start justify-between gap-4 border-b border-brand-border pb-4">
@@ -424,7 +424,7 @@
       </div>
 
       <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-        Com o fim da escala 6x1 pela <strong>EC 141/26</strong>, passamos para a jornada <strong>5x2</strong> a partir de <strong>1º de dezembro de 2026</strong>. Veja o resumo do que muda:
+        Com o fim da escala 6x1 pela <strong>EC 141/26</strong>, passamos para a jornada <strong>5x2</strong> a partir de <strong>1º de dezembro de 2026</strong>. Veja o resumo do que muda para o time de Cobrança (6h/dia):
       </p>
 
       <div class="space-y-2.5 text-xs">
@@ -436,7 +436,7 @@
           </div>
           <ul class="space-y-1 text-slate-300 pl-7 list-disc">
             <li><strong>Domingo fixo + 2ª folga rotativa (Qui, Sex ou Sáb):</strong> 5 dias trabalhados e 2 folgas por semana. <em>(Modelo temporário enquanto a operação ajusta a capacidade das PAs aos sábados).</em></li>
-            <li>Carga mensal reduzida: <strong>220h → 200h</strong> | <strong>180h → 150h</strong>.</li>
+            <li>Carga mensal reduzida: <strong>180h/mês → 150h/mês</strong> (mantendo 6h/dia).</li>
             <li><strong class="text-emerald-400">Seu salário continua o mesmo</strong>, sem nenhuma redução.</li>
           </ul>
         </div>
@@ -445,16 +445,12 @@
         <div class="p-3.5 rounded-2xl bg-brand-cardSubtle border border-brand-border space-y-1.5">
           <div class="flex items-center gap-2 font-extrabold text-white text-xs sm:text-sm">
             <span class="w-5 h-5 rounded-md bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-mono text-xs">2</span>
-            <span>Vale-Refeição Proporcional (a partir de 01/01/2027)</span>
+            <span>Vale-Refeição (a partir de 01/01/2027)</span>
           </div>
-          <div class="grid grid-cols-2 gap-2 pl-7 pt-0.5 font-mono">
-            <div class="p-2 rounded-xl bg-brand-dark/60 border border-brand-border">
-              <span class="text-[10px] text-slate-400 block font-sans">Jornada 200h/mês</span>
-              <strong class="text-white text-xs sm:text-sm">R$ 801,78</strong>
-            </div>
-            <div class="p-2 rounded-xl bg-brand-dark/60 border border-brand-border">
-              <span class="text-[10px] text-slate-400 block font-sans">Jornada 150h/mês</span>
-              <strong class="text-white text-xs sm:text-sm">R$ 601,16</strong>
+          <div class="pl-7 pt-0.5 font-mono">
+            <div class="p-2.5 rounded-xl bg-brand-dark/60 border border-brand-border flex items-center justify-between">
+              <span class="text-xs text-slate-400 font-sans">Jornada 150h/mês (6h/dia)</span>
+              <strong class="text-white text-sm">R$ 601,16</strong>
             </div>
           </div>
         </div>
@@ -651,7 +647,7 @@
       {
         id: 'ec141_2026',
         titulo: 'Novidade Oranger: Escala 5x2 (EC 141/26)',
-        resumo: 'Domingo fixo + 2ª folga rotativa (Qui/Sex/Sáb), salário mantido e novo VR.',
+        resumo: 'Domingo fixo + 2ª folga rotativa (Qui/Sex/Sáb), salário mantido e VR de R$ 601,16.',
         data: '01/12/2026',
         icon: 'ph-calendar-heart',
         cor: 'orange',
@@ -778,11 +774,6 @@
 
     const MESES_SUFIXO = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 
-    /**
-     * Gera os dias reais de um mês na escala 5x2:
-     * - Domingo (dayOfWeek === 0) é sempre folga fixa.
-     * - 2ª folga pode ser rotativa (Quinta=4 -> Sexta=5 -> Sábado=6 por semana), fixa ou apenas domingos.
-     */
     function gerarDiasMes5x2(ano, mesIdx, regra = 'rodizio_4', feriados = []) {
       const totalDias = new Date(ano, mesIdx + 1, 0).getDate();
       const sufixo = MESES_SUFIXO[mesIdx];
@@ -795,13 +786,12 @@
 
       for (let d = 1; d <= totalDias; d++) {
         const dt = new Date(ano, mesIdx, d);
-        const dow = dt.getDay(); // 0=Dom, 1=Seg, 2=Ter, 3=Qua, 4=Qui, 5=Sex, 6=Sáb
+        const dow = dt.getDay();
         let tipo = 'trabalho';
 
         if (feriados.includes(d)) {
           tipo = 'feriado';
         } else if (dow === 0) {
-          // Domingo: folga fixa por lei
           tipo = 'folga';
         } else if (regra.startsWith('fixo_')) {
           const diaFixo = parseInt(regra.split('_')[1], 10);
@@ -811,7 +801,6 @@
           if (dow === diaAlvoSemana) tipo = 'folga';
         }
 
-        // Ao fechar o sábado (fim da semana), avança o rodízio Qui -> Sex -> Sáb para a semana seguinte
         if (dow === 6 && regra.startsWith('rodizio_')) {
           idxRodizio++;
         }
