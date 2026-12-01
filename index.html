@@ -221,29 +221,17 @@
           </div>
         </div>
 
-        <!-- Barra de Ações Responsiva (evita corte dos botões de Backup/Importar/Resetar) -->
+        <!-- Barra de Ações Responsiva -->
         <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 w-full xl:w-auto">
           <div id="secret-theme-buttons" class="flex items-center gap-1.5 overflow-x-auto min-w-0 max-w-full"></div>
 
           <div class="flex items-center gap-1.5 shrink-0 ml-auto sm:ml-0">
-            <!-- Central de Avisos (Sininho) -->
+            <!-- Botão da Central de Avisos (Sininho) -->
             <div class="relative" id="avisos-dropdown-wrapper">
               <button type="button" id="btn-toggle-avisos" title="Central de Avisos e Comunicados" class="relative p-2 rounded-xl bg-brand-card border border-brand-border text-slate-300 hover:text-white hover:border-orange-500/50 transition flex items-center justify-center">
                 <i class="ph-bold ph-bell text-sm"></i>
                 <span id="avisos-badge-count" class="hidden absolute -top-1.5 -right-1.5 min-w-[17px] h-[17px] px-1 rounded-full bg-orange-500 text-slate-950 font-mono font-black text-[10px] flex items-center justify-center shadow-md animate-bounce">1</span>
               </button>
-
-              <!-- Menu Suspenso dos Avisos -->
-              <div id="avisos-dropdown-panel" class="hidden fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 mt-2 sm:w-96 rounded-2xl bg-brand-card border border-brand-border shadow-2xl z-50 overflow-hidden">
-                <div class="px-4 py-3 border-b border-brand-border bg-brand-cardSubtle/70 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <i class="ph-fill ph-megaphone text-orange-400 text-base"></i>
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-white">Central de Avisos</span>
-                  </div>
-                  <button type="button" id="btn-marcar-todos-lidos" class="text-[11px] font-semibold text-indigo-400 hover:text-indigo-300 transition">Marcar lidos</button>
-                </div>
-                <div id="avisos-lista-itens" class="divide-y divide-brand-border max-h-80 overflow-y-auto"></div>
-              </div>
             </div>
 
             <label title="Alternar Tema Claro/Escuro" class="flex items-center gap-1.5 p-1.5 px-2 rounded-xl bg-brand-card border border-brand-border cursor-pointer">
@@ -406,6 +394,18 @@
     <span>Desenvolvido por <strong class="text-slate-200">Nelliel</strong></span>
     <span class="font-mono text-slate-400">Nell.Performance</span>
   </footer>
+
+  <!-- Menu Suspenso da Central de Avisos (fora do header para nunca ficar atrás dos cards) -->
+  <div id="avisos-dropdown-panel" class="hidden fixed left-3 right-3 sm:left-auto sm:w-96 rounded-2xl bg-brand-card border-2 border-brand-border shadow-2xl z-[60] overflow-hidden backdrop-blur-xl">
+    <div class="px-4 py-3 border-b border-brand-border bg-brand-cardSubtle/90 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <i class="ph-fill ph-megaphone text-orange-400 text-base"></i>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-white">Central de Avisos</span>
+      </div>
+      <button type="button" id="btn-marcar-todos-lidos" class="text-[11px] font-semibold text-indigo-400 hover:text-indigo-300 transition">Marcar lidos</button>
+    </div>
+    <div id="avisos-lista-itens" class="divide-y divide-brand-border max-h-80 overflow-y-auto bg-brand-card"></div>
+  </div>
 
   <!-- Pop-up 1: Comunicado Oficial EC 141/26 (Escala 5x2) -->
   <div id="modal-ec141-alerta" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto" role="dialog" aria-labelledby="titulo-alerta-ec141">
@@ -1158,13 +1158,27 @@
       // Eventos da Central de Avisos (Sininho)
       const btnAvisos = document.getElementById('btn-toggle-avisos');
       const panelAvisos = document.getElementById('avisos-dropdown-panel');
+      function posicionarPainelAvisos() {
+        if (!btnAvisos || !panelAvisos) return;
+        const rect = btnAvisos.getBoundingClientRect();
+        panelAvisos.style.top = `${rect.bottom + 8}px`;
+        if (window.innerWidth >= 640) {
+          panelAvisos.style.right = `${Math.max(12, window.innerWidth - rect.right)}px`;
+        } else {
+          panelAvisos.style.right = '';
+        }
+      }
       if (btnAvisos && panelAvisos) {
         btnAvisos.onclick = (e) => {
           e.stopPropagation();
+          posicionarPainelAvisos();
           panelAvisos.classList.toggle('hidden');
         };
+        window.addEventListener('resize', () => {
+          if (!panelAvisos.classList.contains('hidden')) posicionarPainelAvisos();
+        });
         document.addEventListener('click', (e) => {
-          if (!document.getElementById('avisos-dropdown-wrapper').contains(e.target)) {
+          if (!panelAvisos.contains(e.target) && !btnAvisos.contains(e.target)) {
             panelAvisos.classList.add('hidden');
           }
         });
