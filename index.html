@@ -225,6 +225,13 @@
         <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 w-full xl:w-auto">
           <div id="secret-theme-buttons" class="flex items-center gap-1.5 overflow-x-auto min-w-0 max-w-full"></div>
 
+          <!-- Relógio Digital em Tempo Real -->
+          <div id="live-clock-box" title="Horário Atual (Brasília)" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-brand-card border border-brand-border text-xs font-mono shrink-0">
+            <i class="ph-bold ph-clock text-brand-accent text-sm"></i>
+            <span id="live-clock-time" class="font-extrabold text-white tracking-wider">00:00:00</span>
+            <span id="live-clock-date" class="text-[10px] text-slate-400 border-l border-brand-border pl-2 uppercase">--/---</span>
+          </div>
+
           <div class="flex items-center gap-1.5 shrink-0 ml-auto sm:ml-0">
             <!-- Botão da Central de Avisos (Sininho) -->
             <div class="relative" id="avisos-dropdown-wrapper">
@@ -980,6 +987,22 @@
       return sufixo && mesesMapa[sufixo] === hoje.getMonth();
     }
 
+    function atualizarRelogio() {
+      const elTime = document.getElementById('live-clock-time');
+      const elDate = document.getElementById('live-clock-date');
+      if (!elTime) return;
+      const agora = new Date();
+      const hh = String(agora.getHours()).padStart(2, '0');
+      const mm = String(agora.getMinutes()).padStart(2, '0');
+      const ss = String(agora.getSeconds()).padStart(2, '0');
+      elTime.textContent = `${hh}:${mm}:${ss}`;
+      if (elDate) {
+        const dd = String(agora.getDate()).padStart(2, '0');
+        const mes = MESES_SUFIXO[agora.getMonth()] || '';
+        elDate.textContent = `${dd}/${mes}`;
+      }
+    }
+
     function updateUI() {
       const mes = appState.meses[appState.mesAtivo];
       const m = calculateMetrics();
@@ -1415,6 +1438,8 @@
       document.getElementById('btn-audio-close').onclick = () => { if (themeAudio) themeAudio.pause(); document.getElementById('audio-player-panel').classList.add('translate-y-32', 'opacity-0', 'pointer-events-none'); };
       document.getElementById('slider-audio-volume').oninput = (e) => { if (themeAudio) themeAudio.volume = e.target.value; };
 
+      atualizarRelogio();
+      setInterval(atualizarRelogio, 1000);
       renderAvisosCentral();
       aplicarTema(store.get(THEME_KEY) || 'dark');
       if (!appState.analista) abrirModal('modal-welcome');
