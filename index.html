@@ -365,7 +365,10 @@
 
           <div class="bg-brand-card border border-brand-border rounded-2xl p-3.5 sm:p-6 shadow-xl space-y-4">
             <div class="flex items-center justify-between gap-2 border-b border-brand-border pb-3">
-              <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2"><i class="ph-bold ph-table text-brand-accent"></i><span>Lançamentos (<span id="table-mes-nome">—</span>)</span></h3>
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2"><i class="ph-bold ph-table text-brand-accent"></i><span>Lançamentos (<span id="table-mes-nome">—</span>)</span></h3>
+                <p class="text-[11px] text-slate-400 mt-0.5">Marque sua 1ª folga (Qui/Sex/Sáb) e o sistema rotaciona automaticamente nas próximas semanas.</p>
+              </div>
               <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <button type="button" id="btn-scroll-hoje" class="px-2.5 sm:px-3 py-2 sm:py-1.5 text-xs font-bold rounded-xl bg-amber-500/20 border border-amber-500/50 hover:bg-amber-500/30 text-amber-300 transition flex items-center gap-1.5"><i class="ph-bold ph-calendar-check text-sm"></i> Hoje</button>
                 <button type="button" id="btn-add-dia" class="px-2.5 sm:px-3 py-2 sm:py-1.5 text-xs font-semibold rounded-xl bg-brand-cardSubtle border border-brand-border hover:border-brand-accent text-slate-200 flex items-center gap-1.5"><i class="ph-bold ph-plus-circle text-sm"></i> <span class="hidden sm:inline">Novo Dia</span><span class="sm:hidden">Dia</span></button>
@@ -424,14 +427,14 @@
           </div>
           <div>
             <span class="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded bg-orange-500/20 text-orange-300 border border-orange-500/30 font-bold">Comunicado • EC 141/26</span>
-            <h2 id="titulo-alerta-ec141" class="text-lg sm:text-xl font-extrabold text-white mt-1">Olá, Oranger! Chegou a Escala 5x2</h2>
+            <h2 id="titulo-alerta-ec141" class="text-lg sm:text-xl font-extrabold text-white mt-1">Olá, Oranger! Escala 5x2 Atualizada</h2>
           </div>
         </div>
         <button type="button" data-close="modal-ec141-alerta" class="text-slate-400 hover:text-white p-1.5 rounded-lg transition"><i class="ph-bold ph-x text-lg"></i></button>
       </div>
 
       <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-        Com o fim da escala 6x1 pela <strong>EC 141/26</strong>, passamos para a jornada <strong>5x2</strong> a partir de <strong>1º de dezembro de 2026</strong>. Veja o resumo do que muda para o time de Cobrança (6h/dia):
+        Com o fim da escala 6x1 pela <strong>EC 141/26</strong>, passamos para a jornada <strong>5x2</strong> a partir de <strong>1º de dezembro de 2026</strong>. Veja como funciona para o time de Cobrança (6h/dia):
       </p>
 
       <div class="space-y-2.5 text-xs">
@@ -439,12 +442,12 @@
         <div class="p-3.5 rounded-2xl bg-brand-cardSubtle border border-brand-border space-y-1.5">
           <div class="flex items-center gap-2 font-extrabold text-white text-xs sm:text-sm">
             <span class="w-5 h-5 rounded-md bg-orange-500/20 text-orange-400 flex items-center justify-center font-mono text-xs">1</span>
-            <span>Nova Escala & Salário Mantido (01/12/2026)</span>
+            <span>Escala 5x2 & Salário Mantido (01/12/2026)</span>
           </div>
           <ul class="space-y-1 text-slate-300 pl-7 list-disc">
-            <li><strong>Domingo fixo + 2ª folga rotativa (Qui, Sex ou Sáb):</strong> 5 dias trabalhados e 2 folgas por semana. <em>(Modelo temporário enquanto a operação ajusta a capacidade das PAs aos sábados).</em></li>
-            <li>Carga mensal reduzida: <strong>180h/mês → 150h/mês</strong> (mantendo 6h/dia).</li>
-            <li><strong class="text-emerald-400">Seu salário continua o mesmo</strong>, sem nenhuma redução.</li>
+            <li><strong>Domingos fixos + 2ª folga em rodízio:</strong> Avança 1 dia por semana na ordem <strong>Quinta → Sexta → Sábado</strong> e reinicia.</li>
+            <li><strong>Regra Natal & Ano Novo:</strong> Quem folga em <strong>24/12</strong> ganha também folga em <strong>26/12</strong> (25/12 é feriado); quem folga em <strong>31/12</strong> ganha folga em <strong>02/01/2027</strong>.</li>
+            <li>Carga reduzida de <strong>180h → 150h/mês</strong> (6h/dia) e <strong class="text-emerald-400">salário mantido</strong> sem redução.</li>
           </ul>
         </div>
 
@@ -473,12 +476,11 @@
           </p>
         </div>
 
-        <!-- Aviso Automático e Gerador de Escala -->
+        <!-- Aviso Automático -->
         <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-200 flex items-start gap-2.5 text-[11px] leading-relaxed">
-          <i class="ph-fill ph-check-circle text-emerald-400 text-base shrink-0 mt-0.5"></i>
+          <i class="ph-fill ph-magic-wand text-emerald-400 text-base shrink-0 mt-0.5"></i>
           <div>
-            <strong>Atualização automática:</strong> Não é preciso assinar nenhum aditivo contratual.
-            <span class="block text-slate-300 mt-0.5"><em>Dica: Ao clicar em "+ Novo Mês", você já pode gerar o calendário com Domingo fixo + rodízio (Qui/Sex/Sáb) ou ajustar qualquer dia direto na tabela.</em></span>
+            <strong>Escala Inteligente no Tracker:</strong> Marque a sua primeira folga (Quinta, Sexta ou Sábado) na tabela e o sistema preenche automaticamente todas as semanas seguintes (incluindo a compensação dos dias 26/12 e 02/01).
           </div>
         </div>
       </div>
@@ -613,17 +615,14 @@
       </div>
 
       <div>
-        <label class="block text-xs font-bold text-slate-400 mb-1">Regra da 2ª Folga (além do Domingo Fixo)</label>
+        <label class="block text-xs font-bold text-slate-400 mb-1">2ª Folga na 1ª Semana (além dos Domingos Fixos)</label>
         <select id="select-escala-novo-mes" class="w-full px-3 py-2 bg-brand-dark border border-brand-border rounded-xl text-xs text-white">
           <option value="rodizio_4" selected>Rodízio 5x2: Começando na Quinta (Qui → Sex → Sáb)</option>
           <option value="rodizio_5">Rodízio 5x2: Começando na Sexta (Sex → Sáb → Qui)</option>
           <option value="rodizio_6">Rodízio 5x2: Começando no Sábado (Sáb → Qui → Sex)</option>
-          <option value="fixo_4">Folga Fixa: Domingo + Quinta-feira</option>
-          <option value="fixo_5">Folga Fixa: Domingo + Sexta-feira</option>
-          <option value="fixo_6">Folga Fixa: Domingo + Sábado</option>
-          <option value="apenas_dom">Apenas Domingos (marcar 2ª folga manualmente)</option>
+          <option value="apenas_dom">Apenas Domingos (marcar na tabela para auto-completar)</option>
         </select>
-        <p class="text-[11px] text-slate-400 mt-1.5 leading-relaxed">Calcula os domingos reais do calendário e distribui a 2ª folga automaticamente. Você pode editar qualquer dia depois.</p>
+        <p class="text-[11px] text-slate-400 mt-1.5 leading-relaxed">Todos os domingos já vêm como folga fixa. Ao marcar qualquer Qui/Sex/Sáb na tabela, as semanas seguintes rotacionam automaticamente.</p>
       </div>
 
       <div class="flex justify-end gap-2 pt-2 border-t border-brand-border">
@@ -654,7 +653,7 @@
       {
         id: 'ec141_2026',
         titulo: 'Novidade Oranger: Escala 5x2 (EC 141/26)',
-        resumo: 'Domingo fixo + 2ª folga rotativa (Qui/Sex/Sáb), salário mantido e VR de R$ 601,16.',
+        resumo: 'Domingo fixo + rodízio Qui → Sex → Sáb, compensação 24/12 e 31/12, e VR R$ 601,16.',
         data: '01/12/2026',
         icon: 'ph-calendar-heart',
         cor: 'orange',
@@ -780,12 +779,60 @@
     ];
 
     const MESES_SUFIXO = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+    const ORDEM_RODIZIO_5X2 = [4, 5, 6]; // 4 = Quinta, 5 = Sexta, 6 = Sábado
+
+    function inferirAnoEMesPorChave(mesKey, mesObj) {
+      const norm = String(mesKey || mesObj?.nome || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const mapaMeses = [
+        { k: 'janeiro', idx: 0, ano: 2027 },
+        { k: 'fevereiro', idx: 1, ano: 2027 },
+        { k: 'marco', idx: 2, ano: 2027 },
+        { k: 'abril', idx: 3, ano: 2027 },
+        { k: 'maio', idx: 4, ano: 2027 },
+        { k: 'junho', idx: 5, ano: 2027 },
+        { k: 'julho', idx: 6, ano: 2027 },
+        { k: 'agosto', idx: 7, ano: 2027 },
+        { k: 'setembro', idx: 8, ano: 2027 },
+        { k: 'outubro', idx: 9, ano: 2027 },
+        { k: 'novembro', idx: 10, ano: 2026 },
+        { k: 'dezembro', idx: 11, ano: 2026 }
+      ];
+      let mesIdx = -1;
+      let ano = null;
+      for (const m of mapaMeses) {
+        if (norm.includes(m.k) || norm.startsWith(MESES_SUFIXO[m.idx])) {
+          mesIdx = m.idx;
+          ano = m.ano;
+          break;
+        }
+      }
+      if (mesIdx === -1 && mesObj?.dias?.[0]?.data) {
+        const suf = String(mesObj.dias[0].data).split('/')[1]?.toLowerCase().slice(0, 3);
+        const foundIdx = MESES_SUFIXO.indexOf(suf);
+        if (foundIdx !== -1) {
+          mesIdx = foundIdx;
+          ano = foundIdx >= 10 ? 2026 : 2027;
+        }
+      }
+      const matchAno = norm.match(/20\d{2}/);
+      if (matchAno) ano = parseInt(matchAno[0], 10);
+      if (mesObj?.ano) ano = Number(mesObj.ano);
+      if (typeof mesObj?.mesIndex === 'number') mesIdx = mesObj.mesIndex;
+      return { ano: ano || 2026, mesIdx: mesIdx >= 0 ? mesIdx : 11 };
+    }
+
+    function getDomingoDaSemana(ano, mesIdx, dia) {
+      const dt = new Date(ano, mesIdx, dia);
+      const sun = new Date(dt);
+      sun.setDate(dt.getDate() - dt.getDay());
+      sun.setHours(0, 0, 0, 0);
+      return sun;
+    }
 
     function gerarDiasMes5x2(ano, mesIdx, regra = 'rodizio_4', feriados = []) {
       const totalDias = new Date(ano, mesIdx + 1, 0).getDate();
       const sufixo = MESES_SUFIXO[mesIdx];
       const dias = [];
-      const ordemRodizio = [4, 5, 6]; // 4 = Quinta, 5 = Sexta, 6 = Sábado
 
       let idxRodizio = 0;
       if (regra === 'rodizio_5') idxRodizio = 1;
@@ -804,7 +851,7 @@
           const diaFixo = parseInt(regra.split('_')[1], 10);
           if (dow === diaFixo) tipo = 'folga';
         } else if (regra.startsWith('rodizio_')) {
-          const diaAlvoSemana = ordemRodizio[idxRodizio % 3];
+          const diaAlvoSemana = ORDEM_RODIZIO_5X2[idxRodizio % 3];
           if (dow === diaAlvoSemana) tipo = 'folga';
         }
 
@@ -822,7 +869,95 @@
           kptpQtd: 0
         });
       }
+
+      // Aplica regra especial caso 24/12 caia como folga
+      if (ano === 2026 && mesIdx === 11) {
+        const d24 = dias.find(x => x.data === '24/dez');
+        const d26 = dias.find(x => x.data === '26/dez');
+        if (d24 && d24.tipo === 'folga' && d26 && d26.tipo !== 'feriado') {
+          d26.tipo = 'folga';
+        }
+      }
+
       return dias;
+    }
+
+    /**
+     * Propaga automaticamente a rotação da escala 5x2 a partir de um dia alterado pelo operador:
+     * - Mantém todos os Domingos como folga fixa.
+     * - Quando o operador marca Quinta (4), Sexta (5) ou Sábado (6) como "folga",
+     *   todas as semanas seguintes avançam +1 dia na ordem Quinta -> Sexta -> Sábado -> Quinta...
+     * - Se marcar 24/12 como folga, garante 26/12 como folga também (25/12 é feriado).
+     * - Se marcar 31/12 como folga, garante 02/01/2027 como folga também (01/01 é feriado) e continua o rodízio em Janeiro.
+     */
+    function aplicarRotacaoAutomatica5x2(mesKey, diaIdxAlterado) {
+      const mes = appState.meses[mesKey];
+      if (!mes || !mes.dias[diaIdxAlterado]) return false;
+
+      const diaObj = mes.dias[diaIdxAlterado];
+      if (diaObj.tipo !== 'folga') return false;
+
+      const { ano, mesIdx } = inferirAnoEMesPorChave(mesKey, mes);
+      const diaNum = parseInt(String(diaObj.data).split('/')[0], 10);
+      if (!diaNum) return false;
+
+      const dtRef = new Date(ano, mesIdx, diaNum);
+      const dowRef = dtRef.getDay();
+
+      // Só dispara a rotação semanal quando o operador escolhe a 2ª folga (Quinta=4, Sexta=5 ou Sábado=6)
+      if (!ORDEM_RODIZIO_5X2.includes(dowRef)) return false;
+
+      const domingoRef = getDomingoDaSemana(ano, mesIdx, diaNum);
+      const indiceBaseRodizio = ORDEM_RODIZIO_5X2.indexOf(dowRef);
+      const isFolga24Dez = (ano === 2026 && mesIdx === 11 && diaNum === 24);
+      const isFolga31Dez = (ano === 2026 && mesIdx === 11 && diaNum === 31);
+
+      // Percorre o mês atual e os meses seguintes cadastrados no appState
+      const chavesMeses = Object.keys(appState.meses);
+      chavesMeses.forEach(k => {
+        const mTarget = appState.meses[k];
+        const infoTarget = inferirAnoEMesPorChave(k, mTarget);
+
+        mTarget.dias.forEach(d => {
+          const dNum = parseInt(String(d.data).split('/')[0], 10);
+          if (!dNum) return;
+          const dtAtual = new Date(infoTarget.ano, infoTarget.mesIdx, dNum);
+          if (dtAtual < dtRef) return; // Não altera semanas anteriores à data escolhida
+
+          const dowAtual = dtAtual.getDay();
+          const domingoAtual = getDomingoDaSemana(infoTarget.ano, infoTarget.mesIdx, dNum);
+          const diffSemanas = Math.round((domingoAtual - domingoRef) / (7 * 24 * 60 * 60 * 1000));
+
+          if (diffSemanas < 0) return;
+
+          // Preserva feriados cadastrados
+          if (d.tipo === 'feriado') return;
+
+          // Domingo é sempre folga fixa
+          if (dowAtual === 0) {
+            d.tipo = 'folga';
+            return;
+          }
+
+          // Ressalva Natal: se folgou 24/12, ganha também 26/12
+          if (isFolga24Dez && infoTarget.ano === 2026 && infoTarget.mesIdx === 11 && dNum === 26) {
+            d.tipo = 'folga';
+            return;
+          }
+
+          // Ressalva Ano Novo: se folgou 31/12, ganha também 02/01/2027
+          if (isFolga31Dez && infoTarget.ano === 2027 && infoTarget.mesIdx === 0 && dNum === 2) {
+            d.tipo = 'folga';
+            return;
+          }
+
+          // Calcula qual dia da semana (Qui, Sex ou Sáb) é a folga rotativa nessa semana
+          const dowFolgaDaSemana = ORDEM_RODIZIO_5X2[(indiceBaseRodizio + diffSemanas) % 3];
+          d.tipo = (dowAtual === dowFolgaDaSemana) ? 'folga' : 'trabalho';
+        });
+      });
+
+      return true;
     }
 
     function gerarDiasMes(total, sufixo, folgas = []) {
@@ -836,10 +971,10 @@
     let appState = {
       analista: '', filaAtiva: 'DIDIBR2_S1S2_HighAmount', turnoAtivo: 'tarde', mesAtivo: 'dezembro',
       meses: {
-        novembro: { nome: 'Novembro', meta: 105300, dias: gerarDiasMes(30, 'nov', [1, 7, 8, 15, 21, 22, 29, 30]).map(d => d.data === '02/nov' ? { ...d, tipo: 'feriado' } : d) },
-        dezembro: { nome: 'Dezembro', meta: 105300, dias: gerarDiasMes5x2(2026, 11, 'rodizio_4', [25]) },
-        janeiro:  { nome: 'Janeiro',  meta: 105300, dias: gerarDiasMes5x2(2027, 0,  'rodizio_5', [1]) },
-        fevereiro:{ nome: 'Fevereiro',meta: 105300, dias: gerarDiasMes5x2(2027, 1,  'rodizio_6', []) }
+        novembro: { nome: 'Novembro', ano: 2026, mesIndex: 10, meta: 105300, dias: gerarDiasMes(30, 'nov', [1, 7, 8, 15, 21, 22, 29, 30]).map(d => d.data === '02/nov' ? { ...d, tipo: 'feriado' } : d) },
+        dezembro: { nome: 'Dezembro', ano: 2026, mesIndex: 11, meta: 105300, dias: gerarDiasMes5x2(2026, 11, 'rodizio_4', [25]) },
+        janeiro:  { nome: 'Janeiro',  ano: 2027, mesIndex: 0,  meta: 105300, dias: gerarDiasMes5x2(2027, 0,  'rodizio_5', [1]) },
+        fevereiro:{ nome: 'Fevereiro',ano: 2027, mesIndex: 1,  meta: 105300, dias: gerarDiasMes5x2(2027, 1,  'rodizio_6', []) }
       }
     };
 
@@ -897,7 +1032,7 @@
       document.getElementById('toast-icon').className = ok ? 'ph-bold ph-check text-base text-brand-accent' : 'ph-bold ph-warning-circle text-base text-rose-400';
       t.classList.remove('translate-y-[-150%]', 'opacity-0');
       clearTimeout(showToast.timer);
-      showToast.timer = setTimeout(() => t.classList.add('translate-y-[-150%]', 'opacity-0'), 3000);
+      showToast.timer = setTimeout(() => t.classList.add('translate-y-[-150%]', 'opacity-0'), 3500);
     }
 
     function abrirModal(id) { const m = document.getElementById(id); if (m) { m.classList.remove('hidden'); m.classList.add('flex'); } }
@@ -982,9 +1117,8 @@
       const hoje = new Date();
       const diaNum = parseInt(String(diaStr).split('/')[0], 10);
       if (diaNum !== hoje.getDate()) return false;
-      const mesesMapa = { jan: 0, fev: 1, mar: 2, abr: 3, mai: 4, jun: 5, jul: 6, ago: 7, set: 8, out: 9, nov: 10, dez: 11 };
       const sufixo = String(diaStr).split('/')[1]?.toLowerCase().slice(0, 3);
-      return sufixo && mesesMapa[sufixo] === hoje.getMonth();
+      return sufixo && MESES_SUFIXO.indexOf(sufixo) === hoje.getMonth();
     }
 
     function atualizarRelogio() {
@@ -1334,13 +1468,36 @@
       };
 
       const handleDiaChange = (e) => {
-        const idx = e.target.dataset.idx, f = e.target.dataset.f;
-        if (idx === undefined) return;
+        const idx = parseInt(e.target.dataset.idx, 10), f = e.target.dataset.f;
+        if (isNaN(idx)) return;
         const d = appState.meses[appState.mesAtivo].dias[idx];
-        if (f === 'tipo' || f === 'filaDia') d[f] = e.target.value;
-        else if (f === 'ptpQtd' || f === 'kptpQtd') d[f] = parseInt(e.target.value) || 0;
-        else d[f] = Math.max(0, parseCurrency(e.target.value));
-        saveState(); updateUI();
+        let rotacionou = false;
+
+        if (f === 'tipo') {
+          d.tipo = e.target.value;
+          if (d.tipo === 'folga') {
+            rotacionou = aplicarRotacaoAutomatica5x2(appState.mesAtivo, idx);
+          }
+        } else if (f === 'filaDia') {
+          d[f] = e.target.value;
+        } else if (f === 'ptpQtd' || f === 'kptpQtd') {
+          d[f] = parseInt(e.target.value) || 0;
+        } else {
+          d[f] = Math.max(0, parseCurrency(e.target.value));
+        }
+
+        saveState();
+        updateUI();
+
+        if (rotacionou) {
+          if (d.data === '24/dez') {
+            showToast('Folga em 24/12: 26/12 também marcada como folga e rodízio atualizado!');
+          } else if (d.data === '31/dez') {
+            showToast('Folga em 31/12: 02/01/2027 também marcada como folga e rodízio atualizado!');
+          } else {
+            showToast('Escala 5x2 rotacionada automaticamente (Qui → Sex → Sáb)!');
+          }
+        }
       };
 
       const handleDiaClick = (e) => {
@@ -1392,7 +1549,7 @@
         const mesRef = parseInt(document.getElementById('select-mes-ref-novo-mes').value, 10);
         const anoRef = parseInt(document.getElementById('select-ano-novo-mes').value, 10) || 2027;
         const regraEscala = document.getElementById('select-escala-novo-mes').value || 'rodizio_4';
-        appState.meses[chave] = { nome, meta: getTurnoConfigAtual().metaS, dias: gerarDiasMes5x2(anoRef, mesRef, regraEscala) };
+        appState.meses[chave] = { nome, ano: anoRef, mesIndex: mesRef, meta: getTurnoConfigAtual().metaS, dias: gerarDiasMes5x2(anoRef, mesRef, regraEscala) };
         appState.mesAtivo = chave; saveState(); fecharModal('modal-novo-mes'); updateUI();
         showToast(`Mês ${nome} criado na escala 5x2!`);
       };
