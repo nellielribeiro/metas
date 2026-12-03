@@ -60,6 +60,7 @@
     html:not(.dark) .row-folga { background-color: rgba(254,242,242,0.9) !important; }
     html:not(.dark) .row-feriado { background-color: rgba(254,252,232,0.9) !important; }
     html:not(.dark) .banner-flutuante-bar { background: linear-gradient(90deg, rgba(254,243,199,0.95) 0%, rgba(224,231,255,0.95) 100%) !important; border-color: #F59E0B !important; color: #78350F !important; }
+    html:not(.dark) .ptp-goal-hit-row { background-color: rgba(238, 242, 255, 0.9) !important; }
 
     /* Cenários (.jpeg) e Molduras (.png) dos Temas Secretos */
     #theme-backdrop { display: none; position: fixed; inset: 0; z-index: 0; pointer-events: none; background-size: cover; background-position: center; background-repeat: no-repeat; }
@@ -136,12 +137,19 @@
     html.theme-sccp h1, html.theme-sccp h2, html.theme-sccp h3 { font-family: 'Barlow Condensed', sans-serif !important; text-transform: uppercase; color: #FFFFFF !important; }
     html.theme-sccp .bg-brand-accent { background: linear-gradient(135deg, #FFFFFF, #CBD5E1, #94A3B8) !important; color: #050505 !important; }
 
-    /* Animação do Aviso da Meta Flutuante e Utilitários */
+    /* Animações */
     @keyframes flutuantePulseBar {
       0%, 100% { box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.35), 0 0 12px rgba(245, 158, 11, 0.12); background-color: rgba(245, 158, 11, 0.12); }
       50% { box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.85), 0 0 22px rgba(99, 102, 241, 0.28); background-color: rgba(99, 102, 241, 0.2); }
     }
     .banner-flutuante-pulse { animation: flutuantePulseBar 2.2s ease-in-out infinite; }
+
+    @keyframes ptpMissionDonePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.45); }
+      50% { box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.15); }
+    }
+    .ptp-badge-pulse { animation: ptpMissionDonePulse 2.4s ease-in-out infinite; }
+
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #080C14; }
     ::-webkit-scrollbar-thumb { background: #1B273F; border-radius: 9999px; }
@@ -154,9 +162,9 @@
   <div id="theme-backdrop" aria-hidden="true"><div id="theme-mascote"></div></div>
   <canvas id="confetti-canvas"></canvas>
 
-  <div id="toast" role="status" class="fixed top-5 right-5 z-[70] transform translate-y-[-150%] opacity-0 transition-all duration-300 bg-brand-card border border-brand-border text-slate-200 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-md">
+  <div id="toast" role="status" class="fixed top-5 right-5 z-[70] transform translate-y-[-150%] opacity-0 transition-all duration-300 bg-brand-card border border-brand-border text-slate-200 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-md max-w-md">
     <div id="toast-icon-wrapper" class="w-7 h-7 rounded-lg bg-indigo-500/20 text-brand-accent flex items-center justify-center shrink-0"><i id="toast-icon" class="ph-bold ph-check text-base"></i></div>
-    <span id="toast-msg" class="text-xs font-semibold">Atualizado!</span>
+    <span id="toast-msg" class="text-xs font-semibold leading-snug">Atualizado!</span>
   </div>
 
   <div id="audio-player-panel" class="fixed bottom-5 right-5 z-50 transform translate-y-32 opacity-0 pointer-events-none transition-all duration-500 bg-brand-card/95 border border-brand-border text-slate-200 px-4 py-3 rounded-2xl shadow-2xl backdrop-blur-md flex items-center gap-3.5 max-w-sm">
@@ -288,7 +296,10 @@
         <div class="bg-brand-card border border-brand-border rounded-2xl p-5 shadow-xl">
           <p class="text-xs font-semibold uppercase text-slate-400 mb-1 flex justify-between"><span>Total Pago (KPTP)</span><span class="text-emerald-400 text-[10px] bg-emerald-500/10 px-2 py-0.5 rounded font-mono font-bold">Acumulado</span></p>
           <div class="text-2xl lg:text-3xl font-extrabold text-white font-mono" id="kpi-total-pago">R$ 0,00</div>
-          <p class="text-xs text-slate-400 mt-2">Promessas: <strong class="text-slate-300 font-mono" id="kpi-total-promessas">R$ 0,00</strong></p>
+          <p class="text-xs text-slate-400 mt-2 flex items-center justify-between gap-2">
+            <span>Promessas: <strong class="text-slate-300 font-mono" id="kpi-total-promessas">R$ 0,00</strong></span>
+            <span id="kpi-dias-ptp-batido" class="hidden text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 font-bold" title="Dias em que você atingiu a meta diária em PTP">0d PTP OK</span>
+          </p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-5 shadow-xl">
           <p class="text-xs font-semibold uppercase text-slate-400 mb-1">Meta Dia (Nota B • <span id="kpi-label-turno">Tarde</span>) · <span id="kpi-fila-nome">—</span></p>
@@ -378,11 +389,11 @@
             <!-- Modo Tela Reduzida / Split-Screen (< 640px): Cards Grandes e Fáceis de Ler e Digitar -->
             <div id="mobile-dias-container" class="sm:hidden space-y-3 max-h-[640px] overflow-y-auto pr-0.5"></div>
 
-            <!-- Modo Tela Cheia / Desktop (>= 640px): Tabela Completa Original -->
+            <!-- Modo Tela Cheia / Desktop (>= 640px): Tabela Completa -->
             <div id="table-scroll-container" class="hidden sm:block overflow-x-auto rounded-xl border border-brand-border max-h-[540px] overflow-y-auto">
               <table class="w-full text-left text-xs border-collapse">
                 <thead class="sticky top-0 z-10 bg-brand-cardSubtle border-b border-brand-border text-slate-400 uppercase text-[10px]">
-                  <tr><th class="py-3 px-2 w-16">Data</th><th class="py-3 px-2 w-20">Status</th><th class="py-3 px-2 w-32">Fila do Dia</th><th class="py-3 px-1 w-14 text-center">Qtd</th><th class="py-3 px-2">PTP (R$)</th><th class="py-3 px-1 w-14 text-center">Qtd</th><th class="py-3 px-2">KPTP (R$)</th><th class="py-3 px-2 text-center w-20">Meta (%)</th><th class="py-3 px-1 w-9"></th></tr>
+                  <tr><th class="py-3 px-2 w-16">Data</th><th class="py-3 px-2 w-20">Status</th><th class="py-3 px-2 w-32">Fila do Dia</th><th class="py-3 px-1 w-14 text-center">Qtd</th><th class="py-3 px-2">PTP (R$)</th><th class="py-3 px-1 w-14 text-center">Qtd</th><th class="py-3 px-2">KPTP (R$)</th><th class="py-3 px-2 text-center w-28">Status Meta</th><th class="py-3 px-1 w-9"></th></tr>
                 </thead>
                 <tbody id="table-dias-body" class="divide-y divide-brand-border font-mono"></tbody>
               </table>
@@ -405,7 +416,7 @@
     <span class="font-mono text-slate-400">Nell.Performance</span>
   </footer>
 
-  <!-- Menu Suspenso da Central de Avisos (fora do header para nunca ficar atrás dos cards) -->
+  <!-- Menu Suspenso da Central de Avisos -->
   <div id="avisos-dropdown-panel" class="hidden fixed left-3 right-3 sm:left-auto sm:w-96 rounded-2xl bg-brand-card border-2 border-brand-border shadow-2xl z-[60] overflow-hidden backdrop-blur-xl">
     <div class="px-4 py-3 border-b border-brand-border bg-brand-cardSubtle/90 flex items-center justify-between">
       <div class="flex items-center gap-2">
@@ -438,7 +449,6 @@
       </p>
 
       <div class="space-y-2.5 text-xs">
-        <!-- Bloco 1: Escala -->
         <div class="p-3.5 rounded-2xl bg-brand-cardSubtle border border-brand-border space-y-1.5">
           <div class="flex items-center gap-2 font-extrabold text-white text-xs sm:text-sm">
             <span class="w-5 h-5 rounded-md bg-orange-500/20 text-orange-400 flex items-center justify-center font-mono text-xs">1</span>
@@ -451,7 +461,6 @@
           </ul>
         </div>
 
-        <!-- Bloco 2: VR -->
         <div class="p-3.5 rounded-2xl bg-brand-cardSubtle border border-brand-border space-y-1.5">
           <div class="flex items-center gap-2 font-extrabold text-white text-xs sm:text-sm">
             <span class="w-5 h-5 rounded-md bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-mono text-xs">2</span>
@@ -465,7 +474,6 @@
           </div>
         </div>
 
-        <!-- Bloco 3: DSR -->
         <div class="p-3.5 rounded-2xl bg-brand-cardSubtle border border-brand-border space-y-1">
           <div class="flex items-center gap-2 font-extrabold text-white text-xs sm:text-sm">
             <span class="w-5 h-5 rounded-md bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-mono text-xs">3</span>
@@ -476,7 +484,6 @@
           </p>
         </div>
 
-        <!-- Aviso Automático -->
         <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-200 flex items-start gap-2.5 text-[11px] leading-relaxed">
           <i class="ph-fill ph-magic-wand text-emerald-400 text-base shrink-0 mt-0.5"></i>
           <div>
@@ -574,7 +581,7 @@
     </div>
   </div>
 
-  <!-- Modal Novo Mês com Gerador de Escala 5x2 (Domingo Fixo + Rodízio Qui/Sex/Sáb) -->
+  <!-- Modal Novo Mês -->
   <div id="modal-novo-mes" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
     <div class="bg-brand-card border border-brand-border rounded-3xl p-6 max-w-md w-full space-y-4">
       <div class="flex justify-between border-b border-brand-border pb-3">
@@ -632,6 +639,23 @@
     </div>
   </div>
 
+  <!-- Modal Confirmação Genérico -->
+  <div id="modal-confirm-action" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-brand-card border border-brand-border rounded-3xl p-6 max-w-sm w-full space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0"><i class="ph-bold ph-warning text-xl"></i></div>
+        <div>
+          <h3 class="text-sm font-bold text-white" id="confirm-modal-title">Confirmar ação</h3>
+          <p class="text-xs text-slate-400 mt-0.5" id="confirm-modal-desc">Tem certeza?</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-brand-border">
+        <button type="button" data-close="modal-confirm-action" class="px-3.5 py-1.5 rounded-xl text-xs text-slate-300 bg-brand-cardSubtle">Cancelar</button>
+        <button type="button" id="btn-confirm-modal-ok" class="px-4 py-1.5 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-500">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     'use strict';
 
@@ -648,7 +672,6 @@
       del: (k) => { try { localStorage.removeItem(k); } catch (e) {} }
     };
 
-    // Catálogo Central de Avisos (Sininho)
     const AVISOS_CATALOGO = [
       {
         id: 'ec141_2026',
@@ -871,7 +894,6 @@
         });
       }
 
-      // Aplica regra especial caso 24/12 caia como folga
       if (ano === 2026 && mesIdx === 11) {
         const d24 = dias.find(x => x.data === '24/dez');
         const d26 = dias.find(x => x.data === '26/dez');
@@ -883,14 +905,6 @@
       return dias;
     }
 
-    /**
-     * Propaga automaticamente a rotação da escala 5x2 a partir de um dia alterado pelo operador:
-     * - Mantém todos os Domingos como folga fixa.
-     * - Quando o operador marca Quinta (4), Sexta (5) ou Sábado (6) como "folga",
-     *   todas as semanas seguintes avançam +1 dia na ordem Quinta -> Sexta -> Sábado -> Quinta...
-     * - Se marcar 24/12 como folga, garante 26/12 como folga também (25/12 é feriado).
-     * - Se marcar 31/12 como folga, garante 02/01/2027 como folga também (01/01 é feriado) e continua o rodízio em Janeiro.
-     */
     function aplicarRotacaoAutomatica5x2(mesKey, diaIdxAlterado) {
       const mes = appState.meses[mesKey];
       if (!mes || !mes.dias[diaIdxAlterado]) return false;
@@ -905,7 +919,6 @@
       const dtRef = new Date(ano, mesIdx, diaNum);
       const dowRef = dtRef.getDay();
 
-      // Só dispara a rotação semanal quando o operador escolhe a 2ª folga (Quinta=4, Sexta=5 ou Sábado=6)
       if (!ORDEM_RODIZIO_5X2.includes(dowRef)) return false;
 
       const domingoRef = getDomingoDaSemana(ano, mesIdx, diaNum);
@@ -913,7 +926,6 @@
       const isFolga24Dez = (ano === 2026 && mesIdx === 11 && diaNum === 24);
       const isFolga31Dez = (ano === 2026 && mesIdx === 11 && diaNum === 31);
 
-      // Percorre o mês atual e os meses seguintes cadastrados no appState
       const chavesMeses = Object.keys(appState.meses);
       chavesMeses.forEach(k => {
         const mTarget = appState.meses[k];
@@ -923,36 +935,30 @@
           const dNum = parseInt(String(d.data).split('/')[0], 10);
           if (!dNum) return;
           const dtAtual = new Date(infoTarget.ano, infoTarget.mesIdx, dNum);
-          if (dtAtual < dtRef) return; // Não altera semanas anteriores à data escolhida
+          if (dtAtual < dtRef) return;
 
           const dowAtual = dtAtual.getDay();
           const domingoAtual = getDomingoDaSemana(infoTarget.ano, infoTarget.mesIdx, dNum);
           const diffSemanas = Math.round((domingoAtual - domingoRef) / (7 * 24 * 60 * 60 * 1000));
 
           if (diffSemanas < 0) return;
-
-          // Preserva feriados cadastrados
           if (d.tipo === 'feriado') return;
 
-          // Domingo é sempre folga fixa
           if (dowAtual === 0) {
             d.tipo = 'folga';
             return;
           }
 
-          // Ressalva Natal: se folgou 24/12, ganha também 26/12
           if (isFolga24Dez && infoTarget.ano === 2026 && infoTarget.mesIdx === 11 && dNum === 26) {
             d.tipo = 'folga';
             return;
           }
 
-          // Ressalva Ano Novo: se folgou 31/12, ganha também 02/01/2027
           if (isFolga31Dez && infoTarget.ano === 2027 && infoTarget.mesIdx === 0 && dNum === 2) {
             d.tipo = 'folga';
             return;
           }
 
-          // Calcula qual dia da semana (Qui, Sex ou Sáb) é a folga rotativa nessa semana
           const dowFolgaDaSemana = ORDEM_RODIZIO_5X2[(indiceBaseRodizio + diffSemanas) % 3];
           d.tipo = (dowAtual === dowFolgaDaSemana) ? 'folga' : 'trabalho';
         });
@@ -1041,11 +1047,21 @@
 
     function showToast(msg, ok = true) {
       const t = document.getElementById('toast');
+      const wrap = document.getElementById('toast-icon-wrapper');
       document.getElementById('toast-msg').innerText = msg;
-      document.getElementById('toast-icon').className = ok ? 'ph-bold ph-check text-base text-brand-accent' : 'ph-bold ph-warning-circle text-base text-rose-400';
+      if (ok === 'ptp') {
+        wrap.className = 'w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 flex items-center justify-center shrink-0';
+        document.getElementById('toast-icon').className = 'ph-fill ph-handshake text-base';
+      } else if (ok) {
+        wrap.className = 'w-7 h-7 rounded-lg bg-indigo-500/20 text-brand-accent flex items-center justify-center shrink-0';
+        document.getElementById('toast-icon').className = 'ph-bold ph-check text-base';
+      } else {
+        wrap.className = 'w-7 h-7 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0';
+        document.getElementById('toast-icon').className = 'ph-bold ph-warning-circle text-base';
+      }
       t.classList.remove('translate-y-[-150%]', 'opacity-0');
       clearTimeout(showToast.timer);
-      showToast.timer = setTimeout(() => t.classList.add('translate-y-[-150%]', 'opacity-0'), 3500);
+      showToast.timer = setTimeout(() => t.classList.add('translate-y-[-150%]', 'opacity-0'), ok === 'ptp' ? 4800 : 3500);
     }
 
     function abrirModal(id) { const m = document.getElementById(id); if (m) { m.classList.remove('hidden'); m.classList.add('flex'); } }
@@ -1066,7 +1082,7 @@
       const cfg = getTurnoConfigAtual();
       const metaBaseS = Number(mes.meta) || cfg.metaS;
       const metaDiaOrigem = (metaBaseS / 1.30) / cfg.diasUteis;
-      let totalPtp = 0, totalKptp = 0, ptpQtd = 0, kptpQtd = 0, diasTrab = 0, diasRest = 0, diasUteis = 0, somaMetaBase = 0, diasFlut = 0, streak = 0, maxRate = 0;
+      let totalPtp = 0, totalKptp = 0, ptpQtd = 0, kptpQtd = 0, diasTrab = 0, diasRest = 0, diasUteis = 0, somaMetaBase = 0, diasFlut = 0, diasPtpBatido = 0, streak = 0, maxRate = 0;
 
       mes.dias.forEach(d => {
         totalPtp += Number(d.ptp) || 0;
@@ -1078,6 +1094,9 @@
           diasUteis++;
           if (d.filaDia && d.filaDia !== 'origem' && d.filaDia !== appState.filaAtiva) { diasFlut++; somaMetaBase += metaDia; }
           else somaMetaBase += metaDiaOrigem;
+          if (metaDia > 0 && (Number(d.ptp) || 0) >= metaDia) {
+            diasPtpBatido++;
+          }
           if (d.kptp > 0 || d.ptp > 0 || d.ptpQtd > 0 || d.kptpQtd > 0) {
             diasTrab++;
             const rate = metaDia > 0 ? d.kptp / metaDia : 0;
@@ -1109,6 +1128,7 @@
         metaB100,
         metaBase: metaBaseS,
         diasFlut,
+        diasPtpBatido,
         falta: Math.max(0, metaS - totalKptp),
         pctMeta: metaB100 > 0 ? (totalKptp / metaB100) * 100 : 0,
         pctConv: totalPtp > 0 ? (totalKptp / totalPtp) * 100 : 0,
@@ -1167,6 +1187,17 @@
 
       document.getElementById('kpi-total-pago').innerText = fmtBRL(m.totalKptp);
       document.getElementById('kpi-total-promessas').innerText = fmtBRL(m.totalPtp);
+
+      const badgeDiasPtp = document.getElementById('kpi-dias-ptp-batido');
+      if (badgeDiasPtp) {
+        if (m.diasPtpBatido > 0) {
+          badgeDiasPtp.textContent = `${m.diasPtpBatido}d PTP OK`;
+          badgeDiasPtp.classList.remove('hidden');
+        } else {
+          badgeDiasPtp.classList.add('hidden');
+        }
+      }
+
       document.getElementById('kpi-label-turno').innerText = isManha ? 'Manhã' : 'Tarde';
       document.getElementById('kpi-fila-nome').innerText = fila.nome;
       document.getElementById('kpi-meta-dia').innerText = fmtBRL(m.metaDia);
@@ -1263,33 +1294,84 @@
         const desab = d.tipo !== 'trabalho';
         const metaDia = getMetaDiaParaFila(d.filaDia);
         const pct = metaDia > 0 ? (d.kptp / metaDia) * 100 : 0;
+        const pctPtp = metaDia > 0 ? (d.ptp / metaDia) * 100 : 0;
+        const ptpBateuMeta = !desab && metaDia > 0 && d.ptp >= metaDia;
+        const kptpBateuMeta = !desab && metaDia > 0 && d.kptp >= metaDia;
         const hoje = isDiaHoje(d.data);
         let optsFila = `<option value="origem" ${d.filaDia === 'origem' ? 'selected' : ''}>Origem</option>`;
         Object.entries(FILAS_CONFIG).forEach(([fk, fv]) => {
           if (fk !== appState.filaAtiva) optsFila += `<option value="${fk}" ${d.filaDia === fk ? 'selected' : ''}>⇄ ${fv.curto}</option>`;
         });
 
+        // Badge de status da meta (diferencia KPTP pago vs. PTP garantido aguardando cliente)
+        let statusMetaDesktopHtml = '---';
+        if (!desab) {
+          if (kptpBateuMeta) {
+            statusMetaDesktopHtml = `<span title="Meta paga! ${fmtNum(pct, 0)}% em KPTP" class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded border font-bold ${pct >= 130 ? 'text-sky-400 border-sky-500/40 bg-sky-500/15' : 'text-emerald-400 border-emerald-500/40 bg-emerald-500/15'}"><i class="ph-fill ph-check-circle"></i> ${fmtNum(pct, 0)}%</span>`;
+          } else if (ptpBateuMeta) {
+            statusMetaDesktopHtml = `
+              <div class="flex flex-col items-center gap-0.5">
+                <span title="Sua parte está feita (${fmtNum(pctPtp, 0)}% em PTP)! Agora falta o cliente pagar." class="ptp-badge-pulse inline-flex items-center gap-1 text-[9px] px-1.5 py-0.5 rounded border border-cyan-400/60 bg-cyan-500/20 text-cyan-300 font-sans font-extrabold uppercase tracking-tight">
+                  <i class="ph-fill ph-handshake"></i> PTP OK
+                </span>
+                <span class="text-[9px] text-slate-400">Pago: ${fmtNum(pct, 0)}%</span>
+              </div>`;
+          } else {
+            statusMetaDesktopHtml = `<span class="text-[10px] px-2 py-0.5 rounded border text-slate-300 border-brand-border">${fmtNum(pct, 0)}%</span>`;
+          }
+        }
+
         // 1) Linha Desktop (>= 640px)
         const tr = document.createElement('tr');
-        tr.className = (d.tipo === 'folga' ? 'row-folga bg-rose-500/10' : d.tipo === 'feriado' ? 'row-feriado bg-amber-500/10' : (d.filaDia && d.filaDia !== 'origem' ? 'bg-purple-500/[0.08]' : 'hover:bg-slate-800/30')) + (hoje ? ' ring-1 ring-inset ring-brand-accent/70 bg-indigo-500/[0.08]' : '');
+        const rowStateClass = d.tipo === 'folga'
+          ? 'row-folga bg-rose-500/10'
+          : d.tipo === 'feriado'
+            ? 'row-feriado bg-amber-500/10'
+            : (ptpBateuMeta && !kptpBateuMeta
+              ? 'ptp-goal-hit-row bg-cyan-500/[0.08]'
+              : (d.filaDia && d.filaDia !== 'origem' ? 'bg-purple-500/[0.08]' : 'hover:bg-slate-800/30'));
+        tr.className = rowStateClass + (hoje ? ' ring-1 ring-inset ring-brand-accent/70 bg-indigo-500/[0.08]' : '');
         if (hoje) tr.dataset.hoje = '1';
         tr.innerHTML = `
           <td class="py-2 px-2"><div class="inline-flex items-center gap-1"><span class="px-2 py-1 ${hoje ? 'bg-brand-accent text-white border-brand-accent' : 'bg-brand-dark/40 border-brand-border text-slate-300'} border rounded-lg text-[10px] font-bold">${d.data}</span>${hoje ? '<span class="text-[8px] font-sans font-black uppercase tracking-wider text-brand-accent">Hoje</span>' : ''}</div></td>
           <td class="py-2 px-2"><select data-idx="${idx}" data-f="tipo" class="bg-brand-dark/70 border border-brand-border rounded-lg px-1.5 py-1 text-[11px]"><option value="trabalho" ${d.tipo === 'trabalho' ? 'selected' : ''}>Trab.</option><option value="folga" ${d.tipo === 'folga' ? 'selected' : ''}>Folga</option><option value="feriado" ${d.tipo === 'feriado' ? 'selected' : ''}>Feriado</option></select></td>
           <td class="py-2 px-1.5"><select data-idx="${idx}" data-f="filaDia" ${desab ? 'disabled' : ''} class="w-full bg-brand-dark/70 border border-brand-border rounded-lg px-1.5 py-1 text-[10px]">${optsFila}</select></td>
           <td class="py-2 px-1"><input type="number" data-idx="${idx}" data-f="ptpQtd" value="${desab ? '' : (d.ptpQtd || '')}" placeholder="0" ${desab ? 'disabled' : ''} class="w-full text-center py-1 bg-brand-dark/60 border border-brand-border rounded-lg text-[11px] text-indigo-300" /></td>
-          <td class="py-2 px-2"><input type="text" data-idx="${idx}" data-f="ptp" value="${desab ? '' : fmtDec(d.ptp)}" placeholder="0,00" ${desab ? 'disabled' : ''} class="w-full px-2 py-1 bg-brand-dark/60 border border-brand-border rounded-lg text-[11px] font-bold text-indigo-400" /></td>
+          <td class="py-2 px-2">
+            <div class="relative flex items-center">
+              <input type="text" data-idx="${idx}" data-f="ptp" value="${desab ? '' : fmtDec(d.ptp)}" placeholder="0,00" ${desab ? 'disabled' : ''} class="w-full px-2 py-1 bg-brand-dark/60 border ${ptpBateuMeta ? 'border-cyan-400/70 ring-1 ring-cyan-400/30 text-cyan-300' : 'border-brand-border text-indigo-400'} rounded-lg text-[11px] font-bold" />
+              ${ptpBateuMeta ? '<i title="Meta diária atingida em PTP!" class="ph-fill ph-seal-check text-cyan-400 text-xs absolute right-1.5 pointer-events-none"></i>' : ''}
+            </div>
+          </td>
           <td class="py-2 px-1"><input type="number" data-idx="${idx}" data-f="kptpQtd" value="${desab ? '' : (d.kptpQtd || '')}" placeholder="0" ${desab ? 'disabled' : ''} class="w-full text-center py-1 bg-brand-dark/60 border border-brand-border rounded-lg text-[11px] text-emerald-300" /></td>
           <td class="py-2 px-2"><input type="text" data-idx="${idx}" data-f="kptp" value="${desab ? '' : fmtDec(d.kptp)}" placeholder="0,00" ${desab ? 'disabled' : ''} class="w-full px-2 py-1 bg-brand-dark/60 border border-brand-border rounded-lg text-[11px] font-bold text-emerald-400" /></td>
-          <td class="py-2 px-2 text-center">${desab ? '---' : `<span class="text-[10px] px-2 py-0.5 rounded border ${pct >= 130 ? 'text-sky-400 border-sky-500/40 bg-sky-500/15' : (pct >= 100 ? 'text-emerald-400 border-emerald-500/40 bg-emerald-500/15' : 'text-slate-300 border-brand-border')}">${fmtNum(pct, 0)}%</span>`}</td>
+          <td class="py-2 px-2 text-center">${statusMetaDesktopHtml}</td>
           <td class="py-2 px-1 text-center"><button type="button" data-del="${idx}" class="text-slate-500 hover:text-rose-400"><i class="ph-bold ph-trash"></i></button></td>`;
         tbody.appendChild(tr);
 
         // 2) Card Grande Exclusivo p/ Tamanho Reduzido / Split-Screen (< 640px)
         if (mobileContainer) {
           const card = document.createElement('div');
-          card.className = `rounded-2xl border p-3.5 space-y-3 transition ${hoje ? 'border-brand-accent bg-indigo-500/[0.10] ring-1 ring-brand-accent/50' : (d.tipo === 'folga' ? 'border-rose-500/30 bg-rose-500/10' : (d.tipo === 'feriado' ? 'border-amber-500/30 bg-amber-500/10' : 'border-brand-border bg-brand-cardSubtle/70'))}`;
+          const mobileCardState = hoje
+            ? 'border-brand-accent bg-indigo-500/[0.10] ring-1 ring-brand-accent/50'
+            : (d.tipo === 'folga'
+              ? 'border-rose-500/30 bg-rose-500/10'
+              : (d.tipo === 'feriado'
+                ? 'border-amber-500/30 bg-amber-500/10'
+                : (ptpBateuMeta && !kptpBateuMeta
+                  ? 'border-cyan-400/60 bg-cyan-500/[0.08]'
+                  : 'border-brand-border bg-brand-cardSubtle/70')));
+          card.className = `rounded-2xl border p-3.5 space-y-3 transition ${mobileCardState}`;
           if (hoje) card.dataset.hojeMobile = '1';
+
+          const mobileStatusBadge = desab
+            ? '<span class="text-xs font-mono text-slate-400">Sem meta</span>'
+            : (kptpBateuMeta
+              ? `<span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-xl border ${pct >= 130 ? 'text-sky-400 border-sky-500/40 bg-sky-500/15' : 'text-emerald-400 border-emerald-500/40 bg-emerald-500/15'}">${fmtNum(pct, 0)}% Pago</span>`
+              : (ptpBateuMeta
+                ? `<span class="ptp-badge-pulse font-sans text-[10px] font-extrabold px-2.5 py-1 rounded-xl border border-cyan-400/60 bg-cyan-500/20 text-cyan-300 flex items-center gap-1"><i class="ph-fill ph-handshake"></i> PTP Batida (${fmtNum(pctPtp, 0)}%)</span>`
+                : `<span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-xl border text-slate-200 bg-brand-dark border-brand-border">${fmtNum(pct, 0)}%</span>`));
+
           card.innerHTML = `
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
@@ -1297,10 +1379,16 @@
                 ${hoje ? '<span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">Hoje</span>' : ''}
               </div>
               <div class="flex items-center gap-2">
-                ${desab ? '<span class="text-xs font-mono text-slate-400">Sem meta</span>' : `<span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-xl border ${pct >= 130 ? 'text-sky-400 border-sky-500/40 bg-sky-500/15' : (pct >= 100 ? 'text-emerald-400 border-emerald-500/40 bg-emerald-500/15' : 'text-slate-200 bg-brand-dark border-brand-border')}">${fmtNum(pct, 0)}%</span>`}
+                ${mobileStatusBadge}
                 <button type="button" data-del="${idx}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400"><i class="ph-bold ph-trash text-base"></i></button>
               </div>
             </div>
+
+            ${ptpBateuMeta && !kptpBateuMeta ? `
+            <div class="px-3 py-2 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-[11px] flex items-center gap-2">
+              <i class="ph-fill ph-seal-check text-cyan-400 text-base shrink-0"></i>
+              <span><strong>Sua parte está feita!</strong> Meta diária garantida em promessas — agora é aguardar o cliente pagar.</span>
+            </div>` : ''}
 
             <div class="grid grid-cols-2 gap-2">
               <div>
@@ -1319,16 +1407,16 @@
 
             ${desab ? '' : `
             <div class="grid grid-cols-1 gap-2.5 pt-1">
-              <div class="p-2.5 rounded-xl bg-brand-dark/70 border border-indigo-500/25">
+              <div class="p-2.5 rounded-xl bg-brand-dark/70 border ${ptpBateuMeta ? 'border-cyan-400/60' : 'border-indigo-500/25'}">
                 <div class="flex items-center justify-between mb-1.5">
-                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-400">Promessa (PTP)</span>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider ${ptpBateuMeta ? 'text-cyan-300' : 'text-indigo-400'}">Promessa (PTP) ${ptpBateuMeta ? '✓ Meta OK' : ''}</span>
                   <span class="text-[10px] font-mono text-slate-400">Qtd + Valor</span>
                 </div>
                 <div class="flex items-center gap-2">
                   <input type="number" inputmode="numeric" data-idx="${idx}" data-f="ptpQtd" value="${d.ptpQtd || ''}" placeholder="Qtd" class="w-20 text-center py-2 px-2 bg-brand-card border border-brand-border rounded-xl font-mono text-sm font-bold text-indigo-300" />
                   <div class="relative flex-1">
                     <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-400">R$</span>
-                    <input type="text" inputmode="decimal" data-idx="${idx}" data-f="ptp" value="${fmtDec(d.ptp)}" placeholder="0,00" class="w-full pl-8 pr-3 py-2 bg-brand-card border border-brand-border rounded-xl font-mono text-base font-extrabold text-indigo-400" />
+                    <input type="text" inputmode="decimal" data-idx="${idx}" data-f="ptp" value="${fmtDec(d.ptp)}" placeholder="0,00" class="w-full pl-8 pr-3 py-2 bg-brand-card border border-brand-border rounded-xl font-mono text-base font-extrabold ${ptpBateuMeta ? 'text-cyan-300' : 'text-indigo-400'}" />
                   </div>
                 </div>
               </div>
@@ -1401,6 +1489,17 @@
       updateUI();
     }
 
+    function pedirConfirmacao(titulo, desc, onConfirm) {
+      document.getElementById('confirm-modal-title').innerText = titulo;
+      document.getElementById('confirm-modal-desc').innerText = desc;
+      const btnOk = document.getElementById('btn-confirm-modal-ok');
+      btnOk.onclick = () => {
+        fecharModal('modal-confirm-action');
+        onConfirm();
+      };
+      abrirModal('modal-confirm-action');
+    }
+
     function init() {
       loadState();
       atualizarOpcoesSelectFilas();
@@ -1413,7 +1512,6 @@
       const btnEditDesk = document.getElementById('btn-edit-analista-desktop');
       if (btnEditDesk) btnEditDesk.onclick = () => { const n = prompt('Seu nome:', appState.analista); if (n) { appState.analista = n.trim(); saveState(); updateUI(); } };
 
-      // Eventos da Central de Avisos (Sininho)
       const btnAvisos = document.getElementById('btn-toggle-avisos');
       const panelAvisos = document.getElementById('avisos-dropdown-panel');
       function posicionarPainelAvisos() {
@@ -1443,7 +1541,6 @@
       }
       document.getElementById('btn-marcar-todos-lidos').onclick = marcarTodosAvisosLidos;
 
-      // Eventos Modal EC 141/26
       document.getElementById('btn-confirm-ec141-alerta').onclick = () => {
         if (document.getElementById('chk-nao-mostrar-ec141').checked) store.set(EC141_ALERT_KEY, '1');
         else store.del(EC141_ALERT_KEY);
@@ -1451,7 +1548,6 @@
         fecharModal('modal-ec141-alerta');
       };
 
-      // Eventos Banner e Modal Meta Flutuante
       document.getElementById('btn-open-flutuante-alerta').onclick = () => {
         marcarAvisoComoLido('meta_flutuante');
         abrirModal('modal-flutuante-alerta');
@@ -1481,7 +1577,10 @@
         const idx = parseInt(e.target.dataset.idx, 10), f = e.target.dataset.f;
         if (isNaN(idx)) return;
         const d = appState.meses[appState.mesAtivo].dias[idx];
+        const ptpAnterior = Number(d.ptp) || 0;
+        const metaDia = getMetaDiaParaFila(d.filaDia);
         let rotacionou = false;
+        let atingiuMetaPtpAgora = false;
 
         if (f === 'tipo') {
           d.tipo = e.target.value;
@@ -1494,12 +1593,21 @@
           d[f] = parseInt(e.target.value) || 0;
         } else {
           d[f] = Math.max(0, parseCurrency(e.target.value));
+          if (f === 'ptp' && d.tipo === 'trabalho' && metaDia > 0 && ptpAnterior < metaDia && d.ptp >= metaDia) {
+            atingiuMetaPtpAgora = true;
+          }
         }
 
         saveState();
         updateUI();
 
-        if (rotacionou) {
+        if (atingiuMetaPtpAgora) {
+          if ((Number(d.kptp) || 0) >= metaDia) {
+            showToast('Meta diária batida em PTP e já paga em KPTP! Excelente!');
+          } else {
+            showToast(`Meta diária batida em PTP (${fmtBRL(d.ptp)})! Sua parte está feita — agora é aguardar o cliente pagar!`, 'ptp');
+          }
+        } else if (rotacionou) {
           if (d.data === '24/dez') {
             showToast('Folga em 24/12: 26/12 também marcada como folga e rodízio atualizado!');
           } else if (d.data === '31/dez') {
@@ -1566,7 +1674,13 @@
 
       document.getElementById('btn-del-mes').onclick = () => {
         if (Object.keys(appState.meses).length <= 1) return showToast('Mantenha pelo menos 1 mês.', false);
-        if (confirm('Excluir este mês?')) { delete appState.meses[appState.mesAtivo]; appState.mesAtivo = Object.keys(appState.meses)[0]; saveState(); updateUI(); }
+        pedirConfirmacao('Excluir Mês', `Deseja realmente excluir a aba "${appState.meses[appState.mesAtivo].nome}"?`, () => {
+          delete appState.meses[appState.mesAtivo];
+          appState.mesAtivo = Object.keys(appState.meses)[0];
+          saveState();
+          updateUI();
+          showToast('Mês excluído.');
+        });
       };
 
       document.getElementById('btn-open-meta-modal').onclick = () => {
@@ -1582,7 +1696,13 @@
       document.getElementById('btn-relatorio-supervisor').onclick = () => {
         const m = calculateMetrics();
         const mes = appState.meses[appState.mesAtivo];
-        navigator.clipboard.writeText(`📊 NELL.PERFORMANCE (${mes.nome})\nOperador: @${appState.analista || 'Operador'}\nTotal KPTP: ${fmtBRL(m.totalKptp)} (${fmtNum(m.pctMeta, 1)}% da Meta B) | Nota: ${m.tierInfo.nota}\nConversão: ${fmtNum(m.pctConv, 1)}%`);
+        const texto = `📊 NELL.PERFORMANCE (${mes.nome})\nOperador: @${appState.analista || 'Operador'}\nTotal KPTP: ${fmtBRL(m.totalKptp)} (${fmtNum(m.pctMeta, 1)}% da Meta B) | Nota: ${m.tierInfo.nota}\nTotal PTP: ${fmtBRL(m.totalPtp)} (${m.diasPtpBatido}d com meta batida em PTP)\nConversão: ${fmtNum(m.pctConv, 1)}%`;
+        const ta = document.createElement('textarea');
+        ta.value = texto;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
         showToast('Relatório copiado!');
       };
 
@@ -1600,7 +1720,13 @@
         r.readAsText(f);
       };
 
-      document.getElementById('btn-reset').onclick = () => { if (confirm('Resetar todos os dados?')) { store.del(STORAGE_KEY); location.reload(); } };
+      document.getElementById('btn-reset').onclick = () => {
+        pedirConfirmacao('Resetar Todos os Dados', 'Isso apagará todos os lançamentos e configurações salvos localmente.', () => {
+          store.del(STORAGE_KEY);
+          location.reload();
+        });
+      };
+
       document.getElementById('btn-audio-toggle').onclick = () => { if (!themeAudio) return; if (themeAudio.paused) { themeAudio.play(); document.getElementById('icon-audio-play').className = 'ph-bold ph-pause'; } else { themeAudio.pause(); document.getElementById('icon-audio-play').className = 'ph-bold ph-play'; } };
       document.getElementById('btn-audio-close').onclick = () => { if (themeAudio) themeAudio.pause(); document.getElementById('audio-player-panel').classList.add('translate-y-32', 'opacity-0', 'pointer-events-none'); };
       document.getElementById('slider-audio-volume').oninput = (e) => { if (themeAudio) themeAudio.volume = e.target.value; };
