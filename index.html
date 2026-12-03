@@ -761,6 +761,7 @@
       DIDIBR2_S0_HA_PUB: { nome: 'S0 HA & PUB', curto: 'S0 HA&PUB', turnos: { manha: { metaDiaOficial: 32631.58, diasUteis: 19, metaS: 806000 }, tarde: { metaDiaOficial: 11842.11, diasUteis: 19, metaS: 292500 } } },
       DIDIBR2_S0_FPD: { nome: 'S0 FPD', curto: 'S0 FPD', turnos: { manha: { metaDiaOficial: 26315.79, diasUteis: 19, metaS: 650000 }, tarde: { metaDiaOficial: 8947.37, diasUteis: 19, metaS: 221000 } } },
       DIDIBR2_S1_Public: { nome: 'S1 Public', curto: 'S1 Public', turnos: { manha: { metaDiaOficial: 9523.81, diasUteis: 21, metaS: 260000 }, tarde: { metaDiaOficial: 6904.76, diasUteis: 21, metaS: 188500 } } },
+      DIDIBR2_S2_Public: { nome: 'S2 Public', curto: 'S2 Public', turnos: { manha: { metaDiaOficial: 1480.76, diasUteis: 21, metaS: 40424.72 }, tarde: { metaDiaOficial: 699.59, diasUteis: 21, metaS: 19098.81 } } },
       DIDIBR2_S1S2_HighAmount: { nome: 'S1 & S2 High Amount', curto: 'S1S2 HA', turnos: { manha: { metaDiaOficial: 9523.81, diasUteis: 21, metaS: 260000 }, tarde: { metaDiaOficial: 3857.14, diasUteis: 21, metaS: 105300 } } },
       DIDIBR2_S1S2_Renego: { nome: 'S1 & S2 Reneg', curto: 'S1S2 Reneg', turnos: { manha: { metaDiaOficial: 761.90, diasUteis: 21, metaS: 20800 }, tarde: { metaDiaOficial: 428.57, diasUteis: 21, metaS: 11700 } } },
       DIDIBR2_S1S2_FPD: { nome: 'S1 & S2 FPD', curto: 'S1S2 FPD', turnos: { manha: { metaDiaOficial: 4761.90, diasUteis: 21, metaS: 130000 }, tarde: { metaDiaOficial: 2857.14, diasUteis: 21, metaS: 78000 } } }
@@ -1026,6 +1027,18 @@
       return f.turnos[appState.turnoAtivo === 'manha' ? 'manha' : 'tarde'].metaDiaOficial;
     }
 
+    function atualizarOpcoesSelectFilas() {
+      const turno = appState.turnoAtivo === 'manha' ? 'manha' : 'tarde';
+      ['select-fila-operacao', 'select-welcome-fila'].forEach(id => {
+        const s = document.getElementById(id);
+        if (!s) return;
+        s.innerHTML = Object.entries(FILAS_CONFIG)
+          .map(([k, v]) => `<option value="${k}">${v.nome} (B: ${fmtBRL(v.turnos[turno].metaS / 1.3)} | S: ${fmtBRL(v.turnos[turno].metaS)})</option>`)
+          .join('');
+        s.value = appState.filaAtiva;
+      });
+    }
+
     function showToast(msg, ok = true) {
       const t = document.getElementById('toast');
       document.getElementById('toast-msg').innerText = msg;
@@ -1142,6 +1155,8 @@
       const m = calculateMetrics();
       const fila = FILAS_CONFIG[appState.filaAtiva] || FILAS_CONFIG.DIDIBR2_S1S2_HighAmount;
       const isManha = appState.turnoAtivo === 'manha';
+
+      atualizarOpcoesSelectFilas();
 
       document.getElementById('label-analista').innerText = `@${appState.analista || 'Operador'}`;
       const lblMobile = document.getElementById('label-analista-mobile');
@@ -1388,16 +1403,11 @@
 
     function init() {
       loadState();
-      const turno = appState.turnoAtivo === 'manha' ? 'manha' : 'tarde';
-      ['select-fila-operacao', 'select-welcome-fila'].forEach(id => {
-        const s = document.getElementById(id);
-        s.innerHTML = Object.entries(FILAS_CONFIG).map(([k, v]) => `<option value="${k}">${v.nome} (B: ${fmtBRL(v.turnos[turno].metaS / 1.3)} | S: ${fmtBRL(v.turnos[turno].metaS)})</option>`).join('');
-        s.value = appState.filaAtiva;
-      });
+      atualizarOpcoesSelectFilas();
 
       document.getElementById('toggle-dark-mode').onchange = (e) => aplicarTema(e.target.checked ? 'dark' : 'light');
-      document.getElementById('btn-turno-manha').onclick = () => { appState.turnoAtivo = 'manha'; saveState(); updateUI(); };
-      document.getElementById('btn-turno-tarde').onclick = () => { appState.turnoAtivo = 'tarde'; saveState(); updateUI(); };
+      document.getElementById('btn-turno-manha').onclick = () => { appState.turnoAtivo = 'manha'; appState.meses[appState.mesAtivo].meta = getTurnoConfigAtual().metaS; saveState(); updateUI(); };
+      document.getElementById('btn-turno-tarde').onclick = () => { appState.turnoAtivo = 'tarde'; appState.meses[appState.mesAtivo].meta = getTurnoConfigAtual().metaS; saveState(); updateUI(); };
       document.getElementById('select-fila-operacao').onchange = (e) => { appState.filaAtiva = e.target.value; appState.meses[appState.mesAtivo].meta = getTurnoConfigAtual().metaS; saveState(); updateUI(); };
       document.getElementById('btn-edit-analista').onclick = () => { const n = prompt('Seu nome:', appState.analista); if (n) { appState.analista = n.trim(); saveState(); updateUI(); } };
       const btnEditDesk = document.getElementById('btn-edit-analista-desktop');
