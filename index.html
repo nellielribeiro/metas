@@ -570,8 +570,8 @@
     <div class="bg-brand-card border border-brand-border rounded-3xl p-6 max-w-md w-full space-y-4">
       <div class="flex justify-between border-b border-brand-border pb-3"><h3 class="text-base font-bold text-white">Ajustar Metas (<span id="modal-metas-mes-nome"></span>)</h3><button type="button" data-close="modal-metas" class="text-slate-400"><i class="ph-bold ph-x"></i></button></div>
       <div>
-        <label class="block text-xs font-bold text-brand-accent mb-1">Teto da Nota S (130% da Meta B)</label>
-        <input type="text" id="input-tier-s" class="w-full p-2.5 bg-brand-dark border border-brand-border rounded-lg text-sm font-mono text-white" />
+        <label for="input-tier-b" class="block text-xs font-bold text-brand-accent mb-1">Meta mensal da Nota B (100%)</label>
+        <input type="text" inputmode="decimal" id="input-tier-b" class="w-full p-2.5 bg-brand-dark border border-brand-border rounded-lg text-sm font-mono text-white" />
         <p class="text-[11px] text-slate-400 mt-1.5">A régua calcula automaticamente: <strong>S = 130%</strong>, <strong>A = 120%</strong>, <strong>B+ = 110%</strong>, <strong>B = 100%</strong> (meta base) e <strong>C = 85%</strong>.</p>
       </div>
       <div class="flex justify-end gap-2 pt-2 border-t border-brand-border">
@@ -1686,11 +1686,13 @@
 
       document.getElementById('btn-open-meta-modal').onclick = () => {
         document.getElementById('modal-metas-mes-nome').innerText = appState.meses[appState.mesAtivo].nome;
-        document.getElementById('input-tier-s').value = appState.meses[appState.mesAtivo].meta;
+        const metaS = Number(appState.meses[appState.mesAtivo].meta) || getTurnoConfigAtual().metaS;
+        document.getElementById('input-tier-b').value = nfDec2.format(metaS / 1.30);
         abrirModal('modal-metas');
       };
       document.getElementById('btn-save-modal-metas').onclick = () => {
-        appState.meses[appState.mesAtivo].meta = Math.max(1000, parseCurrency(document.getElementById('input-tier-s').value));
+        const metaB = parseCurrency(document.getElementById('input-tier-b').value);
+        appState.meses[appState.mesAtivo].meta = Math.max(1000, Math.round(metaB * 130) / 100);
         saveState(); fecharModal('modal-metas'); updateUI();
       };
 
