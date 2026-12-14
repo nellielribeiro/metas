@@ -194,7 +194,7 @@
             </span>
             <p class="leading-snug truncate sm:whitespace-normal">
               <strong class="uppercase tracking-wider text-amber-400 font-extrabold">Meta Flutuante:</strong>
-              <span class="hidden sm:inline">Quando você é movido para outras filas no dia, a régua oficial sobe proporcionalmente ao tempo fora da sua fila. Não se iluda com uma Nota S baseada apenas na fila fixa!</span>
+              <span class="hidden sm:inline">Quando você é movido para outras filas no dia, a régua oficial sobe proporcionalmente ao tempo fora da sua fila. Aos sábados também há meta reduzida nas filas elegíveis!</span>
               <span class="sm:hidden">Mudou de fila? A régua sobe no dia!</span>
             </p>
           </div>
@@ -302,9 +302,13 @@
           </p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-5 shadow-xl">
-          <p class="text-xs font-semibold uppercase text-slate-400 mb-1">Meta Dia (Nota B • <span id="kpi-label-turno">Tarde</span>) · <span id="kpi-fila-nome">—</span></p>
+          <p class="text-xs font-semibold uppercase text-slate-400 mb-1">Meta Dia (Seg–Sex • <span id="kpi-label-turno">Tarde</span>) · <span id="kpi-fila-nome">—</span></p>
           <div class="text-2xl lg:text-3xl font-extrabold text-amber-400 font-mono" id="kpi-meta-dia">R$ 0,00</div>
-          <p class="text-xs text-slate-400 mt-2">Ritmo p/ Nota S (130%): <strong class="text-slate-200 font-mono" id="kpi-ritmo-s">R$ 0,00</strong>/dia</p>
+          <p class="text-xs text-slate-400 mt-1.5 flex items-center justify-between gap-1">
+            <span>Meta Sábado: <strong class="text-cyan-300 font-mono" id="kpi-meta-sabado">R$ 0,00</strong></span>
+            <span class="text-[10px] text-slate-500 font-mono" id="kpi-meta-sabado-tag">(80%)</span>
+          </p>
+          <p class="text-xs text-slate-400 mt-1">Ritmo p/ Nota S (130%): <strong class="text-slate-200 font-mono" id="kpi-ritmo-s">R$ 0,00</strong>/dia</p>
           <p class="text-[11px] text-slate-500 mt-1 flex justify-between"><span>Média: <strong class="font-mono text-slate-200" id="kpi-ritmo-dia">0,0%</strong></span><span id="kpi-ritmo-status">---</span></p>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-5 shadow-xl">
@@ -378,7 +382,7 @@
             <div class="flex items-center justify-between gap-2 border-b border-brand-border pb-3">
               <div>
                 <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2"><i class="ph-bold ph-table text-brand-accent"></i><span>Lançamentos (<span id="table-mes-nome">—</span>)</span></h3>
-                <p class="text-[11px] text-slate-400 mt-0.5">Marque sua 1ª folga (Qui/Sex/Sáb) e o sistema rotaciona automaticamente nas próximas semanas.</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Sábados usam automaticamente a meta reduzida da fila (quando aplicável). Marque sua 1ª folga (Qui/Sex/Sáb) para rotacionar.</p>
               </div>
               <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <button type="button" id="btn-scroll-hoje" class="px-2.5 sm:px-3 py-2 sm:py-1.5 text-xs font-bold rounded-xl bg-amber-500/20 border border-amber-500/50 hover:bg-amber-500/30 text-amber-300 transition flex items-center gap-1.5"><i class="ph-bold ph-calendar-check text-sm"></i> Hoje</button>
@@ -393,7 +397,7 @@
             <div id="table-scroll-container" class="hidden sm:block overflow-x-auto rounded-xl border border-brand-border max-h-[540px] overflow-y-auto">
               <table class="w-full text-left text-xs border-collapse">
                 <thead class="sticky top-0 z-10 bg-brand-cardSubtle border-b border-brand-border text-slate-400 uppercase text-[10px]">
-                  <tr><th class="py-3 px-2 w-16">Data</th><th class="py-3 px-2 w-20">Status</th><th class="py-3 px-2 w-32">Fila do Dia</th><th class="py-3 px-1 w-14 text-center">Qtd</th><th class="py-3 px-2">PTP (R$)</th><th class="py-3 px-1 w-14 text-center">Qtd</th><th class="py-3 px-2">KPTP (R$)</th><th class="py-3 px-2 text-center w-28">Status Meta</th><th class="py-3 px-1 w-9"></th></tr>
+                  <tr><th class="py-3 px-2 w-20">Data</th><th class="py-3 px-2 w-20">Status</th><th class="py-3 px-2 w-32">Fila do Dia</th><th class="py-3 px-1 w-14 text-center">Qtd</th><th class="py-3 px-2">PTP (R$)</th><th class="py-3 px-1 w-14 text-center">Qtd</th><th class="py-3 px-2">KPTP (R$)</th><th class="py-3 px-2 text-center w-28">Status Meta</th><th class="py-3 px-1 w-9"></th></tr>
                 </thead>
                 <tbody id="table-dias-body" class="divide-y divide-brand-border font-mono"></tbody>
               </table>
@@ -456,6 +460,7 @@
           </div>
           <ul class="space-y-1 text-slate-300 pl-7 list-disc">
             <li><strong>Domingos fixos + 2ª folga em rodízio:</strong> Avança 1 dia por semana na ordem <strong>Quinta → Sexta → Sábado</strong> e reinicia.</li>
+            <li><strong>Meta diferenciada aos Sábados:</strong> Nas filas S1/S2, a meta diária de sábado corresponde a <strong>80%</strong> da meta de segunda a sexta.</li>
             <li><strong>Regra Natal & Ano Novo:</strong> Quem folga em <strong>24/12</strong> ganha também folga em <strong>26/12</strong> (25/12 é feriado); quem folga em <strong>31/12</strong> ganha folga em <strong>02/01/2027</strong>.</li>
             <li>Carga reduzida de <strong>180h → 150h/mês</strong> (6h/dia) e <strong class="text-emerald-400">salário mantido</strong> sem redução.</li>
           </ul>
@@ -537,7 +542,7 @@
           </li>
           <li class="flex items-start gap-2.5">
             <i class="ph-fill ph-sliders-horizontal text-cyan-400 text-base shrink-0 mt-0.5"></i>
-            <span><strong>Como usar no Tracker:</strong> Na tabela de lançamentos, use a coluna <strong>"Fila do Dia"</strong> para marcar a fila em que você ficou mais tempo naquele dia. O sistema ajustará a referência diária e avisará no painel que sua meta está sob efeito da <strong>Meta Flutuante</strong>.</span>
+            <span><strong>Como usar no Tracker:</strong> Na tabela de lançamentos, use a coluna <strong>"Fila do Dia"</strong> para marcar a fila em que você ficou mais tempo naquele dia. O sistema ajustará a referência diária (inclusive com a regra de Sábado) e avisará no painel que sua meta está sob efeito da <strong>Meta Flutuante</strong>.</span>
           </li>
         </ul>
       </div>
@@ -659,8 +664,8 @@
   <script>
     'use strict';
 
-    const STORAGE_KEY = 'nell_performance_tracker_v5';
-    const LEGACY_STORAGE_KEY = '99pay_cobranca_tracker_v5';
+    const STORAGE_KEY = 'nell_performance_tracker_v6';
+    const LEGACY_STORAGE_KEYS = ['nell_performance_tracker_v5', '99pay_cobranca_tracker_v5'];
     const THEME_KEY = 'nell_performance_theme';
     const EC141_ALERT_KEY = 'nell_performance_ec141_alerta_visto';
     const AVISOS_LIDOS_KEY = 'nell_performance_avisos_lidos_v1';
@@ -675,8 +680,8 @@
     const AVISOS_CATALOGO = [
       {
         id: 'ec141_2026',
-        titulo: 'Novidade Oranger: Escala 5x2 (EC 141/26)',
-        resumo: 'Domingo fixo + rodízio Qui → Sex → Sáb, compensação 24/12 e 31/12, e VR R$ 601,16.',
+        titulo: 'Novidade Oranger: Escala 5x2 & Metas Dezembro',
+        resumo: 'Metas de Dezembro atualizadas + regra de Sábado (80% da meta diária nas filas S1/S2).',
         data: '01/12/2026',
         icon: 'ph-calendar-heart',
         cor: 'orange',
@@ -780,14 +785,68 @@
       D:    { corTexto: '#F87171', corBg: 'rgba(248, 113, 113, 0.15)', corBorda: '#F87171', pctLabel: '0%' }
     };
 
+    /*
+     * Metas Oficiais de Dezembro (22 dias úteis base / 150h • Escala 5x2):
+     * - Na Tarde: S1_Public (6.000 / 4.800 sab), S1S2_HA (4.000 / 3.200 sab), S1S2_FPD (4.000 / 3.200 sab), S2_Public (750 / 600 sab) -> Sábado = 80% da meta diária de Seg-Sex!
+     * - Na Manhã: Sábado calculado proporcionalmente (80% da meta diária de Seg-Sex) nas mesmas filas com operação aos sábados.
+     */
     const FILAS_CONFIG = {
-      DIDIBR2_S0_HA_PUB: { nome: 'S0 HA & PUB', curto: 'S0 HA&PUB', turnos: { manha: { metaDiaOficial: 32631.58, diasUteis: 19, metaS: 806000 }, tarde: { metaDiaOficial: 11842.11, diasUteis: 19, metaS: 292500 } } },
-      DIDIBR2_S0_FPD: { nome: 'S0 FPD', curto: 'S0 FPD', turnos: { manha: { metaDiaOficial: 26315.79, diasUteis: 19, metaS: 650000 }, tarde: { metaDiaOficial: 8947.37, diasUteis: 19, metaS: 221000 } } },
-      DIDIBR2_S1_Public: { nome: 'S1 Public', curto: 'S1 Public', turnos: { manha: { metaDiaOficial: 9523.81, diasUteis: 21, metaS: 260000 }, tarde: { metaDiaOficial: 6904.76, diasUteis: 21, metaS: 188500 } } },
-      DIDIBR2_S2_Public: { nome: 'S2 Public', curto: 'S2 Public', turnos: { manha: { metaDiaOficial: 1480.76, diasUteis: 21, metaS: 40424.72 }, tarde: { metaDiaOficial: 699.59, diasUteis: 21, metaS: 19098.81 } } },
-      DIDIBR2_S1S2_HighAmount: { nome: 'S1 & S2 High Amount', curto: 'S1S2 HA', turnos: { manha: { metaDiaOficial: 9523.81, diasUteis: 21, metaS: 260000 }, tarde: { metaDiaOficial: 3857.14, diasUteis: 21, metaS: 105300 } } },
-      DIDIBR2_S1S2_Renego: { nome: 'S1 & S2 Reneg', curto: 'S1S2 Reneg', turnos: { manha: { metaDiaOficial: 761.90, diasUteis: 21, metaS: 20800 }, tarde: { metaDiaOficial: 428.57, diasUteis: 21, metaS: 11700 } } },
-      DIDIBR2_S1S2_FPD: { nome: 'S1 & S2 FPD', curto: 'S1S2 FPD', turnos: { manha: { metaDiaOficial: 4761.90, diasUteis: 21, metaS: 130000 }, tarde: { metaDiaOficial: 2857.14, diasUteis: 21, metaS: 78000 } } }
+      DIDIBR2_S0_HA_PUB: {
+        nome: 'S0 HA & PUB',
+        curto: 'S0 HA&PUB',
+        turnos: {
+          manha: { metaDiaOficial: 32631.58, metaDiaSabado: 32631.58, temSabadoDiferente: false, diasUteis: 22, metaB: 717894.76, metaS: 933263.00 },
+          tarde: { metaDiaOficial: 11842.11, metaDiaSabado: 11842.11, temSabadoDiferente: false, diasUteis: 22, metaB: 260526.42, metaS: 338684.00 }
+        }
+      },
+      DIDIBR2_S0_FPD: {
+        nome: 'S0 FPD',
+        curto: 'S0 FPD',
+        turnos: {
+          manha: { metaDiaOficial: 29000.00, metaDiaSabado: 29000.00, temSabadoDiferente: false, diasUteis: 22, metaB: 638000.00, metaS: 829400.00 },
+          tarde: { metaDiaOficial: 9000.00,  metaDiaSabado: 9000.00,  temSabadoDiferente: false, diasUteis: 22, metaB: 198000.00, metaS: 257400.00 }
+        }
+      },
+      DIDIBR2_S1_Public: {
+        nome: 'S1 Public',
+        curto: 'S1 Public',
+        turnos: {
+          manha: { metaDiaOficial: 8619.05,  metaDiaSabado: 6895.24,  temSabadoDiferente: true,  diasUteis: 26, metaB: 217200.00, metaS: 282360.00 },
+          tarde: { metaDiaOficial: 6000.00,  metaDiaSabado: 4800.00,  temSabadoDiferente: true,  diasUteis: 26, metaB: 151200.00, metaS: 196560.00 }
+        }
+      },
+      DIDIBR2_S2_Public: {
+        nome: 'S2 Public',
+        curto: 'S2 Public',
+        turnos: {
+          manha: { metaDiaOficial: 1387.96,  metaDiaSabado: 1110.37,  temSabadoDiferente: true,  diasUteis: 26, metaB: 34976.72,  metaS: 45469.00 },
+          tarde: { metaDiaOficial: 750.00,   metaDiaSabado: 600.00,   temSabadoDiferente: true,  diasUteis: 26, metaB: 18900.00,  metaS: 24570.00 }
+        }
+      },
+      DIDIBR2_S1S2_HighAmount: {
+        nome: 'S1 & S2 High Amount',
+        curto: 'S1S2 HA',
+        turnos: {
+          manha: { metaDiaOficial: 10984.13, metaDiaSabado: 8787.30,  temSabadoDiferente: true,  diasUteis: 26, metaB: 276800.00, metaS: 359840.00 },
+          tarde: { metaDiaOficial: 4000.00,  metaDiaSabado: 3200.00,  temSabadoDiferente: true,  diasUteis: 26, metaB: 100800.00, metaS: 131040.00 }
+        }
+      },
+      DIDIBR2_S1S2_Renego: {
+        nome: 'S1 & S2 Reneg',
+        curto: 'S1S2 Reneg',
+        turnos: {
+          manha: { metaDiaOficial: 752.83,   metaDiaSabado: 602.27,   temSabadoDiferente: true,  diasUteis: 26, metaB: 18971.42,  metaS: 24662.00 },
+          tarde: { metaDiaOficial: 428.57,   metaDiaSabado: 342.86,   temSabadoDiferente: true,  diasUteis: 26, metaB: 10799.96,  metaS: 14039.00 }
+        }
+      },
+      DIDIBR2_S1S2_FPD: {
+        nome: 'S1 & S2 FPD',
+        curto: 'S1S2 FPD',
+        turnos: {
+          manha: { metaDiaOficial: 6182.54,  metaDiaSabado: 4946.03,  temSabadoDiferente: true,  diasUteis: 26, metaB: 155800.00, metaS: 202540.00 },
+          tarde: { metaDiaOficial: 4000.00,  metaDiaSabado: 3200.00,  temSabadoDiferente: true,  diasUteis: 26, metaB: 100800.00, metaS: 131040.00 }
+        }
+      }
     };
 
     const SECRET_THEMES_META = [
@@ -843,6 +902,13 @@
       if (mesObj?.ano) ano = Number(mesObj.ano);
       if (typeof mesObj?.mesIndex === 'number') mesIdx = mesObj.mesIndex;
       return { ano: ano || 2026, mesIdx: mesIdx >= 0 ? mesIdx : 11 };
+    }
+
+    function isDiaSabado(mesKey, mesObj, diaDataStr) {
+      const diaNum = parseInt(String(diaDataStr).split('/')[0], 10);
+      if (!diaNum) return false;
+      const { ano, mesIdx } = inferirAnoEMesPorChave(mesKey, mesObj);
+      return new Date(ano, mesIdx, diaNum).getDay() === 6;
     }
 
     function getDomingoDaSemana(ano, mesIdx, dia) {
@@ -979,9 +1045,9 @@
       analista: '', filaAtiva: 'DIDIBR2_S1S2_HighAmount', turnoAtivo: 'tarde', mesAtivo: 'dezembro',
       meses: {
         novembro: { nome: 'Novembro', ano: 2026, mesIndex: 10, meta: 105300, dias: gerarDiasMes(30, 'nov', [1, 7, 8, 15, 21, 22, 29, 30]).map(d => d.data === '02/nov' ? { ...d, tipo: 'feriado' } : d) },
-        dezembro: { nome: 'Dezembro', ano: 2026, mesIndex: 11, meta: 105300, dias: gerarDiasMes5x2(2026, 11, 'rodizio_4', [25]) },
-        janeiro:  { nome: 'Janeiro',  ano: 2027, mesIndex: 0,  meta: 105300, dias: gerarDiasMes5x2(2027, 0,  'rodizio_5', [1]) },
-        fevereiro:{ nome: 'Fevereiro',ano: 2027, mesIndex: 1,  meta: 105300, dias: gerarDiasMes5x2(2027, 1,  'rodizio_6', []) }
+        dezembro: { nome: 'Dezembro', ano: 2026, mesIndex: 11, meta: 131040, dias: gerarDiasMes5x2(2026, 11, 'rodizio_4', [25]) },
+        janeiro:  { nome: 'Janeiro',  ano: 2027, mesIndex: 0,  meta: 131040, dias: gerarDiasMes5x2(2027, 0,  'rodizio_5', [1]) },
+        fevereiro:{ nome: 'Fevereiro',ano: 2027, mesIndex: 1,  meta: 131040, dias: gerarDiasMes5x2(2027, 1,  'rodizio_6', []) }
       }
     };
 
@@ -1003,7 +1069,7 @@
     }
 
     function construirFaixasPorMetaS(metaS) {
-      const s = Math.max(1000, Number(metaS) || 105300);
+      const s = Math.max(1000, Number(metaS) || 131040);
       const metaBaseB = s / 1.30;
 
       const pisoS  = Math.round(metaBaseB * 1.30);
@@ -1027,10 +1093,23 @@
       return f.turnos[appState.turnoAtivo === 'manha' ? 'manha' : 'tarde'];
     }
 
-    function getMetaDiaParaFila(filaKey) {
+    function getMetaDiaParaFila(filaKey, isSabado = false) {
       const k = (!filaKey || filaKey === 'origem' || !FILAS_CONFIG[filaKey]) ? appState.filaAtiva : filaKey;
       const f = FILAS_CONFIG[k] || FILAS_CONFIG.DIDIBR2_S1S2_HighAmount;
-      return f.turnos[appState.turnoAtivo === 'manha' ? 'manha' : 'tarde'].metaDiaOficial;
+      const turnoCfg = f.turnos[appState.turnoAtivo === 'manha' ? 'manha' : 'tarde'];
+
+      // Ajusta proporcionalmente caso o usuário tenha personalizado a meta mensal no modal
+      const cfgOrigem = getTurnoConfigAtual();
+      const mesAtual = appState.meses[appState.mesAtivo];
+      const fatorCustom = (k === appState.filaAtiva && mesAtual && Number(mesAtual.meta) > 0)
+        ? (Number(mesAtual.meta) / cfgOrigem.metaS)
+        : 1;
+
+      const baseDia = (isSabado && turnoCfg.temSabadoDiferente)
+        ? turnoCfg.metaDiaSabado
+        : turnoCfg.metaDiaOficial;
+
+      return baseDia * fatorCustom;
     }
 
     function atualizarOpcoesSelectFilas() {
@@ -1039,7 +1118,7 @@
         const s = document.getElementById(id);
         if (!s) return;
         s.innerHTML = Object.entries(FILAS_CONFIG)
-          .map(([k, v]) => `<option value="${k}">${v.nome} (B: ${fmtBRL(v.turnos[turno].metaS / 1.3)} | S: ${fmtBRL(v.turnos[turno].metaS)})</option>`)
+          .map(([k, v]) => `<option value="${k}">${v.nome} (B: ${fmtBRL(v.turnos[turno].metaB)} | S: ${fmtBRL(v.turnos[turno].metaS)})</option>`)
           .join('');
         s.value = appState.filaAtiva;
       });
@@ -1069,11 +1148,29 @@
     function saveState() { store.set(STORAGE_KEY, JSON.stringify(appState)); }
 
     function loadState() {
-      const raw = store.get(STORAGE_KEY) || store.get(LEGACY_STORAGE_KEY);
+      let raw = store.get(STORAGE_KEY);
+      if (!raw) {
+        for (const legacyKey of LEGACY_STORAGE_KEYS) {
+          raw = store.get(legacyKey);
+          if (raw) break;
+        }
+      }
       if (!raw) return;
       try {
         const p = JSON.parse(raw);
-        if (p && p.meses) appState = { ...appState, ...p };
+        if (p && p.meses) {
+          appState = { ...appState, ...p };
+          // Garante que meses futuros de Dezembro+ acompanhem as novas metas oficiais se ainda estavam na régua antiga
+          const cfgAtual = getTurnoConfigAtual();
+          ['dezembro', 'janeiro', 'fevereiro'].forEach(k => {
+            if (appState.meses[k]) {
+              const metasAntigas = [806000, 292500, 650000, 221000, 260000, 188500, 40424.72, 19098.81, 105300, 20800, 11700, 130000, 78000];
+              if (metasAntigas.includes(Number(appState.meses[k].meta))) {
+                appState.meses[k].meta = cfgAtual.metaS;
+              }
+            }
+          });
+        }
       } catch (e) {}
     }
 
@@ -1081,19 +1178,34 @@
       const mes = appState.meses[appState.mesAtivo];
       const cfg = getTurnoConfigAtual();
       const metaBaseS = Number(mes.meta) || cfg.metaS;
-      const metaDiaOrigem = (metaBaseS / 1.30) / cfg.diasUteis;
-      let totalPtp = 0, totalKptp = 0, ptpQtd = 0, kptpQtd = 0, diasTrab = 0, diasRest = 0, diasUteis = 0, somaMetaBase = 0, diasFlut = 0, diasPtpBatido = 0, streak = 0, maxRate = 0;
+      const metaDiaOrigemSegSex = getMetaDiaParaFila('origem', false);
+      const metaDiaOrigemSabado = getMetaDiaParaFila('origem', true);
+
+      let totalPtp = 0, totalKptp = 0, ptpQtd = 0, kptpQtd = 0;
+      let diasTrab = 0, diasRest = 0, diasUteis = 0;
+      let somaMetaOrigem = 0, somaMetaRealizada = 0;
+      let diasFlut = 0, diasPtpBatido = 0, streak = 0, maxRate = 0;
 
       mes.dias.forEach(d => {
         totalPtp += Number(d.ptp) || 0;
         totalKptp += Number(d.kptp) || 0;
         ptpQtd += Number(d.ptpQtd) || 0;
         kptpQtd += Number(d.kptpQtd) || 0;
-        const metaDia = getMetaDiaParaFila(d.filaDia);
+
+        const isSab = isDiaSabado(appState.mesAtivo, mes, d.data);
+        const metaDia = getMetaDiaParaFila(d.filaDia, isSab);
+        const metaDiaPadraoOrigem = getMetaDiaParaFila('origem', isSab);
+
         if (d.tipo === 'trabalho') {
           diasUteis++;
-          if (d.filaDia && d.filaDia !== 'origem' && d.filaDia !== appState.filaAtiva) { diasFlut++; somaMetaBase += metaDia; }
-          else somaMetaBase += metaDiaOrigem;
+          somaMetaOrigem += metaDiaPadraoOrigem;
+          if (d.filaDia && d.filaDia !== 'origem' && d.filaDia !== appState.filaAtiva) {
+            diasFlut++;
+            somaMetaRealizada += metaDia;
+          } else {
+            somaMetaRealizada += metaDiaPadraoOrigem;
+          }
+
           if (metaDia > 0 && (Number(d.ptp) || 0) >= metaDia) {
             diasPtpBatido++;
           }
@@ -1102,11 +1214,18 @@
             const rate = metaDia > 0 ? d.kptp / metaDia : 0;
             if (rate >= 1) streak++; else streak = 0;
             if (rate > maxRate) maxRate = rate;
-          } else diasRest++;
-        } else if (d.kptp > 0 || d.ptp > 0) diasTrab++;
+          } else {
+            diasRest++;
+          }
+        } else if (d.kptp > 0 || d.ptp > 0) {
+          diasTrab++;
+        }
       });
 
-      const metaS = diasFlut > 0 ? Math.round(metaBaseS * ((somaMetaBase / (diasUteis || cfg.diasUteis)) / metaDiaOrigem)) : metaBaseS;
+      const metaS = (diasFlut > 0 && somaMetaOrigem > 0)
+        ? Math.round(metaBaseS * (somaMetaRealizada / somaMetaOrigem))
+        : metaBaseS;
+
       const metaB100 = metaS / 1.30;
       const faixas = construirFaixasPorMetaS(metaS);
       let tierInfo = faixas[faixas.length - 1];
@@ -1117,8 +1236,10 @@
           break;
         }
       }
+
       const mediaDia = diasTrab > 0 ? totalKptp / diasTrab : 0;
-      const metaDiaS = metaS / cfg.diasUteis;
+      const metaDiaS = metaDiaOrigemSegSex * 1.30;
+
       return {
         totalPtp,
         totalKptp,
@@ -1136,7 +1257,9 @@
         diasRest,
         diasUteis,
         mediaDia,
-        metaDia: metaDiaOrigem,
+        metaDia: metaDiaOrigemSegSex,
+        metaDiaSabado: metaDiaOrigemSabado,
+        temSabadoDiferente: cfg.temSabadoDiferente,
         metaDiaS,
         consistente: !mes.dias.some(dia => dia.tipo === 'falta' || dia.tipo === 'atestado'),
         pctRitmo: metaDiaS > 0 ? (mediaDia / metaDiaS) * 100 : 0,
@@ -1202,6 +1325,19 @@
       document.getElementById('kpi-label-turno').innerText = isManha ? 'Manhã' : 'Tarde';
       document.getElementById('kpi-fila-nome').innerText = fila.nome;
       document.getElementById('kpi-meta-dia').innerText = fmtBRL(m.metaDia);
+
+      const elMetaSab = document.getElementById('kpi-meta-sabado');
+      const elMetaSabTag = document.getElementById('kpi-meta-sabado-tag');
+      if (elMetaSab && elMetaSabTag) {
+        if (m.temSabadoDiferente) {
+          elMetaSab.innerText = fmtBRL(m.metaDiaSabado);
+          elMetaSabTag.innerText = isManha ? '(~80% est.)' : '(80% oficial)';
+        } else {
+          elMetaSab.innerText = 'Sem meta sab.';
+          elMetaSabTag.innerText = '(Seg–Sex)';
+        }
+      }
+
       document.getElementById('kpi-ritmo-s').innerText = fmtBRL(m.metaDiaS);
       document.getElementById('kpi-ritmo-dia').innerText = `${fmtNum(m.pctRitmo)}%`;
       document.getElementById('kpi-ritmo-status').innerText = m.diasTrab === 0 ? 'Sem lançamentos' : (m.pctRitmo >= 100 ? '🔥 No ritmo S!' : '⚠️ Abaixo');
@@ -1225,7 +1361,7 @@
         reguaTit.innerText = 'Régua Flutuante (B = 100%)';
         txtWarn.innerHTML = `<strong>Régua Recalculada (${m.diasFlut}d em outra fila):</strong> Piso S (130%) estimado subiu de <strong>${fmtBRL(m.metaBase)}</strong> para <strong>${fmtBRL(m.meta)}</strong> para evitar falsa ilusão de nota.`;
       } else {
-        badgeMeta.innerText = 'Oficial';
+        badgeMeta.innerText = 'Oficial Dez';
         badgeMeta.className = 'text-slate-400 text-[10px] bg-slate-800 px-2 py-0.5 rounded font-mono';
         donutTit.innerText = 'Atingimento (Base 100% = B)';
         reguaTit.innerText = 'Régua da Fila (B = 100%)';
@@ -1293,7 +1429,8 @@
 
       mes.dias.forEach((d, idx) => {
         const desab = d.tipo !== 'trabalho';
-        const metaDia = getMetaDiaParaFila(d.filaDia);
+        const isSab = isDiaSabado(appState.mesAtivo, mes, d.data);
+        const metaDia = getMetaDiaParaFila(d.filaDia, isSab);
         const pct = metaDia > 0 ? (d.kptp / metaDia) * 100 : 0;
         const pctPtp = metaDia > 0 ? (d.ptp / metaDia) * 100 : 0;
         const ptpBateuMeta = !desab && metaDia > 0 && d.ptp >= metaDia;
@@ -1304,21 +1441,24 @@
           if (fk !== appState.filaAtiva) optsFila += `<option value="${fk}" ${d.filaDia === fk ? 'selected' : ''}>⇄ ${fv.curto}</option>`;
         });
 
-        // Badge de status da meta (diferencia KPTP pago vs. PTP garantido aguardando cliente)
+        const sabadoBadge = isSab
+          ? `<span title="Meta de Sábado: ${fmtBRL(metaDia)}" class="text-[8px] font-sans font-extrabold uppercase px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">Sáb</span>`
+          : '';
+
         let statusMetaDesktopHtml = '---';
         if (!desab) {
           if (kptpBateuMeta) {
-            statusMetaDesktopHtml = `<span title="Meta paga! ${fmtNum(pct, 0)}% em KPTP" class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded border font-bold ${pct >= 130 ? 'text-sky-400 border-sky-500/40 bg-sky-500/15' : 'text-emerald-400 border-emerald-500/40 bg-emerald-500/15'}"><i class="ph-fill ph-check-circle"></i> ${fmtNum(pct, 0)}%</span>`;
+            statusMetaDesktopHtml = `<span title="Meta paga (${fmtBRL(metaDia)})! ${fmtNum(pct, 0)}% em KPTP" class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded border font-bold ${pct >= 130 ? 'text-sky-400 border-sky-500/40 bg-sky-500/15' : 'text-emerald-400 border-emerald-500/40 bg-emerald-500/15'}"><i class="ph-fill ph-check-circle"></i> ${fmtNum(pct, 0)}%</span>`;
           } else if (ptpBateuMeta) {
             statusMetaDesktopHtml = `
               <div class="flex flex-col items-center gap-0.5">
-                <span title="Sua parte está feita (${fmtNum(pctPtp, 0)}% em PTP)! Agora falta o cliente pagar." class="ptp-badge-pulse inline-flex items-center gap-1 text-[9px] px-1.5 py-0.5 rounded border border-cyan-400/60 bg-cyan-500/20 text-cyan-300 font-sans font-extrabold uppercase tracking-tight">
+                <span title="Sua parte está feita (${fmtNum(pctPtp, 0)}% em PTP sobre meta de ${fmtBRL(metaDia)})! Agora falta o cliente pagar." class="ptp-badge-pulse inline-flex items-center gap-1 text-[9px] px-1.5 py-0.5 rounded border border-cyan-400/60 bg-cyan-500/20 text-cyan-300 font-sans font-extrabold uppercase tracking-tight">
                   <i class="ph-fill ph-handshake"></i> PTP OK
                 </span>
                 <span class="text-[9px] text-slate-400">Pago: ${fmtNum(pct, 0)}%</span>
               </div>`;
           } else {
-            statusMetaDesktopHtml = `<span class="text-[10px] px-2 py-0.5 rounded border text-slate-300 border-brand-border">${fmtNum(pct, 0)}%</span>`;
+            statusMetaDesktopHtml = `<span title="Meta do dia: ${fmtBRL(metaDia)}" class="text-[10px] px-2 py-0.5 rounded border text-slate-300 border-brand-border">${fmtNum(pct, 0)}%</span>`;
           }
         }
 
@@ -1334,7 +1474,7 @@
         tr.className = rowStateClass + (hoje ? ' ring-1 ring-inset ring-brand-accent/70 bg-indigo-500/[0.08]' : '');
         if (hoje) tr.dataset.hoje = '1';
         tr.innerHTML = `
-          <td class="py-2 px-2"><div class="inline-flex items-center gap-1"><span class="px-2 py-1 ${hoje ? 'bg-brand-accent text-white border-brand-accent' : 'bg-brand-dark/40 border-brand-border text-slate-300'} border rounded-lg text-[10px] font-bold">${d.data}</span>${hoje ? '<span class="text-[8px] font-sans font-black uppercase tracking-wider text-brand-accent">Hoje</span>' : ''}</div></td>
+          <td class="py-2 px-2"><div class="inline-flex items-center gap-1 flex-wrap"><span class="px-2 py-1 ${hoje ? 'bg-brand-accent text-white border-brand-accent' : 'bg-brand-dark/40 border-brand-border text-slate-300'} border rounded-lg text-[10px] font-bold">${d.data}</span>${sabadoBadge}${hoje ? '<span class="text-[8px] font-sans font-black uppercase tracking-wider text-brand-accent">Hoje</span>' : ''}</div></td>
           <td class="py-2 px-2"><select data-idx="${idx}" data-f="tipo" class="bg-brand-dark/70 border border-brand-border rounded-lg px-1.5 py-1 text-[11px]"><option value="trabalho" ${d.tipo === 'trabalho' ? 'selected' : ''}>Trab.</option><option value="folga" ${d.tipo === 'folga' ? 'selected' : ''}>Folga</option><option value="feriado" ${d.tipo === 'feriado' ? 'selected' : ''}>Feriado</option><option value="falta" ${d.tipo === 'falta' ? 'selected' : ''}>Falta</option><option value="atestado" ${d.tipo === 'atestado' ? 'selected' : ''}>Atestado</option></select></td>
           <td class="py-2 px-1.5"><select data-idx="${idx}" data-f="filaDia" ${desab ? 'disabled' : ''} class="w-full bg-brand-dark/70 border border-brand-border rounded-lg px-1.5 py-1 text-[10px]">${optsFila}</select></td>
           <td class="py-2 px-1"><input type="number" data-idx="${idx}" data-f="ptpQtd" value="${desab ? '' : (d.ptpQtd || '')}" placeholder="0" ${desab ? 'disabled' : ''} class="w-full text-center py-1 bg-brand-dark/60 border border-brand-border rounded-lg text-[11px] text-indigo-300" /></td>
@@ -1377,6 +1517,7 @@
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <span class="px-2.5 py-1 rounded-xl font-mono text-sm font-extrabold ${hoje ? 'bg-brand-accent text-white' : 'bg-brand-dark border border-brand-border text-white'}">${d.data}</span>
+                ${isSab ? `<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">Sáb • ${fmtBRL(metaDia)}</span>` : ''}
                 ${hoje ? '<span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">Hoje</span>' : ''}
               </div>
               <div class="flex items-center gap-2">
@@ -1388,7 +1529,7 @@
             ${ptpBateuMeta && !kptpBateuMeta ? `
             <div class="px-3 py-2 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-[11px] flex items-center gap-2">
               <i class="ph-fill ph-seal-check text-cyan-400 text-base shrink-0"></i>
-              <span><strong>Sua parte está feita!</strong> Meta diária garantida em promessas — agora é aguardar o cliente pagar.</span>
+              <span><strong>Sua parte está feita!</strong> Meta diária (${fmtBRL(metaDia)}) garantida em promessas — agora é aguardar o cliente pagar.</span>
             </div>` : ''}
 
             <div class="grid grid-cols-2 gap-2">
@@ -1411,7 +1552,7 @@
               <div class="p-2.5 rounded-xl bg-brand-dark/70 border ${ptpBateuMeta ? 'border-cyan-400/60' : 'border-indigo-500/25'}">
                 <div class="flex items-center justify-between mb-1.5">
                   <span class="text-[11px] font-extrabold uppercase tracking-wider ${ptpBateuMeta ? 'text-cyan-300' : 'text-indigo-400'}">Promessa (PTP) ${ptpBateuMeta ? '✓ Meta OK' : ''}</span>
-                  <span class="text-[10px] font-mono text-slate-400">Qtd + Valor</span>
+                  <span class="text-[10px] font-mono text-slate-400">Meta: ${fmtBRL(metaDia)}</span>
                 </div>
                 <div class="flex items-center gap-2">
                   <input type="number" inputmode="numeric" data-idx="${idx}" data-f="ptpQtd" value="${d.ptpQtd || ''}" placeholder="Qtd" class="w-20 text-center py-2 px-2 bg-brand-card border border-brand-border rounded-xl font-mono text-sm font-bold text-indigo-300" />
@@ -1577,9 +1718,11 @@
       const handleDiaChange = (e) => {
         const idx = parseInt(e.target.dataset.idx, 10), f = e.target.dataset.f;
         if (isNaN(idx)) return;
-        const d = appState.meses[appState.mesAtivo].dias[idx];
+        const mesAtual = appState.meses[appState.mesAtivo];
+        const d = mesAtual.dias[idx];
         const ptpAnterior = Number(d.ptp) || 0;
-        const metaDia = getMetaDiaParaFila(d.filaDia);
+        const isSab = isDiaSabado(appState.mesAtivo, mesAtual, d.data);
+        const metaDia = getMetaDiaParaFila(d.filaDia, isSab);
         let rotacionou = false;
         let atingiuMetaPtpAgora = false;
 
@@ -1726,6 +1869,7 @@
       document.getElementById('btn-reset').onclick = () => {
         pedirConfirmacao('Resetar Todos os Dados', 'Isso apagará todos os lançamentos e configurações salvos localmente.', () => {
           store.del(STORAGE_KEY);
+          LEGACY_STORAGE_KEYS.forEach(k => store.del(k));
           location.reload();
         });
       };
