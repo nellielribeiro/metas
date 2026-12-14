@@ -314,7 +314,11 @@
         <div class="bg-brand-card border border-brand-border rounded-2xl p-5 shadow-xl">
           <p class="text-xs font-semibold uppercase text-slate-400 mb-1 flex justify-between"><span>Conversão PTP → KPTP</span><span class="text-cyan-400 text-[10px] bg-cyan-500/10 px-2 py-0.5 rounded font-mono font-bold">Eficácia</span></p>
           <div class="text-2xl lg:text-3xl font-extrabold text-white font-mono" id="kpi-taxa-conversao">0,0%</div>
-          <p class="text-xs text-slate-400 mt-2 flex justify-between"><span id="kpi-dias-trabalhados">0 dias</span><span id="kpi-media-dia">Méd. R$ 0/dia</span></p>
+          <p class="text-xs text-slate-400 mt-1.5 flex justify-between"><span id="kpi-dias-trabalhados">0 dias</span><span id="kpi-media-dia">Méd. R$ 0/dia</span></p>
+          <div class="mt-2 pt-2 border-t border-brand-border/60 space-y-0.5">
+            <p class="text-[11px] text-slate-300 flex justify-between"><span>Alvo B (<span id="kpi-dias-restantes-lbl">0d</span>):</span><strong class="font-mono text-amber-400" id="kpi-necessario-b-dia">R$ 0,00/dia</strong></p>
+            <p class="text-[10px] text-slate-400 flex justify-between"><span>PTP p/ B (c/ conv.):</span><strong class="font-mono text-cyan-300" id="kpi-ptp-necessario-b-dia">R$ 0,00/dia</strong></p>
+          </div>
         </div>
         <div class="bg-brand-card border border-brand-border rounded-2xl p-5 shadow-xl">
           <p class="text-xs font-semibold uppercase text-slate-400 mb-1 flex justify-between"><span>Teto Nota S (130%)</span><span class="text-slate-400 text-[10px] bg-slate-800 px-2 py-0.5 rounded font-mono" id="kpi-meta-badge">Oficial</span></p>
@@ -1239,6 +1243,12 @@
 
       const mediaDia = diasTrab > 0 ? totalKptp / diasTrab : 0;
       const metaDiaS = metaDiaOrigemSegSex * 1.30;
+      const faltaParaB = Math.max(0, metaB100 - totalKptp);
+      const necessarioBDia = diasRest > 0 ? faltaParaB / diasRest : faltaParaB;
+      const taxaConvAtual = totalPtp > 0 ? (totalKptp / totalPtp) : 0;
+      // Calcula quanto precisa gerar em PTP/dia nos dias restantes considerando a taxa de conversão atual (mínimo 10% para evitar divisão extrema)
+      const fatorConvEfetivo = taxaConvAtual > 0 ? Math.max(0.10, taxaConvAtual) : 1;
+      const ptpNecessarioBDia = necessarioBDia > 0 ? (necessarioBDia / fatorConvEfetivo) : 0;
 
       return {
         totalPtp,
@@ -1251,6 +1261,9 @@
         diasFlut,
         diasPtpBatido,
         falta: Math.max(0, metaS - totalKptp),
+        faltaParaB,
+        necessarioBDia,
+        ptpNecessarioBDia,
         pctMeta: metaB100 > 0 ? (totalKptp / metaB100) * 100 : 0,
         pctConv: totalPtp > 0 ? (totalKptp / totalPtp) * 100 : 0,
         diasTrab,
@@ -1344,6 +1357,11 @@
       document.getElementById('kpi-taxa-conversao').innerText = `${fmtNum(m.pctConv)}%`;
       document.getElementById('kpi-dias-trabalhados').innerText = `${m.diasTrab} dias lançados`;
       document.getElementById('kpi-media-dia').innerText = `Méd. ${fmtBRL(m.mediaDia)}/dia`;
+      document.getElementById('kpi-dias-restantes-lbl').innerText = m.diasRest > 0 ? `${m.diasRest}d rest.` : 'encerrado';
+      document.getElementById('kpi-necessario-b-dia').innerText = m.faltaParaB <= 0 ? 'B Batida! ✓' : `${fmtBRL(m.necessarioBDia)}/dia`;
+      document.getElementById('kpi-ptp-necessario-b-dia').innerText = m.faltaParaB <= 0
+        ? 'Superada!'
+        : (m.pctConv > 0 ? `${fmtBRL(m.ptpNecessarioBDia)}/dia` : `${fmtBRL(m.necessarioBDia)}/dia (sem conv.)`);
       document.getElementById('kpi-meta-mes').innerText = fmtBRL(m.meta);
       document.getElementById('kpi-falta-recuperar').innerText = fmtBRL(m.falta);
       document.getElementById('kpi-pct-atingimento').innerText = `${fmtNum(m.pctMeta)}%`;
