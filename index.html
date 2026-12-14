@@ -1842,14 +1842,43 @@
       document.getElementById('btn-relatorio-supervisor').onclick = () => {
         const m = calculateMetrics();
         const mes = appState.meses[appState.mesAtivo];
-        const texto = `📊 NELL.PERFORMANCE (${mes.nome})\nOperador: @${appState.analista || 'Operador'}\nTotal KPTP: ${fmtBRL(m.totalKptp)} (${fmtNum(m.pctMeta, 1)}% da Meta B) | Nota: ${m.tierInfo.nota}\nTotal PTP: ${fmtBRL(m.totalPtp)} (${m.diasPtpBatido}d com meta batida em PTP)\nConversão: ${fmtNum(m.pctConv, 1)}%`;
+        const filaAtual = FILAS_CONFIG[appState.filaAtiva] || FILAS_CONFIG.DIDIBR2_S1S2_HighAmount;
+
+        // Busca o dia de hoje no mês ativo; se não existir, pega o último dia útil lançado
+        let diaRef = mes.dias.find(d => isDiaHoje(d.data));
+        if (!diaRef) {
+          const lancados = mes.dias.filter(d => d.tipo === 'trabalho' && (Number(d.ptp) > 0 || Number(d.kptp) > 0 || Number(d.ptpQtd) > 0 || Number(d.kptpQtd) > 0));
+          diaRef = lancados[lancados.length - 1] || mes.dias.find(d => d.tipo === 'trabalho') || mes.dias[0];
+        }
+
+        const isSab = diaRef ? isDiaSabado(appState.mesAtivo, mes, diaRef.data) : false;
+        const metaDiaRef = diaRef ? getMetaDiaParaFila(diaRef.filaDia, isSab) : m.metaDia;
+        const ptpDia = Number(diaRef?.ptp) || 0;
+        const kptpDia = Number(diaRef?.kptp) || 0;
+        const pctPtpDia = metaDiaRef > 0 ? (ptpDia / metaDiaRef) * 100 : 0;
+        const pctKptpDia = metaDiaRef > 0 ? (kptpDia / metaDiaRef) * 100 : 0;
+        const filaDiaNome = (!diaRef?.filaDia || diaRef.filaDia === 'origem')
+          ? filaAtual.curto
+          : (FILAS_CONFIG[diaRef.filaDia]?.curto || filaAtual.curto);
+
+        const texto = [
+          `📋 1-ON-1 • ${diaRef ? diaRef.data : mes.nome} (@${appState.analista || 'Operador'})`,
+          `Fila: ${filaDiaNome} | Meta Dia: ${fmtBRL(metaDiaRef)}`,
+          `• PTP Dia: ${fmtBRL(ptpDia)} (${diaRef?.ptpQtd || 0} ac.) — ${fmtNum(pctPtpDia, 0)}%`,
+          `• KPTP Dia: ${fmtBRL(kptpDia)} (${diaRef?.kptpQtd || 0} ac.) — ${fmtNum(pctKptpDia, 0)}%`,
+          ``,
+          `📊 Resumo ${mes.nome}:`,
+          `• KPTP Mês: ${fmtBRL(m.totalKptp)} (${fmtNum(m.pctMeta, 1)}% Meta B | Nota ${m.tierInfo.nota})`,
+          `• PTP Mês: ${fmtBRL(m.totalPtp)} | Conv.: ${fmtNum(m.pctConv, 1)}%`
+        ].join('\n');
+
         const ta = document.createElement('textarea');
         ta.value = texto;
         document.body.appendChild(ta);
         ta.select();
         document.execCommand('copy');
         document.body.removeChild(ta);
-        showToast('Relatório copiado!');
+        showToast('Relatório 1-on-1 (Dia + Mês) copiado!');
       };
 
       document.getElementById('btn-backup').onclick = () => {
