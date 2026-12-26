@@ -791,7 +791,8 @@
 
     /*
      * Metas Oficiais (22 dias úteis base):
-     * - Metas diárias (metaDiaOficial / metaDiaSabado) corrigidas conforme coluna "Meta dia" da tabela oficial.
+     * - Metas diárias (metaDiaOficial) mantidas conforme tabela anterior.
+     * - Metas de Sábado (metaDiaSabado) corrigidas conforme coluna "SÁBADO" da imagem (Manhã e Tarde).
      */
     const FILAS_CONFIG = {
       DIDIBR2_S0_HA_PUB: {
@@ -814,40 +815,40 @@
         nome: 'S1 Public',
         curto: 'S1 Public',
         turnos: {
-          manha: { metaDiaOficial: 9872.73,  metaDiaSabado: 9872.73,  temSabadoDiferente: false, diasUteis: 22, metaB: 217200.00, metaS: 282360.00 },
-          tarde: { metaDiaOficial: 6872.73,  metaDiaSabado: 6872.73,  temSabadoDiferente: false, diasUteis: 22, metaB: 151200.00, metaS: 196560.00 }
+          manha: { metaDiaOficial: 9872.73,  metaDiaSabado: 4800.00,  temSabadoDiferente: true,  diasUteis: 22, metaB: 217200.00, metaS: 282360.00 },
+          tarde: { metaDiaOficial: 6872.73,  metaDiaSabado: 4800.00,  temSabadoDiferente: true,  diasUteis: 22, metaB: 151200.00, metaS: 196560.00 }
         }
       },
       DIDIBR2_S2_Public: {
         nome: 'S2 Public',
         curto: 'S2 Public',
         turnos: {
-          manha: { metaDiaOficial: 1589.85,  metaDiaSabado: 1589.85,  temSabadoDiferente: false, diasUteis: 22, metaB: 34976.72,  metaS: 45469.00 },
-          tarde: { metaDiaOficial: 859.09,   metaDiaSabado: 859.09,   temSabadoDiferente: false, diasUteis: 22, metaB: 18900.00,  metaS: 24570.00 }
+          manha: { metaDiaOficial: 1589.85,  metaDiaSabado: 600.00,   temSabadoDiferente: true,  diasUteis: 22, metaB: 34976.72,  metaS: 45469.00 },
+          tarde: { metaDiaOficial: 859.09,   metaDiaSabado: 600.00,   temSabadoDiferente: true,  diasUteis: 22, metaB: 18900.00,  metaS: 24570.00 }
         }
       },
       DIDIBR2_S1S2_HighAmount: {
         nome: 'S1 & S2 High Amount',
         curto: 'S1S2 HA',
         turnos: {
-          manha: { metaDiaOficial: 12581.82, metaDiaSabado: 12581.82, temSabadoDiferente: false, diasUteis: 22, metaB: 276800.00, metaS: 359840.00 },
-          tarde: { metaDiaOficial: 4581.82,  metaDiaSabado: 4581.82,  temSabadoDiferente: false, diasUteis: 22, metaB: 100800.00, metaS: 131040.00 }
+          manha: { metaDiaOficial: 12581.82, metaDiaSabado: 3200.00,  temSabadoDiferente: true,  diasUteis: 22, metaB: 276800.00, metaS: 359840.00 },
+          tarde: { metaDiaOficial: 4581.82,  metaDiaSabado: 3200.00,  temSabadoDiferente: true,  diasUteis: 22, metaB: 100800.00, metaS: 131040.00 }
         }
       },
       DIDIBR2_S1S2_Renego: {
         nome: 'S1 & S2 Reneg',
         curto: 'S1S2 Reneg',
         turnos: {
-          manha: { metaDiaOficial: 862.34,   metaDiaSabado: 862.34,   temSabadoDiferente: false, diasUteis: 22, metaB: 18971.42,  metaS: 24662.00 },
-          tarde: { metaDiaOficial: 490.91,   metaDiaSabado: 490.91,   temSabadoDiferente: false, diasUteis: 22, metaB: 10799.96,  metaS: 14039.00 }
+          manha: { metaDiaOficial: 862.34,   metaDiaSabado: 342.86,   temSabadoDiferente: true,  diasUteis: 22, metaB: 18971.42,  metaS: 24662.00 },
+          tarde: { metaDiaOficial: 490.91,   metaDiaSabado: 342.86,   temSabadoDiferente: true,  diasUteis: 22, metaB: 10799.96,  metaS: 14039.00 }
         }
       },
       DIDIBR2_S1S2_FPD: {
         nome: 'S1 & S2 FPD',
         curto: 'S1S2 FPD',
         turnos: {
-          manha: { metaDiaOficial: 7081.82,  metaDiaSabado: 7081.82,  temSabadoDiferente: false, diasUteis: 22, metaB: 155800.00, metaS: 202540.00 },
-          tarde: { metaDiaOficial: 4581.82,  metaDiaSabado: 4581.82,  temSabadoDiferente: false, diasUteis: 22, metaB: 100800.00, metaS: 131040.00 }
+          manha: { metaDiaOficial: 7081.82,  metaDiaSabado: 3200.00,  temSabadoDiferente: true,  diasUteis: 22, metaB: 155800.00, metaS: 202540.00 },
+          tarde: { metaDiaOficial: 4581.82,  metaDiaSabado: 3200.00,  temSabadoDiferente: true,  diasUteis: 22, metaB: 100800.00, metaS: 131040.00 }
         }
       }
     };
